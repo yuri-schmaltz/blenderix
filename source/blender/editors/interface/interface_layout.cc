@@ -1079,8 +1079,19 @@ static void item_enum_expand_tabs(Layout *layout,
   BLI_assert(start_size != block->buttons_ptrs.size());
 
   if (expand_as == EnumTabExpand::Default) {
+    const ARegion *region = CTX_wm_region(C);
+    /* Tabs laid out in a horizontally aligned region are positioned left to right
+     * by the layout engine, so they must not be anchored to the region border.
+     * Anchoring them would collapse all of them onto the same strip. This matches
+     * the handling of horizontal ID tabs in #template_ID_tabs. */
+    const bool horizontal = ELEM(RGN_ALIGN_ENUM_FROM_MASK(region->alignment),
+                                 RGN_ALIGN_TOP,
+                                 RGN_ALIGN_BOTTOM);
+    const int but_align = horizontal ? 0 : button_align_opposite_to_area_align_get(region);
     for (Button &tab : block->buttons() | std::views::drop(start_size)) {
-      button_drawflag_enable(&tab, button_align_opposite_to_area_align_get(CTX_wm_region(C)));
+      if (but_align) {
+        button_drawflag_enable(&tab, but_align);
+      }
       if (icon_only) {
         button_drawflag_enable(&tab, BUT_HAS_QUICK_TOOLTIP);
       }

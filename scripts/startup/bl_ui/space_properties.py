@@ -16,13 +16,16 @@ class PROPERTIES_PT_navigation_bar(Panel):
 
         view = context.space_data
 
+        # The navigation bar is a horizontal strip above the panels, so the tabs
+        # have to be laid out in a row to stay on one line and remain readable.
+        row = layout.row()
         if view.search_filter:
-            layout.prop_tabs_enum(
+            row.prop_tabs_enum(
                 view, "context", data_highlight=view,
                 property_highlight="tab_search_results",
             )
         else:
-            layout.prop_tabs_enum(view, "context")
+            row.prop_tabs_enum(view, "context")
 
 
 classes = (
