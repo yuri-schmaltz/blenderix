@@ -829,10 +829,6 @@ static const EnumPropertyItem eevee_resolution_scale_items[] = {
 #  include "DEG_depsgraph_build.hh"
 #  include "DEG_depsgraph_query.hh"
 
-#  include "SEQ_iterator.hh"
-#  include "SEQ_relations.hh"
-#  include "SEQ_sequencer.hh"
-#  include "SEQ_sound.hh"
 
 
 #  ifdef WITH_ALEMBIC
@@ -1032,14 +1028,10 @@ static void rna_Scene_camera_update(Main *bmain, Scene * /*scene_unused*/, Point
   DEG_relations_tag_update(bmain);
 }
 
-static void rna_Scene_fps_update(Main *bmain, Scene * /*active_scene*/, PointerRNA *ptr)
+static void rna_Scene_fps_update(Main * /*bmain*/, Scene * /*active_scene*/, PointerRNA *ptr)
 {
   Scene *scene = id_cast<Scene *>(ptr->owner_id);
-  DEG_id_tag_update(&scene->id, ID_RECALC_AUDIO_FPS | ID_RECALC_SEQUENCER_STRIPS);
-  /* NOTE: Tag via dependency graph will take care of all the updates ion the evaluated domain,
-   * however, changes in FPS actually modifies an original skip length,
-   * so this we take care about here. */
-  seq::sound_update_length(bmain, scene);
+  DEG_id_tag_update(&scene->id, ID_RECALC_AUDIO_FPS);
   /* Reset simulation states because new frame interval doesn't apply anymore. */
   bke::bake::scene_simulation_states_reset(*scene);
 }
@@ -1052,7 +1044,7 @@ static void rna_Scene_listener_update(Main * /*bmain*/, Scene * /*scene*/, Point
 static void rna_Scene_volume_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA *ptr)
 {
   Scene *scene = id_cast<Scene *>(ptr->owner_id);
-  DEG_id_tag_update(&scene->id, ID_RECALC_AUDIO_VOLUME | ID_RECALC_SEQUENCER_STRIPS);
+  DEG_id_tag_update(&scene->id, ID_RECALC_AUDIO_VOLUME);
 }
 
 static const char *rna_Scene_statistics_string_get(Scene *scene,
@@ -1076,7 +1068,7 @@ static void rna_Scene_framelen_update(Main * /*bmain*/, Scene * /*active_scene*/
 {
   Scene *scene = id_cast<Scene *>(ptr->owner_id);
   scene->r.framelen = float(scene->r.framapto) / float(scene->r.images);
-  DEG_id_tag_update(&scene->id, ID_RECALC_AUDIO_VOLUME | ID_RECALC_SEQUENCER_STRIPS);
+  DEG_id_tag_update(&scene->id, ID_RECALC_AUDIO_VOLUME);
 }
 
 static void rna_Scene_frame_current_set(PointerRNA *ptr, int value)
@@ -1207,13 +1199,6 @@ static void rna_Scene_frame_update(Main * /*bmain*/, Scene * /*current_scene*/, 
   Scene *scene = id_cast<Scene *>(ptr->owner_id);
   DEG_id_tag_update(&scene->id, ID_RECALC_FRAME_CHANGE);
   WM_main_add_notifier(NC_SCENE | ND_FRAME, scene);
-}
-
-static void rna_Scene_frame_range_update(Main *bmain, Scene * /*scene*/, PointerRNA *ptr)
-{
-  Scene *scene = id_cast<Scene *>(ptr->owner_id);
-  seq::relations_invalidate_scene_strips(bmain, scene);
-  WM_main_add_notifier(NC_SCENE | ND_SEQUENCER, scene);
 }
 
 static PointerRNA rna_Scene_active_keying_set_get(PointerRNA *ptr)
@@ -1354,22 +1339,6 @@ static std::optional<std::string> rna_BakeSettings_path(const PointerRNA * /*ptr
   return "render.bake";
 }
 
-Strip *rna_strip_find_by_colorspace_settings(
-    Editing *ed, const ColorManagedColorspaceSettings *colorspace_settings)
-{
-  Strip *found_strip = nullptr;
-
-  seq::foreach_strip(&ed->seqbase, [&](Strip *strip) -> bool {
-    if (strip->data && &strip->data->colorspace_settings == colorspace_settings) {
-      found_strip = strip;
-      return false;
-    }
-    return true;
-  });
-
-  return found_strip;
-}
-
 static std::optional<std::string> rna_ImageFormatSettings_path(
     const PointerRNA *ptr, FunctionRef<bool(ImageFormatData *)> match)
 {
@@ -1451,20 +1420,6 @@ std::optional<std::string> rna_ColorManagedInputColorspaceSettings_path(const Po
   /* Images and Movieclips have this directly. */
   if (ELEM(GS(ptr->owner_id->name), ID_IM, ID_MC)) {
     return "colorspace_settings";
-  }
-
-  /* Search VSE for ImageStrips/MovieStrips. */
-  if (GS(ptr->owner_id->name) == ID_SCE) {
-    Scene *scene = id_cast<Scene *>(ptr->owner_id);
-    if (scene->ed) {
-      Strip *strip = rna_strip_find_by_colorspace_settings(scene->ed, data);
-
-      if (strip) {
-        char name_esc[(sizeof(strip->name) - 2) * 2];
-        BLI_str_escape(name_esc, strip->name + 2);
-        return fmt::format("sequence_editor.strips_all[\"{}\"].colorspace_settings", name_esc);
-      }
-    }
   }
 
   return std::nullopt;
@@ -2599,16 +2554,9 @@ static void rna_SceneCamera_update(Main * /*bmain*/, Scene * /*scene*/, PointerR
   Scene *scene = id_cast<Scene *>(ptr->owner_id);
   Object *camera = scene->camera;
 
-  seq::cache_cleanup(scene, seq::CacheCleanup::SourceImage | seq::CacheCleanup::FinalAndIntra);
-
   if (camera && (camera->type == OB_CAMERA)) {
     DEG_id_tag_update(&camera->id, ID_RECALC_GEOMETRY);
   }
-}
-
-static void rna_SceneSequencer_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA *ptr)
-{
-  seq::cache_cleanup(id_cast<Scene *>(ptr->owner_id), seq::CacheCleanup::FinalAndIntra);
 }
 
 static std::optional<std::string> rna_ToolSettings_path(const PointerRNA * /*ptr*/)
@@ -2756,23 +2704,6 @@ static void rna_Stereo3dFormat_update(Main *bmain, Scene * /*scene*/, PointerRNA
       BKE_image_signal(bmain, ima, nullptr, IMA_SIGNAL_FREE);
     }
     BKE_image_release_ibuf(ima, ibuf, lock);
-  }
-  else if (id && GS(id->name) == ID_SCE) {
-    Scene *scene = id_cast<Scene *>(id);
-    Editing *ed = seq::editing_get(scene);
-
-    if (ed == nullptr) {
-      return;
-    }
-
-    seq::foreach_strip(&ed->seqbase, [&](Strip *strip) {
-      /* Compare pointers until we find the strip that just changed. */
-      if (strip->stereo3d_format != ptr->data) {
-        return true;
-      }
-      seq::relations_invalidate_cache_raw(scene, strip);
-      return false;
-    });
   }
 }
 
@@ -6775,7 +6706,7 @@ static void rna_def_scene_render_data(BlenderRNA *brna)
   RNA_def_property_range(prop, 1, SHRT_MAX);
   RNA_def_property_ui_range(prop, 1, 100, 10, 1);
   RNA_def_property_ui_text(prop, "Resolution Scale", "Percentage scale for render resolution");
-  RNA_def_property_update(prop, NC_SCENE | ND_RENDER_OPTIONS, "rna_SceneSequencer_update");
+  RNA_def_property_update(prop, NC_SCENE | ND_RENDER_OPTIONS, nullptr);
 
   prop = RNA_def_property(srna, "preview_pixel_size", PROP_ENUM, PROP_NONE);
   RNA_def_property_enum_sdna(prop, nullptr, "preview_pixel_size");
@@ -7240,7 +7171,7 @@ static void rna_def_scene_render_data(BlenderRNA *brna)
   RNA_def_property_enum_items(prop, rna_enum_shading_type_items);
   RNA_def_property_ui_text(
       prop, "Sequencer Preview Shading", "Display method used in the sequencer view");
-  RNA_def_property_update(prop, NC_SCENE | ND_SEQUENCER, "rna_SceneSequencer_update");
+  RNA_def_property_update(prop, NC_SCENE | ND_SEQUENCER, nullptr);
 
   prop = RNA_def_property(srna, "use_sequencer_override_scene_strip", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_boolean_sdna(prop, nullptr, "seq_flag", R_SEQ_OVERRIDE_SCENE_SETTINGS);
@@ -7248,7 +7179,7 @@ static void rna_def_scene_render_data(BlenderRNA *brna)
                            "Override Scene Settings",
                            "Use Workbench render and world settings from the sequencer scene, "
                            "instead of each strip's scene");
-  RNA_def_property_update(prop, NC_SCENE | ND_SEQUENCER, "rna_SceneSequencer_update");
+  RNA_def_property_update(prop, NC_SCENE | ND_SEQUENCER, nullptr);
 
   prop = RNA_def_property(srna, "use_single_layer", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_boolean_sdna(prop, nullptr, "scemode", R_SINGLE_LAYER);
@@ -8558,7 +8489,7 @@ void RNA_def_scene(BlenderRNA *brna)
   RNA_def_property_int_funcs(prop, nullptr, "rna_Scene_start_frame_set", nullptr);
   RNA_def_property_range(prop, MINFRAME, MAXFRAME);
   RNA_def_property_ui_text(prop, "Start Frame", "First frame of the playback/rendering range");
-  RNA_def_property_update(prop, NC_SCENE | ND_FRAME_RANGE, "rna_Scene_frame_range_update");
+  RNA_def_property_update(prop, NC_SCENE | ND_FRAME_RANGE, nullptr);
 
   prop = RNA_def_property(srna, "frame_end", PROP_INT, PROP_TIME);
   RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
@@ -8566,7 +8497,7 @@ void RNA_def_scene(BlenderRNA *brna)
   RNA_def_property_int_funcs(prop, nullptr, "rna_Scene_end_frame_set", nullptr);
   RNA_def_property_range(prop, MINFRAME, MAXFRAME);
   RNA_def_property_ui_text(prop, "End Frame", "Final frame of the playback/rendering range");
-  RNA_def_property_update(prop, NC_SCENE | ND_FRAME_RANGE, "rna_Scene_frame_range_update");
+  RNA_def_property_update(prop, NC_SCENE | ND_FRAME_RANGE, nullptr);
 
   prop = RNA_def_property(srna, "frame_step", PROP_INT, PROP_TIME);
   RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);

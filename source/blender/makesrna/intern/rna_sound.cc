@@ -41,15 +41,12 @@ static const EnumPropertyItem rna_enum_audio_channels_items[] = {
 
 #  include "DEG_depsgraph.hh"
 
-#  include "SEQ_sequencer.hh"
-#  include "SEQ_utils.hh"
 
 namespace blender {
 
-static void rna_Sound_update(Main * /*bmain*/, Scene *scene, PointerRNA *ptr)
+static void rna_Sound_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA *ptr)
 {
   bSound *sound = static_cast<bSound *>(ptr->data);
-  seq::media_presence_invalidate_sound(scene, sound);
   DEG_id_tag_update(&sound->id, ID_RECALC_AUDIO);
 }
 

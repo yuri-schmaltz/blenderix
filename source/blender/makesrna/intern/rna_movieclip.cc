@@ -31,7 +31,6 @@
 
 #  include "BKE_scene.hh"
 
-#  include "SEQ_relations.hh"
 
 namespace blender {
 
@@ -56,11 +55,10 @@ static float rna_MovieClip_fps_get(PointerRNA *ptr)
   return BKE_movieclip_get_fps(clip);
 }
 
-static void rna_MovieClip_use_proxy_update(Main *bmain, Scene * /*scene*/, PointerRNA *ptr)
+static void rna_MovieClip_use_proxy_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA *ptr)
 {
   MovieClip *clip = id_cast<MovieClip *>(ptr->owner_id);
   BKE_movieclip_clear_cache(clip);
-  seq::relations_invalidate_movieclip_strips(bmain, clip);
 }
 
 static void rna_MovieClipUser_proxy_render_settings_update(Main * /*bmain*/,

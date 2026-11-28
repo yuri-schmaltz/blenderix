@@ -791,8 +791,6 @@ static const EnumPropertyItem spreadsheet_table_id_type_items[] = {
 #  include "UI_interface.hh"
 #  include "UI_view2d.hh"
 
-#  include "SEQ_proxy.hh"
-#  include "SEQ_relations.hh"
 
 #  include "RE_engine.h"
 
@@ -2654,62 +2652,6 @@ static bool rna_SpaceGraphEditor_has_ghost_curves_get(PointerRNA *ptr)
   return (sipo->runtime.ghost_curves.is_empty() == false);
 }
 
-
-static void rna_SequenceEditor_update_cache(bContext *C, PointerRNA * /*ptr*/)
-{
-  Scene *scene = CTX_data_sequencer_scene(C);
-  if (scene == nullptr) {
-    return;
-  }
-
-  seq::cache_cleanup(scene, seq::CacheCleanup::FinalAndIntra);
-}
-
-static void seq_build_proxy(bContext *C, PointerRNA *ptr)
-{
-  if (U.sequencer_proxy_setup != USER_SEQ_PROXY_SETUP_AUTOMATIC) {
-    return;
-  }
-
-  SpaceSeq *sseq = static_cast<SpaceSeq *>(ptr->data);
-  Scene *scene = CTX_data_sequencer_scene(C);
-  ListBaseT<Strip> *seqbase = seq::active_seqbase_get(seq::editing_get(scene));
-
-  Set<std::string> processed_paths;
-  wmJob *wm_job = seq::ED_seq_proxy_wm_job_get(C);
-  seq::ProxyJob *pj = seq::ED_seq_proxy_job_get(C, wm_job);
-
-  for (Strip &strip : *seqbase) {
-    if (strip.type != STRIP_TYPE_MOVIE || strip.data == nullptr || strip.data->proxy == nullptr) {
-      continue;
-    }
-
-    /* Add new proxy size. */
-    strip.data->proxy->build_size_flags |= eStripProxyBuildSize(
-        seq::rendersize_to_proxysize(eSpaceSeq_Proxy_RenderSize(sseq->render_size)));
-
-    /* Build proxy. */
-    seq::proxy_build_start(pj->main, pj->scene, &strip, &processed_paths, true, pj->queue);
-  }
-
-  if (!WM_jobs_is_running(wm_job)) {
-    G.is_break = false;
-    WM_jobs_start(CTX_wm_manager(C), wm_job);
-  }
-
-  ED_area_tag_redraw(CTX_wm_area(C));
-}
-
-static void rna_SequenceEditor_render_size_update(bContext *C, PointerRNA *ptr)
-{
-  Scene *scene = bke::scene_or_sequencer_scene_from_context(*C);
-  if (scene == nullptr) {
-    return;
-  }
-
-  seq_build_proxy(C, ptr);
-  seq::cache_cleanup(scene, seq::CacheCleanup::All);
-}
 
 static bool rna_SequenceEditor_clamp_view_get(PointerRNA *ptr)
 {
@@ -7012,14 +6954,14 @@ static void rna_def_space_sequencer(BlenderRNA *brna)
       "values climb that many meta-strip levels if applicable, showing every channel there.");
   RNA_def_property_range(prop, -5, seq::MAX_CHANNELS);
   RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
-  RNA_def_property_update(prop, NC_SPACE | ND_SPACE_SEQUENCER, "rna_SequenceEditor_update_cache");
+  RNA_def_property_update(prop, NC_SPACE | ND_SPACE_SEQUENCER, nullptr);
 
   prop = RNA_def_property(srna, "preview_channels", PROP_ENUM, PROP_NONE);
   RNA_def_property_enum_bitflag_sdna(prop, nullptr, "flag");
   RNA_def_property_enum_items(prop, preview_channels_items);
   RNA_def_property_ui_text(prop, "Display Channels", "Channels of the preview to display");
   RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
-  RNA_def_property_update(prop, NC_SPACE | ND_SPACE_SEQUENCER, "rna_SequenceEditor_update_cache");
+  RNA_def_property_update(prop, NC_SPACE | ND_SPACE_SEQUENCER, nullptr);
 
   prop = RNA_def_property(srna, "use_zoom_to_fit", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_boolean_sdna(prop, nullptr, "flag", SEQ_ZOOM_TO_FIT);
@@ -7040,15 +6982,14 @@ static void rna_def_space_sequencer(BlenderRNA *brna)
                            "Proxy Render Size",
                            "Display preview using full resolution or different proxy resolutions");
   RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
-  RNA_def_property_update(
-      prop, NC_SPACE | ND_SPACE_SEQUENCER, "rna_SequenceEditor_render_size_update");
+  RNA_def_property_update(prop, NC_SPACE | ND_SPACE_SEQUENCER, nullptr);
 
   prop = RNA_def_property(srna, "use_proxies", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_boolean_sdna(prop, nullptr, "flag", SEQ_USE_PROXIES);
   RNA_def_property_ui_text(
       prop, "Use Proxies", "Use optimized files for faster scrubbing when available");
   RNA_def_property_flag(prop, PROP_CONTEXT_UPDATE);
-  RNA_def_property_update(prop, NC_SPACE | ND_SPACE_SEQUENCER, "rna_SequenceEditor_update_cache");
+  RNA_def_property_update(prop, NC_SPACE | ND_SPACE_SEQUENCER, nullptr);
 
   prop = RNA_def_property(srna, "use_clamp_view", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_boolean_sdna(prop, nullptr, "flag", SEQ_CLAMP_VIEW);

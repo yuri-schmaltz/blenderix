@@ -38,8 +38,6 @@
 #  include "DEG_depsgraph.hh"
 #  include "DEG_depsgraph_build.hh"
 
-#  include "SEQ_relations.hh"
-
 #  include "RE_engine.h"
 
 namespace blender {
@@ -271,12 +269,6 @@ static bool rna_Camera_background_images_override_apply(
     RNA_property_update_main(bmain, nullptr, ptr_dst, prop_dst);
   }
   return true;
-}
-
-static void rna_Camera_dof_update(Main *bmain, Scene *scene, PointerRNA * /*ptr*/)
-{
-  seq::relations_invalidate_scene_strips(bmain, scene);
-  WM_main_add_notifier(NC_SCENE | ND_SEQUENCER, scene);
 }
 
 std::optional<std::string> rna_CameraDOFSettings_path(const PointerRNA *ptr)
@@ -606,7 +598,7 @@ static void rna_def_camera_dof_settings_data(BlenderRNA *brna)
   prop = RNA_def_property(srna, "use_dof", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_boolean_sdna(prop, nullptr, "flag", CAM_DOF_ENABLED);
   RNA_def_property_ui_text(prop, "Depth of Field", "Use Depth of Field");
-  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, "rna_Camera_dof_update");
+  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, nullptr);
 
   prop = RNA_def_property(srna, "focus_object", PROP_POINTER, PROP_NONE);
   RNA_def_property_struct_type(prop, "Object");
@@ -629,7 +621,7 @@ static void rna_def_camera_dof_settings_data(BlenderRNA *brna)
   RNA_def_property_ui_range(prop, 0.0f, 5000.0f, 1, 4);
   RNA_def_property_ui_text(
       prop, "Focus Distance", "Distance to the focus point for depth of field");
-  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, "rna_Camera_dof_update");
+  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, nullptr);
 
   prop = RNA_def_property(srna, "aperture_fstop", PROP_FLOAT, PROP_NONE);
   RNA_def_property_ui_text(
@@ -638,25 +630,25 @@ static void rna_def_camera_dof_settings_data(BlenderRNA *brna)
       "F-Stop ratio (lower numbers give more defocus, higher numbers give a sharper image)");
   RNA_def_property_range(prop, 0.0f, FLT_MAX);
   RNA_def_property_ui_range(prop, 0.1f, 128.0f, 10, 1);
-  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, "rna_Camera_dof_update");
+  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, nullptr);
 
   prop = RNA_def_property(srna, "aperture_blades", PROP_INT, PROP_NONE);
   RNA_def_property_ui_text(
       prop, "Blades", "Number of blades in aperture for polygonal bokeh (at least 3)");
   RNA_def_property_range(prop, 0, 16);
   RNA_def_property_int_funcs(prop, nullptr, "rna_CameraDOFSettings_aperture_blades_set", nullptr);
-  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, "rna_Camera_dof_update");
+  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, nullptr);
 
   prop = RNA_def_property(srna, "aperture_rotation", PROP_FLOAT, PROP_ANGLE);
   RNA_def_property_ui_text(prop, "Rotation", "Rotation of blades in aperture");
   RNA_def_property_range(prop, -M_PI, M_PI);
-  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, "rna_Camera_dof_update");
+  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, nullptr);
 
   prop = RNA_def_property(srna, "aperture_ratio", PROP_FLOAT, PROP_NONE);
   RNA_def_property_ui_text(prop, "Ratio", "Distortion to simulate anamorphic lens bokeh");
   RNA_def_property_range(prop, 0.01f, FLT_MAX);
   RNA_def_property_ui_range(prop, 0.01f, 2.0f, 0.1, 3);
-  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, "rna_Camera_dof_update");
+  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, nullptr);
 
   RNA_define_lib_overridable(false);
 }
