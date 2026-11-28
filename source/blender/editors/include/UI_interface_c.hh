@@ -2673,7 +2673,6 @@ void template_path_builder(Layout *layout,
                            PointerRNA *root_ptr,
                            std::optional<StringRefNull> text);
 void template_modifiers(Layout *layout, bContext *C);
-void template_strip_modifiers(Layout *layout, bContext *C);
 /**
  * Check if the constraint panels don't match the data and rebuild the panels if so.
  */

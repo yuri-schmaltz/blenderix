@@ -95,7 +95,6 @@ set(SRC
   templates/interface_template_search_menu.cc
   templates/interface_template_search_operator.cc
   templates/interface_template_status.cc
-  templates/interface_template_strip_modifiers.cc
   templates/interface_templates.cc
   interface_undo.cc
   interface_utils.cc
