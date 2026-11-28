@@ -4148,7 +4148,6 @@ static RNAProcessItem PROCESS_ITEMS[] = {
     {"rna_scene.cc", "rna_scene_api.cc", RNA_def_scene},
     {"rna_screen.cc", nullptr, RNA_def_screen},
     {"rna_sculpt_paint.cc", nullptr, RNA_def_sculpt_paint},
-    {"rna_sequencer.cc", "rna_sequencer_api.cc", RNA_def_sequencer},
     {"rna_space.cc", "rna_space_api.cc", RNA_def_space},
     {"rna_speaker.cc", nullptr, RNA_def_speaker},
     {"rna_test.cc", nullptr, RNA_def_test},

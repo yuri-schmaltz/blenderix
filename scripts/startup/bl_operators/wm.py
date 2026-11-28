@@ -2888,7 +2888,6 @@ class WM_OT_batch_rename(Operator):
             None,
             ('BONE', "Bones", "", 'BONE_DATA', 14),
             ('NODE', "Nodes", "", 'NODETREE', 15),
-            ('SEQUENCE_STRIP', "Sequence Strips", "", 'SEQ_STRIP', 16),
             ('ACTION_CLIP', "Action Clips", "", 'ACTION', 17),
             None,
             ('SCENE', "Scenes", "", 'SCENE_DATA', 18),
@@ -2975,19 +2974,7 @@ class WM_OT_batch_rename(Operator):
         space_type = None if (space is None) else space.type
 
         data = None
-        if space_type == 'SEQUENCE_EDITOR':
-            data_type_test = 'SEQUENCE_STRIP'
-            if check_context:
-                return data_type_test
-            if data_type == data_type_test:
-                data = (
-                    context.selected_strips
-                    if only_selected else
-                    context.sequencer_scene.sequence_editor.strips_all,
-                    "name",
-                    iface_("Strip(s)"),
-                )
-        elif space_type == 'NODE_EDITOR':
+        if space_type == 'NODE_EDITOR':
             data_type_test = 'NODE'
             if check_context:
                 return data_type_test

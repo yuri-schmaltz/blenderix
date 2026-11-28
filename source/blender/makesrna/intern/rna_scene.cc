@@ -43,6 +43,51 @@
 
 namespace blender {
 
+const EnumPropertyItem rna_enum_strip_scale_method_items[] = {
+    {SEQ_SCALE_TO_FIT,
+     "FIT",
+     0,
+     "Scale to Fit",
+     "Fits the image bounds inside the canvas, avoiding crops while maintaining aspect ratio"},
+    {SEQ_SCALE_TO_FILL,
+     "FILL",
+     0,
+     "Scale to Fill",
+     "Fills the canvas edge-to-edge, cropping if needed, while maintaining aspect ratio"},
+    {SEQ_STRETCH_TO_FILL,
+     "STRETCH",
+     0,
+     "Stretch to Fill",
+     "Stretches image bounds to the canvas without preserving aspect ratio"},
+    {SEQ_USE_ORIGINAL_SIZE,
+     "ORIGINAL",
+     0,
+     "Use Original Size",
+     "Display image at its original size"},
+    {0, nullptr, 0, nullptr, nullptr},
+};
+
+const EnumPropertyItem rna_enum_strip_overlap_mode_items[] = {
+    {SEQ_OVERLAP_RIPPLE,
+     "RIPPLE",
+     ICON_SEQ_OVERLAP_RIPPLE,
+     "Ripple",
+     "Push the strips that are in the way further along the timeline, keeping the spacing "
+     "between them intact"},
+    {SEQ_OVERLAP_OVERWRITE,
+     "OVERWRITE",
+     ICON_SEQ_OVERLAP_OVERWRITE,
+     "Overwrite",
+     "Replace the covered part of the strips that are in the way, trimming or splitting them"},
+    {SEQ_OVERLAP_SHUFFLE,
+     "SHUFFLE",
+     ICON_SEQ_OVERLAP_SHUFFLE,
+     "Shuffle",
+     "Move the transformed strips to the nearest free space, leaving every other strip where "
+     "it is"},
+    {0, nullptr, 0, nullptr, nullptr},
+};
+
 const EnumPropertyItem rna_enum_exr_codec_items[] = {
     {R_IMF_EXR_CODEC_NONE, "NONE", 0, "None", "No compression"},
     {R_IMF_EXR_CODEC_ZIP, "ZIP", 0, "ZIP", "Lossless zip compression of 16 row image blocks"},
@@ -8702,12 +8747,6 @@ void RNA_def_scene(BlenderRNA *brna)
       "turn compositing to enable or disable compositing.",
       500,
       600);
-
-  /* Sequencer */
-  prop = RNA_def_property(srna, "sequence_editor", PROP_POINTER, PROP_NONE);
-  RNA_def_property_pointer_sdna(prop, nullptr, "ed");
-  RNA_def_property_struct_type(prop, "SequenceEditor");
-  RNA_def_property_ui_text(prop, "Sequence Editor", "");
 
   /* Keying Sets */
   prop = RNA_def_property(srna, "keying_sets", PROP_COLLECTION, PROP_NONE);
