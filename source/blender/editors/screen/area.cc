@@ -2886,6 +2886,11 @@ static void region_align_info_to_area(
 /** \name Space Switching
  * \{ */
 
+bool ED_area_is_type_fixed(const ScrArea *area)
+{
+  return area && ELEM(area->spacetype, SPACE_VIEW3D, SPACE_OUTLINER, SPACE_PROPERTIES);
+}
+
 void ED_area_swapspace(bContext *C, ScrArea *sa1, ScrArea *sa2)
 {
   ScrArea *tmp = MEM_new<ScrArea>(__func__);
@@ -3130,6 +3135,10 @@ int ED_area_header_switchbutton(const bContext *C, ui::Block *block, int yco)
   ScrArea *area = CTX_wm_area(C);
   bScreen *screen = CTX_wm_screen(C);
   int xco = 0.4 * U.widget_unit;
+
+  if (ED_area_is_type_fixed(area)) {
+    return xco;
+  }
 
   PointerRNA areaptr = RNA_pointer_create_discrete(&(screen->id), RNA_Area, area);
 

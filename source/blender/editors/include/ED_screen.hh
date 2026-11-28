@@ -242,6 +242,10 @@ int ED_area_header_switchbutton(const bContext *C, ui::Block *block, int yco);
 
 /* areas */
 /**
+ * Whether the area's editor type is fixed and cannot be changed by the user.
+ */
+bool ED_area_is_type_fixed(const ScrArea *area);
+/**
  * Ensure #ScrArea.type and #ARegion.type are set and valid.
  */
 void ED_area_and_region_types_init(ScrArea *area);

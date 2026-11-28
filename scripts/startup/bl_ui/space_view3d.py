@@ -259,8 +259,6 @@ class VIEW3D_HT_header(Header):
         view = context.space_data
         shading = view.shading
 
-        layout.row(align=True).template_header()
-
         row = layout.row(align=True)
         obj = context.active_object
         mode_string = context.mode
@@ -282,8 +280,6 @@ class VIEW3D_HT_header(Header):
             icon=act_mode_item.icon,
         )
         del act_mode_item
-
-        layout.template_header_3D_mode()
 
         # Selection type (the mode buttons of the selection tools).
         # This used to be drawn in the tool settings row below this header.
@@ -337,12 +333,6 @@ class VIEW3D_HT_header(Header):
 
         if mode_string == 'EDIT_MESH':
             sub.popover(panel="VIEW3D_PT_overlay_edit_mesh", text="", icon='EDITMODE_HLT')
-        if mode_string == 'EDIT_CURVE':
-            sub.popover(panel="VIEW3D_PT_overlay_edit_curve", text="", icon='EDITMODE_HLT')
-        elif mode_string == 'EDIT_CURVES':
-            sub.popover(panel="VIEW3D_PT_overlay_edit_curves", text="", icon='EDITMODE_HLT')
-        elif obj is not None and obj.type == 'GREASEPENCIL':
-            sub.popover(panel="VIEW3D_PT_overlay_grease_pencil_options", text="", icon='OUTLINER_DATA_GREASEPENCIL')
 
         if object_mode == 'OBJECT' and VIEW3D_PT_overlay_bones.is_using_wireframe(context):
             sub.popover(panel="VIEW3D_PT_overlay_bones", text="", icon='POSE_HLT')
@@ -353,7 +343,8 @@ class VIEW3D_HT_header(Header):
         _toggle_xray_operator(row, context, text="")
 
         row = layout.row(align=True)
-        row.prop(shading, "type", text="", expand=True)
+        row.prop_enum(shading, "type", 'WIREFRAME', text="")
+        row.prop_enum(shading, "type", 'SOLID', text="")
         sub = row.row(align=True)
         # TODO, currently render shading type ignores mesh two-side, until it's supported
         # show the shading popover which shows double-sided option.
@@ -388,42 +379,24 @@ class VIEW3D_MT_editor_menus(Menu):
 
         layout.menu("VIEW3D_MT_view")
 
-        layout.menu("VIEW3D_MT_select_" + mode_string.lower())
+        if mode_string in {'OBJECT', 'EDIT_MESH'}:
+            layout.menu("VIEW3D_MT_select_" + mode_string.lower())
 
         if mode_string == 'OBJECT':
             layout.menu("VIEW3D_MT_add")
         elif mode_string == 'EDIT_MESH':
             layout.menu("VIEW3D_MT_mesh_add", text="Add", text_ctxt=i18n_contexts.operator_default)
-        elif mode_string == 'EDIT_CURVE':
-            layout.menu("VIEW3D_MT_curve_add", text="Add", text_ctxt=i18n_contexts.operator_default)
-        elif mode_string == 'EDIT_SURFACE':
-            layout.menu("VIEW3D_MT_surface_add", text="Add", text_ctxt=i18n_contexts.operator_default)
-        elif mode_string == 'EDIT_METABALL':
-            layout.menu("VIEW3D_MT_metaball_add", text="Add", text_ctxt=i18n_contexts.operator_default)
-        elif mode_string == 'EDIT_ARMATURE':
-            layout.menu("TOPBAR_MT_edit_armature_add", text="Add", text_ctxt=i18n_contexts.operator_default)
 
         if edit_object:
-            layout.menu("VIEW3D_MT_edit_" + edit_object.type.lower())
-
             if mode_string == 'EDIT_MESH':
+                layout.menu("VIEW3D_MT_edit_mesh")
                 layout.menu("VIEW3D_MT_edit_mesh_vertices")
                 layout.menu("VIEW3D_MT_edit_mesh_edges")
                 layout.menu("VIEW3D_MT_edit_mesh_faces")
                 layout.menu("VIEW3D_MT_uv_map", text="UV")
-                layout.template_node_operator_asset_root_items()
-            elif mode_string == 'EDIT_POINTCLOUD':
-                layout.template_node_operator_asset_root_items()
-            elif mode_string == 'EDIT_CURVES':
-                layout.template_node_operator_asset_root_items()
-            elif mode_string == 'EDIT_GREASE_PENCIL':
-                layout.menu("VIEW3D_MT_edit_greasepencil_point")
-                layout.menu("VIEW3D_MT_edit_greasepencil_stroke")
-                layout.template_node_operator_asset_root_items()
 
         else:
             layout.menu("VIEW3D_MT_object")
-            layout.template_node_operator_asset_root_items()
 
 
 # ********** Menu **********
@@ -636,7 +609,6 @@ class VIEW3D_MT_uv_map(Menu):
         layout.separator()
 
 
-        layout.template_node_operator_asset_menu_items(catalog_path="UV")
 
 
 # ********** View menus **********
@@ -1035,7 +1007,6 @@ class VIEW3D_MT_select_edit_mesh(Menu):
         layout.separator()
         layout.operator("mesh.select_by_attribute", text="By Attribute")
 
-        layout.template_node_operator_asset_menu_items(catalog_path=self.bl_label)
 
 
 class VIEW3D_MT_select_edit_curve(Menu):
@@ -1217,7 +1188,6 @@ class VIEW3D_MT_select_edit_grease_pencil(Menu):
         layout.separator()
 
 
-        layout.template_node_operator_asset_menu_items(catalog_path=self.bl_label)
 
 
 
@@ -1228,20 +1198,6 @@ class VIEW3D_MT_select_edit_grease_pencil(Menu):
 
 
 
-
-
-
-class VIEW3D_MT_select_edit_pointcloud(Menu):
-    bl_label = "Select"
-
-    def draw(self, _context):
-        layout = self.layout
-
-
-        layout.separator()
-
-
-        layout.template_node_operator_asset_menu_items(catalog_path=self.bl_label)
 
 
 class VIEW3D_MT_edit_curves_select_more_less(Menu):
@@ -1272,8 +1228,6 @@ class VIEW3D_MT_select_edit_curves(Menu):
         layout.separator()
 
 
-        layout.template_node_operator_asset_menu_items(catalog_path=self.bl_label)
-
 
 
 
@@ -1302,7 +1256,6 @@ class VIEW3D_MT_mesh_add(Menu):
         layout.operator("mesh.primitive_grid_add", text="Grid", icon='MESH_GRID')
         layout.operator("mesh.primitive_monkey_add", text="Monkey", icon='MESH_MONKEY')
 
-        layout.template_node_operator_asset_menu_items(catalog_path="Add")
 
 
 class VIEW3D_MT_empty_add(Menu):
@@ -1473,7 +1426,6 @@ class VIEW3D_MT_object(Menu):
         layout.operator("object.delete", text="Delete Global").use_global = True
         layout.operator("object.delete", text="Delete", icon='X').use_global = False
 
-        layout.template_node_operator_asset_menu_items(catalog_path="Object")
 
 
 class VIEW3D_MT_object_animation(Menu):
@@ -1626,7 +1578,6 @@ class VIEW3D_MT_object_context_menu(Menu):
         layout.operator_context = 'EXEC_REGION_WIN'
         layout.operator("object.delete", text="Delete", icon='X').use_global = False
 
-        layout.template_node_operator_asset_menu_items(catalog_path="Object")
 
 
 class VIEW3D_MT_object_shading(Menu):
@@ -1704,7 +1655,6 @@ class VIEW3D_MT_object_apply(Menu):
         layout.operator("object.duplicates_make_real")
         layout.operator("object.parent_inverse_apply", text="Parent Inverse", text_ctxt=i18n_contexts.default)
 
-        layout.template_node_operator_asset_menu_items(catalog_path="Object/Apply")
 
 
 class VIEW3D_MT_object_parent(Menu):
@@ -1821,7 +1771,6 @@ class VIEW3D_MT_object_quick_effects(Menu):
         col = layout.column()
         col.enabled = _has_selected_object_type(context, {'MESH'})
         del col
-        layout.template_node_operator_asset_menu_items(catalog_path="Object/Quick Effects")
 
 
 class VIEW3D_MT_object_showhide(Menu):
@@ -1901,8 +1850,6 @@ class VIEW3D_MT_object_convert(Menu):
         layout.operator_enum("object.convert", "target")
 
 
-
-        layout.template_node_operator_asset_menu_items(catalog_path="Object/Convert")
 
 
 class VIEW3D_MT_make_links(Menu):
@@ -2218,7 +2165,6 @@ class VIEW3D_MT_edit_mesh(Menu):
 
         layout.menu("VIEW3D_MT_edit_mesh_normals")
         layout.menu("VIEW3D_MT_edit_mesh_shading")
-        layout.menu("VIEW3D_MT_edit_mesh_weights")
         layout.operator_menu_enum("mesh.sort_elements", "type", text="Sort Elements")
 
         layout.separator()
@@ -2230,7 +2176,6 @@ class VIEW3D_MT_edit_mesh(Menu):
 
         layout.menu("VIEW3D_MT_edit_mesh_delete")
 
-        layout.template_node_operator_asset_menu_items(catalog_path=self.bl_label)
 
 
 class VIEW3D_MT_edit_mesh_context_menu(Menu):
@@ -2434,18 +2379,6 @@ class VIEW3D_MT_edit_mesh_context_menu(Menu):
             col.operator("mesh.delete", text="Delete Faces", icon='X').type = 'FACE'
 
 
-class VIEW3D_MT_edit_mesh_select_mode(Menu):
-    bl_label = "Mesh Select Mode"
-
-    def draw(self, _context):
-        layout = self.layout
-
-        layout.operator_context = 'INVOKE_REGION_WIN'
-        layout.operator("mesh.select_mode", text="Vertex", icon='VERTEXSEL').type = 'VERT'
-        layout.operator("mesh.select_mode", text="Edge", icon='EDGESEL').type = 'EDGE'
-        layout.operator("mesh.select_mode", text="Face", icon='FACESEL').type = 'FACE'
-
-
 class VIEW3D_MT_edit_mesh_extrude(Menu):
     bl_label = "Extrude"
 
@@ -2476,7 +2409,6 @@ class VIEW3D_MT_edit_mesh_extrude(Menu):
 
         layout.operator("mesh.extrude_repeat")
         layout.operator("mesh.spin").angle = pi * 2
-        layout.template_node_operator_asset_menu_items(catalog_path="Mesh/Extrude")
 
 
 class VIEW3D_MT_edit_mesh_vertices(Menu):
@@ -2530,7 +2462,6 @@ class VIEW3D_MT_edit_mesh_vertices(Menu):
 
         layout.operator("object.vertex_parent_set")
 
-        layout.template_node_operator_asset_menu_items(catalog_path=self.bl_label)
 
 
 class VIEW3D_MT_edit_mesh_edges(Menu):
@@ -2586,7 +2517,6 @@ class VIEW3D_MT_edit_mesh_edges(Menu):
 
         layout.operator("mesh.set_sharpness_by_angle")
 
-        layout.template_node_operator_asset_menu_items(catalog_path=self.bl_label)
 
 
 class VIEW3D_MT_edit_mesh_faces_data(Menu):
@@ -2609,7 +2539,6 @@ class VIEW3D_MT_edit_mesh_faces_data(Menu):
 
         layout.operator("mesh.flip_quad_tessellation")
 
-        layout.template_node_operator_asset_menu_items(catalog_path="Face/Face Data")
 
 
 class VIEW3D_MT_edit_mesh_faces(Menu):
@@ -2659,7 +2588,6 @@ class VIEW3D_MT_edit_mesh_faces(Menu):
 
         layout.menu("VIEW3D_MT_edit_mesh_faces_data")
 
-        layout.template_node_operator_asset_menu_items(catalog_path=self.bl_label)
 
 
 class VIEW3D_MT_edit_mesh_normals_select_strength(Menu):
@@ -2746,7 +2674,6 @@ class VIEW3D_MT_edit_mesh_normals(Menu):
 
         layout.menu("VIEW3D_MT_edit_mesh_normals_select_strength")
         layout.menu("VIEW3D_MT_edit_mesh_normals_set_strength")
-        layout.template_node_operator_asset_menu_items(catalog_path="Mesh/Normals")
 
 
 class VIEW3D_MT_edit_mesh_shading(Menu):
@@ -2770,15 +2697,6 @@ class VIEW3D_MT_edit_mesh_shading(Menu):
         props.clear = True
 
         layout.operator("mesh.mark_sharp", text="Sharp Vertices").use_verts = True
-        layout.template_node_operator_asset_menu_items(catalog_path="Mesh/Shading")
-
-
-class VIEW3D_MT_edit_mesh_weights(Menu):
-    bl_label = "Weights"
-
-    def draw(self, _context):
-        layout = self.layout
-        layout.template_node_operator_asset_menu_items(catalog_path="Mesh/Weights")
 
 
 class VIEW3D_MT_edit_mesh_clean(Menu):
@@ -2803,7 +2721,6 @@ class VIEW3D_MT_edit_mesh_clean(Menu):
         layout.operator("mesh.remove_doubles")
         layout.operator("mesh.fill_holes")
 
-        layout.template_node_operator_asset_menu_items(catalog_path="Mesh/Clean Up")
 
 
 class VIEW3D_MT_edit_mesh_delete(Menu):
@@ -2829,7 +2746,6 @@ class VIEW3D_MT_edit_mesh_delete(Menu):
         layout.operator("mesh.edge_collapse")
         layout.operator("mesh.delete_edgeloop", text="Edge Loops")
 
-        layout.template_node_operator_asset_menu_items(catalog_path="Mesh/Delete")
 
 
 class VIEW3D_MT_edit_mesh_merge(Menu):
@@ -2844,7 +2760,6 @@ class VIEW3D_MT_edit_mesh_merge(Menu):
 
         layout.operator("mesh.remove_doubles", text="By Distance")
 
-        layout.template_node_operator_asset_menu_items(catalog_path="Mesh/Merge")
 
 
 class VIEW3D_MT_edit_mesh_split(Menu):
@@ -2859,7 +2774,6 @@ class VIEW3D_MT_edit_mesh_split(Menu):
 
         layout.operator_enum("mesh.edge_split", "type")
 
-        layout.template_node_operator_asset_menu_items(catalog_path="Mesh/Split")
 
 
 class VIEW3D_MT_edit_mesh_showhide(ShowHideMenu, Menu):
@@ -3024,7 +2938,6 @@ class VIEW3D_MT_edit_greasepencil(Menu):
 
         layout.menu("VIEW3D_MT_edit_greasepencil_delete")
 
-        layout.template_node_operator_asset_menu_items(catalog_path=self.bl_label)
 
 
 class VIEW3D_MT_edit_greasepencil_stroke(Menu):
@@ -3061,8 +2974,6 @@ class VIEW3D_MT_edit_greasepencil_stroke(Menu):
         layout.separator()
 
 
-        layout.template_node_operator_asset_menu_items(catalog_path=self.bl_label)
-
 
 class VIEW3D_MT_edit_greasepencil_point(Menu):
     bl_label = "Point"
@@ -3080,8 +2991,6 @@ class VIEW3D_MT_edit_greasepencil_point(Menu):
 
         layout.separator()
 
-
-        layout.template_node_operator_asset_menu_items(catalog_path=self.bl_label)
 
 
 
@@ -5320,16 +5229,6 @@ classes = (
     VIEW3D_MT_edit_mesh_select_by_trait,
     VIEW3D_MT_edit_mesh_select_more_less,
     VIEW3D_MT_select_edit_mesh,
-    VIEW3D_MT_select_edit_curve,
-    VIEW3D_MT_select_edit_surface,
-    VIEW3D_MT_select_edit_text,
-    VIEW3D_MT_select_edit_metaball,
-    VIEW3D_MT_select_edit_lattice,
-    VIEW3D_MT_select_edit_armature,
-    VIEW3D_MT_select_edit_grease_pencil,
-    VIEW3D_MT_select_edit_pointcloud,
-    VIEW3D_MT_edit_curves_select_more_less,
-    VIEW3D_MT_select_edit_curves,
     VIEW3D_MT_mesh_add,
     VIEW3D_MT_empty_add,
     VIEW3D_MT_add,
@@ -5364,7 +5263,6 @@ classes = (
     VIEW3D_MT_bone_options_enable,
     VIEW3D_MT_bone_options_disable,
     VIEW3D_MT_edit_mesh_context_menu,
-    VIEW3D_MT_edit_mesh_select_mode,
     VIEW3D_MT_edit_mesh_select_linked,
     VIEW3D_MT_edit_mesh_select_loops,
     VIEW3D_MT_edit_mesh_extrude,
@@ -5377,7 +5275,6 @@ classes = (
     VIEW3D_MT_edit_mesh_normals_set_strength,
     VIEW3D_MT_edit_mesh_normals_average,
     VIEW3D_MT_edit_mesh_shading,
-    VIEW3D_MT_edit_mesh_weights,
     VIEW3D_MT_edit_mesh_clean,
     VIEW3D_MT_edit_mesh_delete,
     VIEW3D_MT_edit_mesh_merge,
@@ -5430,8 +5327,6 @@ classes = (
     VIEW3D_PT_overlay_edit_mesh_shading,
     VIEW3D_PT_overlay_edit_mesh_measurement,
     VIEW3D_PT_overlay_edit_mesh_normals,
-    VIEW3D_PT_overlay_edit_curve,
-    VIEW3D_PT_overlay_edit_curves,
     VIEW3D_PT_overlay_bones,
     VIEW3D_PT_snapping,
     VIEW3D_PT_proportional_edit,

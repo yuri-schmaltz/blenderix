@@ -154,7 +154,7 @@ struct SpaceProperties {
   short preview = 0;
   eSpaceButtons_Flag flag = {};
 
-  eSpaceButtons_OutlinerSync outliner_sync = PROPERTIES_SYNC_AUTO;
+  eSpaceButtons_OutlinerSync outliner_sync = PROPERTIES_SYNC_ALWAYS;
 
   /** Runtime. */
   void *path = nullptr;

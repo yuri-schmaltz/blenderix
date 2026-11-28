@@ -86,7 +86,7 @@ static SpaceLink *buttons_create(const ScrArea * /*area*/, const Scene * /*scene
 
   BLI_addtail(&sbuts->regionbase, region);
   region->regiontype = RGN_TYPE_NAV_BAR;
-  region->alignment = RGN_ALIGN_LEFT;
+  region->alignment = RGN_ALIGN_TOP;
 
 #if 0
   /* context region */
@@ -128,7 +128,20 @@ static void buttons_free(SpaceLink *sl)
 }
 
 /* spacetype; init callback */
-static void buttons_init(wmWindowManager * /*wm*/, ScrArea * /*area*/) {}
+static void buttons_init(wmWindowManager * /*wm*/, ScrArea *area)
+{
+  if (SpaceProperties *sbuts = area->spacedata.first_as<SpaceProperties>()) {
+    sbuts->outliner_sync = PROPERTIES_SYNC_ALWAYS;
+  }
+
+  ARegion *region = BKE_area_find_region_type(area, RGN_TYPE_NAV_BAR);
+  if (region && region->alignment != RGN_ALIGN_TOP) {
+    region->alignment = RGN_ALIGN_TOP;
+    region->sizex = 0;
+    region->sizey = 0;
+    ED_area_tag_region_size_update(area, region);
+  }
+}
 
 static SpaceLink *buttons_duplicate(SpaceLink *sl)
 {
@@ -619,10 +632,6 @@ static void buttons_navigation_bar_region_draw(const bContext *C, ARegion *regio
   SpaceProperties *sbuts = CTX_wm_space_properties(C);
   buttons_context_compute(C, sbuts);
 
-  for (PanelType &pt : region->runtime->type->paneltypes) {
-    pt.flag |= PANEL_TYPE_LAYOUT_VERT_BAR;
-  }
-
   ED_region_panels_layout(C, region);
   /* #ED_region_panels_layout adds vertical scroll-bars, we don't want them. */
   region->v2d.scroll &= ~V2D_SCROLL_VERTICAL;
@@ -1071,6 +1080,7 @@ void ED_spacetype_buttons()
   art = MEM_new_zeroed<ARegionType>("spacetype nav buttons region");
   art->regionid = RGN_TYPE_NAV_BAR;
   art->prefsizex = AREAMINX;
+  art->prefsizey = HEADERY;
   art->keymapflag = ED_KEYMAP_UI | ED_KEYMAP_FRAMES | ED_KEYMAP_NAVBAR;
   art->init = buttons_navigation_bar_region_init;
   art->draw = buttons_navigation_bar_region_draw;

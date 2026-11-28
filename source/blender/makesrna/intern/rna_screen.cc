@@ -136,6 +136,9 @@ static void rna_Area_type_set(PointerRNA *ptr, int value)
   }
 
   ScrArea *area = static_cast<ScrArea *>(ptr->data);
+  if (ED_area_is_type_fixed(area) && value != area->spacetype) {
+    return;
+  }
   /* Empty areas are locked.
    * Space types that are not registered cannot be created either. */
   if ((value == SPACE_EMPTY) || (area->spacetype == SPACE_EMPTY) ||
@@ -215,6 +218,9 @@ static const EnumPropertyItem *rna_Area_ui_type_itemf(bContext *C,
     if (!item_from->identifier[0] || ELEM(item_from->value, SPACE_TOPBAR, SPACE_STATUSBAR)) {
       continue;
     }
+    if (ED_area_is_type_fixed(area) && item_from->value != area->spacetype) {
+      continue;
+    }
     /* Skip space types that are not registered, they cannot be created. */
     if (item_from->value != SPACE_EMPTY && !BKE_spacetype_exists(item_from->value) &&
         item_from->value != area->spacetype)
@@ -276,6 +282,9 @@ static void rna_Area_ui_type_set(PointerRNA *ptr, int value)
 {
   ScrArea *area = static_cast<ScrArea *>(ptr->data);
   const int space_type = value >> 16;
+  if (ED_area_is_type_fixed(area) && space_type != area->spacetype) {
+    return;
+  }
   /* Empty areas are locked. */
   if ((space_type == SPACE_EMPTY) || (area->spacetype == SPACE_EMPTY)) {
     return;

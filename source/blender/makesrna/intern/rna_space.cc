@@ -6380,6 +6380,7 @@ static void rna_def_space_properties(BlenderRNA *brna)
   prop = RNA_def_property(srna, "outliner_sync", PROP_ENUM, PROP_NONE);
   RNA_def_property_enum_sdna(prop, nullptr, "outliner_sync");
   RNA_def_property_enum_items(prop, tab_sync_items);
+  RNA_def_property_enum_default(prop, PROPERTIES_SYNC_ALWAYS);
   RNA_def_property_ui_text(prop,
                            "Outliner Sync",
                            "Change to the corresponding tab when outliner data icons are clicked");

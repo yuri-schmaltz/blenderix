@@ -12,6 +12,7 @@
 #include "DNA_material_types.h"
 #include "DNA_object_types.h"
 #include "ED_transverts.hh"
+#include "RE_engine.h"
 
 namespace blender::nodes {
 struct BundleKey {
@@ -388,7 +389,9 @@ bool ANIM_bone_in_visible_collection(const bArmature * /*arm*/, const Bone * /*b
   return false;
 }
 
-struct RenderEngineType;
+static RenderEngineType mesh_only_eevee_engine = {
+    nullptr, nullptr, "BLENDER_EEVEE", "EEVEE", RE_INTERNAL};
+ListBaseT<RenderEngineType> R_engines = {&mesh_only_eevee_engine, &mesh_only_eevee_engine};
 RenderEngineType *RE_engines_find(const char * /*idname*/)
 {
   return nullptr;

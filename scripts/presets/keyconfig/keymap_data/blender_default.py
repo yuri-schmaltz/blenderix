@@ -513,24 +513,6 @@ def _template_items_gizmo_tweak_value_drag():
     ]
 
 
-def _template_items_editmode_mesh_select_mode(params):
-    if params.legacy:
-        return [
-            op_menu("VIEW3D_MT_edit_mesh_select_mode", {"type": 'TAB', "value": 'PRESS', "ctrl": True}),
-        ]
-    else:
-        return [
-            (
-                "mesh.select_mode",
-                {"type": NUMBERS_1[i], "value": 'PRESS', **key_expand, **key_extend},
-                {"properties": [*prop_extend, *prop_expand, ("type", e)]}
-            )
-            for key_expand, prop_expand in (({}, ()), ({"ctrl": True}, (("use_expand", True),)))
-            for key_extend, prop_extend in (({}, ()), ({"shift": True}, (("use_extend", True),)))
-            for i, e in enumerate(('VERT', 'EDGE', 'FACE'))
-        ]
-
-
 def _template_items_uv_select_mode(params):
     if params.legacy:
         return [
@@ -543,7 +525,6 @@ def _template_items_uv_select_mode(params):
             # although it's not currently used for anything else.
             op_menu("IMAGE_MT_uvs_select_mode", {"type": 'TAB', "value": 'PRESS', "ctrl": True}),
 
-            *_template_items_editmode_mesh_select_mode(params),
             *(("uv.select_mode", {"type": NUMBERS_1[i], "value": 'PRESS'},
                {"properties": [("type", e)]})
               for i, e in enumerate(('VERTEX', 'EDGE', 'FACE'))),
@@ -3636,8 +3617,6 @@ def km_edit_mesh(params):
             (op_tool_cycle, "builtin.shrink_fatten"), params),
         ("mesh.bevel", {"type": 'B', "value": 'PRESS', "shift": True, "ctrl": True},
          {"properties": [("affect", 'VERTICES')]}),
-        # Selection modes.
-        *_template_items_editmode_mesh_select_mode(params),
         # Loop Select with alt. Double click in case MMB emulation is on (below).
         ("mesh.loop_select",
          {"type": params.select_mouse, "value": params.select_mouse_value, "alt": True}, None),

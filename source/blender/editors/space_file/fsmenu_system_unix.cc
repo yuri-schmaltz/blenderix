@@ -188,6 +188,9 @@ void fsmenu_read_system(FSMenu *fsmenu, int read_bookmarks)
 
     fp = setmntent(MOUNTED, "r");
     if (fp == nullptr) {
+      fp = setmntent("/proc/self/mounts", "r");
+    }
+    if (fp == nullptr) {
       CLOG_WARN(&LOG, "Could not get a list of mounted file-systems");
     }
     else {

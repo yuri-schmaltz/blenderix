@@ -30,8 +30,6 @@ class OUTLINER_HT_header(Header):
         scene = context.scene
         ks = context.scene.keying_sets.active
 
-        layout.template_header()
-
         layout.prop(space, "display_mode", icon_only=True)
 
         if display_mode == 'DATA_API':
