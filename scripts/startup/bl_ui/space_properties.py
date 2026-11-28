@@ -28,8 +28,20 @@ class PROPERTIES_PT_navigation_bar(Panel):
             row.prop_tabs_enum(view, "context")
 
 
+class PROPERTIES_PT_selection_required(Panel):
+    bl_space_type = 'PROPERTIES'
+    bl_region_type = 'WINDOW'
+    bl_context = 'selection_required'
+    bl_label = "Selection Required"
+    bl_options = {'HIDE_HEADER'}
+
+    def draw(self, _context):
+        self.layout.label(text="Select a mesh to view its properties", icon='INFO')
+
+
 classes = (
     PROPERTIES_PT_navigation_bar,
+    PROPERTIES_PT_selection_required,
 )
 
 if __name__ == "__main__":  # only for live edit.

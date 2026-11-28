@@ -224,7 +224,8 @@ void ED_buttons_navbar_menu(bContext *C, ui::Layout *layout, void * /*arg*/)
 Vector<eSpaceButtons_Context> ED_buttons_tabs_list(const SpaceProperties *sbuts, bool apply_filter)
 {
   Vector<eSpaceButtons_Context> tabs;
-  const int available_tabs = sbuts->pathflag & (apply_filter ? sbuts->visible_tabs : -1);
+  const int available_tabs = (sbuts->pathflag | buttons_persistent_tabs) &
+                             (apply_filter ? sbuts->visible_tabs : -1);
   /* Panel polls can read the current tab through this dynamic RNA enum. */
   const int tabs_mask = available_tabs | sbuts->runtime->tab_being_polled;
 
@@ -337,9 +338,11 @@ bool ED_buttons_tab_has_search_result(SpaceProperties *sbuts, const int index)
 
 static bool property_search_for_context(const bContext *C, ARegion *region, SpaceProperties *sbuts)
 {
-  const char *contexts[2] = {buttons_main_region_context_string(sbuts->mainb), nullptr};
-
   buttons_context_compute(C, sbuts);
+  if (!(sbuts->pathflag & (1 << sbuts->mainb))) {
+    return false;
+  }
+  const char *contexts[2] = {buttons_main_region_context_string(sbuts->mainb), nullptr};
   return ED_region_property_search(
       C, region, &region->runtime->type->paneltypes, contexts, nullptr);
 }
@@ -534,7 +537,10 @@ static void buttons_main_region_layout(const bContext *C, ARegion *region)
   buttons_apply_filter(sbuts);
 
   buttons_context_compute(C, sbuts);
-  buttons_main_region_layout_properties(C, region, buttons_main_region_context_string(sbuts->mainb));
+  const bool has_properties = (sbuts->pathflag & (1 << sbuts->mainb)) != 0;
+  const char *tab_context = has_properties ? buttons_main_region_context_string(sbuts->mainb) :
+                                             "selection_required";
+  buttons_main_region_layout_properties(C, region, tab_context);
 
   if (region->flag & RGN_FLAG_SEARCH_FILTER_ACTIVE) {
     buttons_main_region_property_search(C, sbuts, region);

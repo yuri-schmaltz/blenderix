@@ -7,6 +7,21 @@ from pathlib import Path
 import bpy
 
 
+def check_properties_tabs(window, active_object):
+    area = next(area for area in window.screen.areas if area.type == "PROPERTIES")
+    region = next(region for region in area.regions if region.type == "WINDOW")
+    with bpy.context.temp_override(window=window, area=area, region=region):
+        space = area.spaces.active
+        original_tab = space.context
+        for tab in ("SCENE", "OBJECT", "MODIFIER", "DATA"):
+            space.context = tab
+            bpy.ops.wm.redraw_timer(type="DRAW_WIN_SWAP", iterations=1)
+            assert space.context == tab
+            if tab != "SCENE":
+                assert bpy.context.object == active_object
+        space.context = original_tab
+
+
 def check_flows():
     window = bpy.context.window_manager.windows[0]
     screen = window.screen
@@ -17,8 +32,11 @@ def check_flows():
         bpy.ops.wm.redraw_timer(type="DRAW_WIN_SWAP", iterations=2)
         bpy.ops.object.select_all(action="SELECT")
         bpy.ops.object.delete()
+        check_properties_tabs(window, None)
         assert bpy.ops.mesh.primitive_cube_add() == {"FINISHED"}
         cube = bpy.context.object
+        bpy.ops.wm.redraw_timer(type="DRAW_WIN_SWAP", iterations=1)
+        check_properties_tabs(window, cube)
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.select_all(action="SELECT")
         bpy.ops.mesh.subdivide()

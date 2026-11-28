@@ -743,6 +743,7 @@ void buttons_context_compute(const bContext *C, SpaceProperties *sbuts)
   }
   const ARegionType &region_type = *BKE_regiontype_from_id(
       BKE_spacetype_from_id(SPACE_PROPERTIES), RGN_TYPE_WINDOW);
+  sbuts->dataicon = ICON_OUTLINER_DATA_MESH;
   for (int i = 0; i < BCONTEXT_TOT; i++) {
     const eSpaceButtons_Context tab = eSpaceButtons_Context(i);
     if (!buttons_context_path(C, sbuts, path, tab, pflag)) {
@@ -782,10 +783,11 @@ void buttons_context_compute(const bContext *C, SpaceProperties *sbuts)
    * back, the tab is activated again */
   sbuts->mainb = sbuts->mainbuser;
 
-  if (!(flag & (1 << sbuts->mainb)) && (sbuts->flag & SB_SHADING_CONTEXT)) {
+  const int selectable_tabs = flag | buttons_persistent_tabs;
+  if (!(selectable_tabs & (1 << sbuts->mainb)) && (sbuts->flag & SB_SHADING_CONTEXT)) {
     sbuts->mainb = buttons_shading_new_context(C, flag);
   }
-  if (!(flag & (1 << sbuts->mainb))) {
+  if (!(selectable_tabs & (1 << sbuts->mainb))) {
     if (flag & (1 << BCONTEXT_OBJECT)) {
       sbuts->mainb = BCONTEXT_OBJECT;
     }

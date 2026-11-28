@@ -11,10 +11,14 @@
 #include "BLI_bitmap.hh"
 
 #include "DNA_listBase.h"
+#include "DNA_space_enums.h"
 
 #include "RNA_types.hh"
 
 namespace blender {
+
+inline constexpr int buttons_persistent_tabs = (1 << BCONTEXT_SCENE) | (1 << BCONTEXT_OBJECT) |
+                                                (1 << BCONTEXT_MODIFIER) | (1 << BCONTEXT_DATA);
 
 struct ARegionType;
 struct ID;
