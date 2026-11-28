@@ -588,7 +588,8 @@ static TransConvertTypeInfo *convert_type_get(const TransInfo *t)
   if (t->options & CTX_EDGE_DATA) {
     return &TransConvertType_MeshEdge;
   }
-  if (t->spacetype != SPACE_VIEW3D) {
+  /* Scripted transforms also run without a 3D View context. */
+  if (!ELEM(t->spacetype, SPACE_VIEW3D, SPACE_EMPTY)) {
     return nullptr;
   }
   if (t->obedit_type != -1) {
