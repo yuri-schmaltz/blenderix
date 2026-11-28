@@ -15,6 +15,8 @@ set(INC
   ../../../source/blender/blenlib
   ../../../source/blender/editors/include
   ../../../source/blender/makesdna
+  ../../../source/blender/makesrna
+  ../../../source/blender/render
 )
 
 if(WITH_BUILDINFO)
