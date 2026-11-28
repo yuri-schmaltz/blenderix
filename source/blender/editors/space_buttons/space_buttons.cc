@@ -59,6 +59,8 @@ namespace blender {
 /** \name Default Callbacks for Properties Space
  * \{ */
 
+static constexpr short BUTTONS_NAV_BAR_HEIGHT = HEADERY + 2 * HEADER_PADDING_Y;
+
 static SpaceLink *buttons_create(const ScrArea * /*area*/, const Scene * /*scene*/)
 {
   ARegion *region;
@@ -135,7 +137,8 @@ static void buttons_init(wmWindowManager * /*wm*/, ScrArea *area)
   }
 
   ARegion *region = BKE_area_find_region_type(area, RGN_TYPE_NAV_BAR);
-  if (region && region->alignment != RGN_ALIGN_TOP) {
+  if (region && (region->alignment != RGN_ALIGN_TOP ||
+                 region->sizey < BUTTONS_NAV_BAR_HEIGHT)) {
     region->alignment = RGN_ALIGN_TOP;
     region->sizex = 0;
     region->sizey = 0;
@@ -1080,7 +1083,7 @@ void ED_spacetype_buttons()
   art = MEM_new_zeroed<ARegionType>("spacetype nav buttons region");
   art->regionid = RGN_TYPE_NAV_BAR;
   art->prefsizex = AREAMINX;
-  art->prefsizey = HEADERY;
+  art->prefsizey = BUTTONS_NAV_BAR_HEIGHT;
   art->keymapflag = ED_KEYMAP_UI | ED_KEYMAP_FRAMES | ED_KEYMAP_NAVBAR;
   art->init = buttons_navigation_bar_region_init;
   art->draw = buttons_navigation_bar_region_draw;
