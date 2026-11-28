@@ -816,6 +816,9 @@ endif()
 
 # Unit testing
 option(WITH_GTESTS "Enable GTest unit testing" OFF)
+if(UNIX AND NOT APPLE)
+  option(WITH_STRICT_BLENDER_LINK "Fail when linking BlenderiX with unresolved symbols" OFF)
+endif()
 option(WITH_GPU_RENDER_TESTS "\
 Enable GPU render related unit testing (EEVEE, Workbench, Hydra Storm and Grease Pencil)"
   OFF

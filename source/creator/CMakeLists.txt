@@ -318,15 +318,12 @@ if(WITH_PYTHON_MODULE)
 
 else()
   add_executable(blender ${EXETYPE} ${SRC})
-  if(UNIX AND NOT APPLE)
+  if(UNIX AND NOT APPLE AND NOT WITH_STRICT_BLENDER_LINK)
     # The mesh-only fork removes several non-mesh subsystems (asset catalogs,
     # sequencer strips, grease pencil, action slots, ...), but a number of
     # upstream editor translation units still reference them. Allow the linker
     # to leave those symbols unresolved instead of failing the whole build.
-    option(WITH_STRICT_BLENDER_LINK "Fail when linking BlenderiX with unresolved symbols" OFF)
-    if(NOT WITH_STRICT_BLENDER_LINK)
-      target_link_options(blender PRIVATE "-Wl,--unresolved-symbols=ignore-all")
-    endif()
+    target_link_options(blender PRIVATE "-Wl,--unresolved-symbols=ignore-all")
   endif()
   if(WITH_CPU_CHECK)
     # blender_cpu_check *NEEDS* to be linked first, there can be no exceptions
