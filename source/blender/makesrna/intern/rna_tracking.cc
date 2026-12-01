@@ -664,13 +664,10 @@ static MovieTrackingTrack *add_track_to_base(MovieClip *clip,
                                              const char *name,
                                              int frame)
 {
-  int width, height;
-  MovieClipUser user = {};
+  int width = 0, height = 0;
   MovieTrackingTrack *track;
 
-  user.framenr = 1;
-
-  BKE_movieclip_get_size(clip, &user, &width, &height);
+  UNUSED_VARS(clip);
 
   track = BKE_tracking_track_add(tracking, tracksbase, 0, 0, frame, width, height);
 

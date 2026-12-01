@@ -20,7 +20,6 @@
 #include "tree_display.hh"
 
 #include "tree_element_bone.hh"
-#include "tree_element_bone_collection.hh"
 #include "tree_element_edit_bone.hh"
 #include "tree_element_id_armature.hh"
 
@@ -49,10 +48,6 @@ void TreeElementIDArmature::expand(SpaceOutliner & /*space_outliner*/) const
     else {
       expand_bones();
     }
-  }
-
-  if (arm_.collection_array_num > 0) {
-    add_element<TreeElementBoneCollectionBase>({}, arm_);
   }
 }
 

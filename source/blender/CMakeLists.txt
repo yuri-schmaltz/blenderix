@@ -157,14 +157,9 @@ endif()
 foreach(_stub_target
   bf_animrig
   bf_asset_system
-  bf_compositor
-  bf_freestyle
-  bf_ikplugin
   bf_nodes
   bf_render
   bf_sequencer
-  bf_shader_fx
-  bf_simulation
 )
   if(NOT TARGET ${_stub_target})
     add_library(${_stub_target} INTERFACE)
@@ -190,9 +185,4 @@ if(NOT TARGET bf_nodes_shader)
   add_library(bf_nodes_shader INTERFACE)
   target_include_directories(bf_nodes_shader INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/nodes/shader/include")
   add_library(bf::nodes::shader ALIAS bf_nodes_shader)
-endif()
-if(NOT TARGET bf_intern_optional_openvdb)
-  add_library(bf_intern_optional_openvdb INTERFACE)
-  target_include_directories(bf_intern_optional_openvdb INTERFACE "${CMAKE_SOURCE_DIR}/intern/openvdb")
-  add_library(bf::intern::optional::openvdb ALIAS bf_intern_optional_openvdb)
 endif()

@@ -459,19 +459,7 @@ bool ED_imbuf_sample_poll(bContext *C)
       return true;
     }
     case SPACE_SEQ: {
-      SpaceSeq *sseq = area->spacedata.first_as<SpaceSeq>();
-
-      if (sseq->mainb != SEQ_DRAW_IMG_IMBUF) {
-        return false;
-      }
-      if (seq::editing_get(CTX_data_sequencer_scene(C)) == nullptr) {
-        return false;
-      }
-      ARegion *region = CTX_wm_region(C);
-      if (!(region && (region->regiontype == RGN_TYPE_PREVIEW))) {
-        return false;
-      }
-      return true;
+      return false;
     }
   }
 

@@ -25,7 +25,7 @@ std::unique_ptr<AbstractTreeDisplay> AbstractTreeDisplay::create_from_display_mo
     case SO_LIBRARIES:
       return std::make_unique<TreeDisplayLibraries>(space_outliner);
     case SO_SEQUENCE:
-      return std::make_unique<TreeDisplaySequencer>(space_outliner);
+      return std::make_unique<TreeDisplayViewLayer>(space_outliner);
     case SO_DATA_API:
       return std::make_unique<TreeDisplayDataAPI>(space_outliner);
     case SO_ID_ORPHANS:

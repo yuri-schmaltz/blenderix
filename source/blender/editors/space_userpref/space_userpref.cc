@@ -273,10 +273,6 @@ bUserAssetLibrary *ED_userpref_asset_library_new(const bContext *C,
   /* Activate new library in the UI for further setup. */
   ED_userpref_asset_library_active_set(*new_library);
 
-  if (new_library->flag & ASSET_LIBRARY_USE_REMOTE_URL) {
-    blender::asset_system::remote_library_request_download(*new_library);
-  }
-
   /* There's no dedicated notifier for the Preferences. */
   WM_main_add_notifier(NC_WINDOW | ND_SPACE_ASSET_PARAMS, nullptr);
   ed::asset::list::clear_all_library(C);

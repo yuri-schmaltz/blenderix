@@ -236,7 +236,6 @@ RNA_MAIN_LISTBASE_FUNCS_DEF(masks)
 RNA_MAIN_LISTBASE_FUNCS_DEF(materials)
 RNA_MAIN_LISTBASE_FUNCS_DEF(meshes)
 RNA_MAIN_LISTBASE_FUNCS_DEF(metaballs)
-RNA_MAIN_LISTBASE_FUNCS_DEF(movieclips)
 RNA_MAIN_LISTBASE_FUNCS_DEF(nodetrees)
 RNA_MAIN_LISTBASE_FUNCS_DEF(objects)
 RNA_MAIN_LISTBASE_FUNCS_DEF(paintcurves)
@@ -580,12 +579,6 @@ void RNA_def_main(BlenderRNA *brna)
        "Grease Pencil",
        "Grease Pencil data-blocks",
        RNA_def_main_grease_pencil},
-      {"movieclips",
-       "MovieClip",
-       "rna_Main_movieclips_begin",
-       "Movie Clips",
-       "Movie Clip data-blocks",
-       RNA_def_main_movieclips},
       {"masks", "Mask", "rna_Main_masks_begin", "Masks", "Masks data-blocks", RNA_def_main_masks},
       {"linestyles",
        "FreestyleLineStyle",

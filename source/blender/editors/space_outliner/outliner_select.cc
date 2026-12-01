@@ -63,8 +63,6 @@
 #include "ANIM_bone_collections.hh"
 
 #include "outliner_intern.hh"
-#include "tree/tree_element_grease_pencil_node.hh"
-#include "tree/tree_element_seq.hh"
 #include "tree/tree_iterator.hh"
 
 namespace blender::ed::outliner {
@@ -196,10 +194,10 @@ static void do_outliner_object_select_recursive(
   }
 }
 
-static void do_outliner_bone_select_recursive(bArmature *arm, Bone *bone_parent, bool select)
+static void do_outliner_bone_select_recursive(bArmature * /*arm*/, Bone *bone_parent, bool select)
 {
   for (Bone &bone : bone_parent->childbase) {
-    if (select && animrig::bone_is_selectable(arm, &bone)) {
+    if (select && ((bone.flag & BONE_UNSELECTABLE) == 0)) {
       bone.flag |= BONE_SELECTED;
     }
     else {
@@ -411,40 +409,10 @@ static void tree_element_gplayer_activate(bContext *C, TreeElement *te, TreeStor
   }
 }
 
-static void tree_element_grease_pencil_node_activate(bContext *C,
-                                                     TreeElement *te,
-                                                     TreeStoreElem *tselem)
+static void tree_element_grease_pencil_node_activate(bContext * /*C*/,
+                                                     TreeElement * /*te*/,
+                                                     TreeStoreElem * /*tselem*/)
 {
-  GreasePencil &grease_pencil = *id_cast<GreasePencil *>(tselem->id);
-  bke::greasepencil::TreeNode &node = tree_element_cast<TreeElementGreasePencilNode>(te)->node();
-
-  if (node.is_layer()) {
-    if (grease_pencil.has_active_group()) {
-      WM_msg_publish_rna_prop(CTX_wm_message_bus(C),
-                              &grease_pencil.id,
-                              &grease_pencil,
-                              GreasePencilv3LayerGroup,
-                              active);
-    }
-    WM_msg_publish_rna_prop(
-        CTX_wm_message_bus(C), &grease_pencil.id, &grease_pencil, GreasePencilv3Layers, active);
-  }
-  if (node.is_group()) {
-    if (grease_pencil.has_active_layer()) {
-      WM_msg_publish_rna_prop(
-          CTX_wm_message_bus(C), &grease_pencil.id, &grease_pencil, GreasePencilv3Layers, active);
-    }
-    WM_msg_publish_rna_prop(CTX_wm_message_bus(C),
-                            &grease_pencil.id,
-                            &grease_pencil,
-                            GreasePencilv3LayerGroup,
-                            active);
-  }
-
-  grease_pencil.set_active_node(&node);
-
-  DEG_id_tag_update(&grease_pencil.id, ID_RECALC_GEOMETRY);
-  WM_event_add_notifier(C, NC_GPENCIL | ND_DATA | NA_SELECTED, &grease_pencil);
 }
 
 static void tree_element_bonecollection_activate(bContext *C,
@@ -484,7 +452,7 @@ static void tree_element_posechannel_activate(bContext *C,
       }
 
       for (bPoseChannel &pchannel : ob_iter->pose->chanbase) {
-        animrig::bone_deselect(&pchannel);
+        pchannel.flag &= ~POSE_SELECTED;
       }
 
       if (ob != ob_iter) {
@@ -495,12 +463,10 @@ static void tree_element_posechannel_activate(bContext *C,
 
   Bone *bone = pchan->bone_get(*ob);
   if ((set == OL_SETSEL_EXTEND) && (pchan->flag & POSE_SELECTED)) {
-    animrig::bone_deselect(pchan);
+    pchan->flag &= ~POSE_SELECTED;
   }
   else {
-    if (animrig::bone_is_visible(arm, {pchan, bone})) {
-      animrig::bone_select(pchan);
-    }
+    pchan->flag |= POSE_SELECTED;
     arm->act_bone = bone;
   }
 
@@ -543,7 +509,7 @@ static void tree_element_bone_activate(bContext *C,
     bone->flag &= ~BONE_SELECTED;
   }
   else {
-    if (animrig::bone_is_visible(arm, bone) && ((bone->flag & BONE_UNSELECTABLE) == 0)) {
+    if ((bone->flag & BONE_UNSELECTABLE) == 0) {
       bone->flag |= BONE_SELECTED;
     }
     arm->act_bone = bone;
@@ -652,61 +618,15 @@ static void tree_element_constraint_activate(bContext *C,
   WM_event_add_notifier(C, NC_OBJECT | ND_CONSTRAINT, ob);
 }
 
-static void tree_element_strip_activate(bContext *C,
-                                        WorkSpace *workspace,
-                                        TreeElement *te,
-                                        const eOLSetState set)
+static void tree_element_strip_activate(bContext * /*C*/,
+                                        WorkSpace * /*workspace*/,
+                                        TreeElement * /*te*/,
+                                        const eOLSetState /*set*/)
 {
-  Scene *sequencer_scene = workspace->sequencer_scene;
-  if (!sequencer_scene) {
-    return;
-  }
-  const TreeElementStrip *te_strip = tree_element_cast<TreeElementStrip>(te);
-  Strip *strip = &te_strip->get_strip();
-  Editing *ed = seq::editing_get(sequencer_scene);
-
-  if (BLI_findindex(ed->current_strips(), strip) != -1) {
-    if (set == OL_SETSEL_EXTEND) {
-      seq::select_active_set(sequencer_scene, nullptr);
-    }
-
-    if ((set == OL_SETSEL_EXTEND) && strip->flag & SEQ_SELECT) {
-      strip->flag &= ~SEQ_SELECT;
-    }
-    else {
-      strip->flag |= SEQ_SELECT;
-      seq::select_active_set(sequencer_scene, strip);
-    }
-  }
-
-  WM_event_add_notifier(C, NC_SCENE | ND_SEQUENCER | NA_SELECTED, sequencer_scene);
 }
 
-static void tree_element_strip_dup_activate(WorkSpace *workspace, TreeElement * /*te*/)
+static void tree_element_strip_dup_activate(WorkSpace * /*workspace*/, TreeElement * /*te*/)
 {
-  Scene *sequencer_scene = workspace->sequencer_scene;
-  if (!sequencer_scene) {
-    return;
-  }
-  Editing *ed = seq::editing_get(sequencer_scene);
-
-#if 0
-  select_single_seq(strip, 1);
-#endif
-  Strip *p = ed->current_strips()->first();
-  while (p) {
-    if ((!p->data) || (!p->data->stripdata) || (p->data->stripdata->filename[0] == '\0')) {
-      p = p->next;
-      continue;
-    }
-
-#if 0
-    if (STREQ(p->strip->stripdata->filename, strip->data->stripdata->filename)) {
-      select_single_seq(p, 0);
-    }
-#endif
-    p = p->next;
-  }
 }
 
 static void tree_element_master_collection_activate(const bContext *C)
@@ -958,29 +878,14 @@ static eOLDrawState tree_element_bone_collection_state_get(const TreeElement *te
   return OL_DRAWSEL_NONE;
 }
 
-static eOLDrawState tree_element_strip_state_get(const WorkSpace *workspace, const TreeElement *te)
+static eOLDrawState tree_element_strip_state_get(const WorkSpace * /*workspace*/,
+                                                 const TreeElement * /*te*/)
 {
-  const Scene *sequencer_scene = workspace->sequencer_scene;
-  if (!sequencer_scene) {
-    return OL_DRAWSEL_NONE;
-  }
-  const TreeElementStrip *te_strip = tree_element_cast<TreeElementStrip>(te);
-  const Strip *strip = &te_strip->get_strip();
-  const Editing *ed = seq::editing_get(sequencer_scene);
-
-  if (ed && ed->act_strip == strip && strip->flag & SEQ_SELECT) {
-    return OL_DRAWSEL_NORMAL;
-  }
   return OL_DRAWSEL_NONE;
 }
 
-static eOLDrawState tree_element_strip_dup_state_get(const TreeElement *te)
+static eOLDrawState tree_element_strip_dup_state_get(const TreeElement * /*te*/)
 {
-  const TreeElementStripDuplicate *te_dup = tree_element_cast<TreeElementStripDuplicate>(te);
-  const Strip *strip = &te_dup->get_strip();
-  if (strip->flag & SEQ_SELECT) {
-    return OL_DRAWSEL_NORMAL;
-  }
   return OL_DRAWSEL_NONE;
 }
 
@@ -992,13 +897,8 @@ static eOLDrawState tree_element_gplayer_state_get(const TreeElement *te)
   return OL_DRAWSEL_NONE;
 }
 
-static eOLDrawState tree_element_grease_pencil_node_state_get(const TreeElement *te)
+static eOLDrawState tree_element_grease_pencil_node_state_get(const TreeElement * /*te*/)
 {
-  GreasePencil &grease_pencil = *id_cast<GreasePencil *>(te->store_elem->id);
-  bke::greasepencil::TreeNode &node = tree_element_cast<TreeElementGreasePencilNode>(te)->node();
-  if (node.is_layer() && grease_pencil.is_layer_active(&node.as_layer())) {
-    return OL_DRAWSEL_NORMAL;
-  }
   return OL_DRAWSEL_NONE;
 }
 

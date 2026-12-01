@@ -10,7 +10,6 @@
 
 #include "BKE_scene_runtime.hh"
 
-#include "intern/eval/deg_eval_runtime_backup_sequencer.h"
 
 namespace blender {
 
@@ -32,7 +31,6 @@ class SceneBackup {
 
   bke::SceneAudioRuntime audio_runtime;
   float rigidbody_last_time;
-  SequencerBackup sequencer_backup;
 };
 
 }  // namespace deg

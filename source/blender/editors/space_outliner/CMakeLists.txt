@@ -36,28 +36,23 @@ set(SRC
   tree/tree_display_override_library_hierarchies.cc
   tree/tree_display_override_library_properties.cc
   tree/tree_display_scenes.cc
-  tree/tree_display_sequencer.cc
   tree/tree_display_view_layer.cc
   tree/tree_element.cc
   tree/tree_element_action_slot.cc
   tree/tree_element_anim_data.cc
   tree/tree_element_bone.cc
-  tree/tree_element_bone_collection.cc
   tree/tree_element_collection.cc
   tree/tree_element_constraint.cc
   tree/tree_element_defgroup.cc
   tree/tree_element_driver.cc
   tree/tree_element_edit_bone.cc
   tree/tree_element_gpencil_layer.cc
-  tree/tree_element_grease_pencil_node.cc
   tree/tree_element_id.cc
-  tree/tree_element_id_action.cc
   tree/tree_element_id_armature.cc
   tree/tree_element_id_base.cc
   tree/tree_element_id_collection.cc
   tree/tree_element_id_curve.cc
   tree/tree_element_id_gpencil_legacy.cc
-  tree/tree_element_id_grease_pencil.cc
   tree/tree_element_id_library.cc
   tree/tree_element_id_linestyle.cc
   tree/tree_element_id_mesh.cc
@@ -76,7 +71,6 @@ set(SRC
   tree/tree_element_pose.cc
   tree/tree_element_rna.cc
   tree/tree_element_scene_objects.cc
-  tree/tree_element_seq.cc
   tree/tree_element_shapekey.cc
   tree/tree_element_view_collection.cc
   tree/tree_element_view_layer.cc
@@ -89,22 +83,18 @@ set(SRC
   tree/tree_element_action_slot.hh
   tree/tree_element_anim_data.hh
   tree/tree_element_bone.hh
-  tree/tree_element_bone_collection.hh
   tree/tree_element_collection.hh
   tree/tree_element_constraint.hh
   tree/tree_element_defgroup.hh
   tree/tree_element_driver.hh
   tree/tree_element_edit_bone.hh
   tree/tree_element_gpencil_layer.hh
-  tree/tree_element_grease_pencil_node.hh
   tree/tree_element_id.hh
-  tree/tree_element_id_action.hh
   tree/tree_element_id_armature.hh
   tree/tree_element_id_base.hh
   tree/tree_element_id_collection.hh
   tree/tree_element_id_curve.hh
   tree/tree_element_id_gpencil_legacy.hh
-  tree/tree_element_id_grease_pencil.hh
   tree/tree_element_id_library.hh
   tree/tree_element_id_linestyle.hh
   tree/tree_element_id_mesh.hh
@@ -123,7 +113,6 @@ set(SRC
   tree/tree_element_pose.hh
   tree/tree_element_rna.hh
   tree/tree_element_scene_objects.hh
-  tree/tree_element_seq.hh
   tree/tree_element_shapekey.hh
   tree/tree_element_view_collection.hh
   tree/tree_element_view_layer.hh

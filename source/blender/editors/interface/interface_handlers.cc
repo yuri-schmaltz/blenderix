@@ -9009,8 +9009,7 @@ static bool numedit_but_TRACKPREVIEW(
   }
 
   if (!scopes->track_locked) {
-    const MovieClip *clip = CTX_data_edit_movieclip(C);
-    const int clip_framenr = BKE_movieclip_remap_scene_to_clip_frame(clip, scopes->scene_framenr);
+    const int clip_framenr = scopes->scene_framenr;
     if (scopes->marker->framenr != clip_framenr) {
       scopes->marker = BKE_tracking_marker_ensure(scopes->track, clip_framenr);
     }

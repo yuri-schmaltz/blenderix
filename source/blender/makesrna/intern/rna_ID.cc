@@ -492,9 +492,6 @@ short RNA_type_to_ID_code(const StructRNA *type)
   if (base_type == RNA_MetaBall) {
     return ID_MB;
   }
-  if (base_type == RNA_MovieClip) {
-    return ID_MC;
-  }
   if (base_type == RNA_Mesh) {
     return ID_ME;
   }
@@ -598,7 +595,7 @@ StructRNA *ID_code_to_RNA_type(short idcode)
     case ID_MB:
       return RNA_MetaBall;
     case ID_MC:
-      return RNA_MovieClip;
+      return RNA_ID;
     case ID_ME:
       return RNA_Mesh;
     case ID_MSK:

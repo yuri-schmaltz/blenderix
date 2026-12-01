@@ -51,12 +51,9 @@ set(SRC
   intern/eval/deg_eval_runtime_backup.cc
   intern/eval/deg_eval_runtime_backup_animation.cc
   intern/eval/deg_eval_runtime_backup_modifier.cc
-  intern/eval/deg_eval_runtime_backup_movieclip.cc
   intern/eval/deg_eval_runtime_backup_object.cc
   intern/eval/deg_eval_runtime_backup_pose.cc
   intern/eval/deg_eval_runtime_backup_scene.cc
-  intern/eval/deg_eval_runtime_backup_sequence.cc
-  intern/eval/deg_eval_runtime_backup_sequencer.cc
   intern/eval/deg_eval_runtime_backup_sound.cc
   intern/eval/deg_eval_runtime_backup_volume.cc
   intern/eval/deg_eval_stats.cc
@@ -119,12 +116,9 @@ set(SRC
   intern/eval/deg_eval_runtime_backup.h
   intern/eval/deg_eval_runtime_backup_animation.h
   intern/eval/deg_eval_runtime_backup_modifier.h
-  intern/eval/deg_eval_runtime_backup_movieclip.h
   intern/eval/deg_eval_runtime_backup_object.h
   intern/eval/deg_eval_runtime_backup_pose.h
   intern/eval/deg_eval_runtime_backup_scene.h
-  intern/eval/deg_eval_runtime_backup_sequence.h
-  intern/eval/deg_eval_runtime_backup_sequencer.h
   intern/eval/deg_eval_runtime_backup_sound.h
   intern/eval/deg_eval_runtime_backup_volume.h
   intern/eval/deg_eval_stats.h

@@ -66,7 +66,7 @@ static void rna_Mask_update_parent(Main *bmain, Scene *scene, PointerRNA *ptr)
                                                                            parent->parent);
 
       if (tracking_object) {
-        int clip_framenr = BKE_movieclip_remap_scene_to_clip_frame(clip, scene->r.cfra);
+        int clip_framenr = scene->r.cfra;
 
         if (parent->type == MASK_PARENT_POINT_TRACK) {
           MovieTrackingTrack *track = BKE_tracking_object_find_track_with_name(tracking_object,
@@ -77,7 +77,7 @@ static void rna_Mask_update_parent(Main *bmain, Scene *scene, PointerRNA *ptr)
             float marker_pos_ofs[2], parmask_pos[2];
             MovieClipUser user = {};
 
-            BKE_movieclip_user_set_frame(&user, scene->r.cfra);
+            user.framenr = scene->r.cfra;
 
             add_v2_v2v2(marker_pos_ofs, marker->pos, track->offset);
 

@@ -2114,15 +2114,7 @@ static void stampdata(
   }
 
   if (use_dynamic && scene->r.stamp & R_STAMP_SEQSTRIP) {
-    const Strip *strip = seq::strip_topmost_get(scene, scene->r.cfra);
-
-    if (strip) {
-      STRNCPY_UTF8(text, strip->name + 2);
-    }
-    else {
-      STRNCPY_UTF8(text, "<none>");
-    }
-
+    STRNCPY_UTF8(text, "<none>");
     SNPRINTF_UTF8(stamp_data->strip, do_prefix ? "Strip %s" : "%s", text);
   }
   else {

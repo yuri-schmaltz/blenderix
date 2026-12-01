@@ -596,29 +596,6 @@ class USERPREF_PT_edit_node_editor(EditingPanel, CenterAlignMixIn, Panel):
         layout.prop(edit, "node_preview_resolution", text="Preview Resolution")
 
 
-class USERPREF_PT_edit_sequence_editor(EditingPanel, CenterAlignMixIn, Panel):
-    bl_label = "Video Sequencer"
-    bl_options = {'DEFAULT_CLOSED'}
-
-    def draw_centered(self, context, layout):
-        prefs = context.preferences
-        edit = prefs.edit
-
-        layout.prop(edit, "clamp_strips_by_default")
-
-
-class USERPREF_PT_edit_sequence_editor_new_strips(EditingPanel, CenterAlignMixIn, Panel):
-    bl_label = "New Strips"
-    bl_parent_id = "USERPREF_PT_edit_sequence_editor"
-
-    def draw_centered(self, context, layout):
-        prefs = context.preferences
-        edit = prefs.edit
-
-        layout.prop(edit, "default_strip_length", text="Strip Length")
-        layout.prop(edit, "connect_strips_by_default", text="Connect Movie Strips")
-
-
 class USERPREF_PT_edit_misc(EditingPanel, CenterAlignMixIn, Panel):
     bl_label = "Miscellaneous"
     bl_options = {'DEFAULT_CLOSED'}
@@ -784,28 +761,6 @@ class USERPREF_PT_system_memory(SystemPanel, CenterAlignMixIn, Panel):
 
         col = layout.column()
         col.prop(system, "nodes_stack_limit")
-
-
-class USERPREF_PT_system_video_sequencer(SystemPanel, CenterAlignMixIn, Panel):
-    bl_label = "Video Sequencer"
-
-    def draw_centered(self, context, layout):
-        prefs = context.preferences
-        system = prefs.system
-
-        layout.prop(system, "memory_cache_limit")
-
-        layout.separator()
-
-        layout.prop(system, "sequencer_proxy_setup")
-
-        layout.separator()
-
-        layout.prop(system, "use_hardware_video_decoding")
-        if prefs.experimental.use_video_decoding_debug and prefs.view.show_developer_ui:
-            row = layout.row()
-            row.active = system.use_hardware_video_decoding
-            row.prop(system, "video_decoding_device")
 
 
 # -----------------------------------------------------------------------------
@@ -1315,21 +1270,6 @@ class USERPREF_PT_theme_collection_colors(ThemePanel, CenterAlignMixIn, Panel):
 
         flow = layout.grid_flow(row_major=False, columns=2, even_columns=True, even_rows=False, align=False)
         for i, ui in enumerate(theme.collection_color, 1):
-            flow.prop(ui, "color", text=iface_("Color {:d}").format(i), translate=False)
-
-
-class USERPREF_PT_theme_strip_colors(ThemePanel, CenterAlignMixIn, Panel):
-    bl_label = "Sequencer Strip Color Tags"
-    bl_options = {'DEFAULT_CLOSED'}
-    bl_parent_id = "USERPREF_PT_theme_color_sets"
-
-    def draw_centered(self, context, layout):
-        theme = context.preferences.themes[0]
-
-        layout.use_property_split = True
-
-        flow = layout.grid_flow(row_major=False, columns=2, even_columns=True, even_rows=False, align=False)
-        for i, ui in enumerate(theme.strip_color, 1):
             flow.prop(ui, "color", text=iface_("Color {:d}").format(i), translate=False)
 
 
@@ -2965,8 +2905,6 @@ classes = (
     USERPREF_PT_edit_weight_paint,
     USERPREF_PT_edit_gpencil,
     USERPREF_PT_edit_node_editor,
-    USERPREF_PT_edit_sequence_editor,
-    USERPREF_PT_edit_sequence_editor_new_strips,
     USERPREF_PT_edit_misc,
 
 
@@ -2974,7 +2912,6 @@ classes = (
     USERPREF_PT_system_os_settings,
     USERPREF_PT_system_network,
     USERPREF_PT_system_memory,
-    USERPREF_PT_system_video_sequencer,
 
     USERPREF_MT_interface_theme_presets,
     USERPREF_PT_theme,
@@ -2987,7 +2924,6 @@ classes = (
     USERPREF_PT_theme_color_sets,
     USERPREF_PT_theme_bone_color_sets,
     USERPREF_PT_theme_collection_colors,
-    USERPREF_PT_theme_strip_colors,
 
     USERPREF_PT_file_paths_data,
     USERPREF_PT_file_paths_render,

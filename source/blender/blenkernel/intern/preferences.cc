@@ -318,24 +318,9 @@ void BKE_preferences_remote_asset_library_url_set(bUserAssetLibrary *library,
 {
   /* Always trim white-space off of URLs. */
   remote_url.trim().copy_bytes_truncated(library->remote_url);
-
-  const bool ends_in_top_meta_file = asset_system::remote_library_url_ends_with_top_meta_file_name(
-      library->remote_url);
-
-  if (!ends_in_top_meta_file) {
-    url_ensure_trailing_slash(library->remote_url);
-  }
-
-  /* Update location cache path. */
-  const std::string library_dirpath =
-      asset_system::is_online_essentials_url(library->remote_url) ?
-          /* Special (unusual) case: When the URL path matches the online essentials URL, use the
-           * online essentials cache directory path. Otherwise the downloader deduplicates the
-           * requests, and only downloads file to one of the directories. */
-          std::string{asset_system::online_essentials_cache_directory_path()} :
-          asset_system::remote_library_cache_directory_path_from_url(remote_url);
-  STRNCPY(library->dirpath, library_dirpath.c_str());
-  STRNCPY(library->resolved_dirpath, AS_asset_library_resolve_path(library->dirpath).c_str());
+  url_ensure_trailing_slash(library->remote_url);
+  library->dirpath[0] = '\0';
+  library->resolved_dirpath[0] = '\0';
 }
 
 void BKE_preferences_remote_asset_library_auth_token_set(bUserAssetLibrary *library,

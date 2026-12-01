@@ -2298,12 +2298,7 @@ void DepsgraphNodeBuilder::build_movieclip(MovieClip *clip)
   build_animdata(clip_id);
   build_parameters(clip_id);
   /* Movie clip evaluation. */
-  add_operation_node(clip_id,
-                     NodeType::PARAMETERS,
-                     OperationCode::MOVIECLIP_EVAL,
-                     [bmain = bmain_, clip_cow](blender::Depsgraph *depsgraph) {
-                       BKE_movieclip_eval_update(depsgraph, bmain, clip_cow);
-                     });
+  add_operation_node(clip_id, NodeType::PARAMETERS, OperationCode::MOVIECLIP_EVAL);
 }
 
 void DepsgraphNodeBuilder::build_lightprobe(LightProbe *probe)
@@ -2419,15 +2414,7 @@ void DepsgraphNodeBuilder::build_scene_sequencer(Scene *scene)
     return;
   }
   build_scene_audio(scene);
-  Scene *scene_cow = get_cow_datablock(scene);
-  add_operation_node(&scene->id,
-                     NodeType::SEQUENCER,
-                     OperationCode::SEQUENCES_EVAL,
-                     [scene_cow](blender::Depsgraph *depsgraph) {
-                       seq::eval_strips(depsgraph, scene_cow, &scene_cow->ed->seqbase);
-                     });
-  /* Make sure data for sequences is in the graph. */
-  seq::foreach_strip(&scene->ed->seqbase, strip_node_build_cb, this);
+  add_operation_node(&scene->id, NodeType::SEQUENCER, OperationCode::SEQUENCES_EVAL);
 }
 
 void DepsgraphNodeBuilder::build_scene_audio(Scene *scene)

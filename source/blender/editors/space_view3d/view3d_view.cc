@@ -436,13 +436,6 @@ void view3d_viewmatrix_set(const Depsgraph *depsgraph,
       float vec[3];
 
       copy_v3_v3(vec, ob_eval->object_to_world().location());
-      if (ob_eval->type == OB_ARMATURE && v3d->ob_center_bone[0]) {
-        bPoseChannel *pchan = BKE_pose_channel_find_name(ob_eval->pose, v3d->ob_center_bone);
-        if (pchan) {
-          copy_v3_v3(vec, pchan->pose_mat[3]);
-          mul_m4_v3(ob_eval->object_to_world().ptr(), vec);
-        }
-      }
       translate_m4(rv3d->viewmat, -vec[0], -vec[1], -vec[2]);
       use_lock_ofs = true;
     }

@@ -77,17 +77,9 @@ static eDRWColorManagementType drw_color_management_type_for_space_image(const S
   return eDRWColorManagementType::ViewTransform;
 }
 
-static eDRWColorManagementType drw_color_management_type_for_space_node(Main &bmain,
+static eDRWColorManagementType drw_color_management_type_for_space_node(Main & /*bmain*/,
                                                                         const SpaceNode &snode)
 {
-  if ((snode.flag & SNODE_BACKDRAW) && ED_node_is_compositor(&snode)) {
-    const blender::Image *image = BKE_image_ensure_viewer(
-        &bmain, IMA_TYPE_COMPOSITE, "Viewer Node");
-    if ((image->flag & IMA_VIEW_AS_RENDER) == 0) {
-      return eDRWColorManagementType::ViewTransform;
-    }
-  }
-
   const eSpaceNode_Flag display_channels_mode = static_cast<eSpaceNode_Flag>(snode.flag);
   const bool display_color_channel = (display_channels_mode & SNODE_SHOW_ALPHA) == 0;
   if (display_color_channel) {

@@ -45,7 +45,6 @@
 #  include "BKE_material.hh"
 #  include "BKE_mball.hh"
 #  include "BKE_mesh.hh"
-#  include "BKE_movieclip.hh"
 #  include "BKE_node.hh"
 #  include "BKE_object.hh"
 #  include "BKE_paint.hh"
@@ -620,40 +619,6 @@ static Palette *rna_Main_palettes_new(Main *bmain, const char *name)
   return static_cast<Palette *>(palette);
 }
 
-static MovieClip *rna_Main_movieclip_load(Main *bmain,
-                                          ReportList *reports,
-                                          const char *filepath,
-                                          bool check_existing)
-{
-  MovieClip *clip;
-
-  errno = 0;
-
-  if (check_existing) {
-    clip = BKE_movieclip_file_add_exists(bmain, filepath);
-  }
-  else {
-    clip = BKE_movieclip_file_add(bmain, filepath);
-  }
-
-  if (clip != nullptr) {
-    DEG_relations_tag_update(bmain);
-  }
-  else {
-    BKE_reportf(reports,
-                RPT_ERROR,
-                "Cannot read '%s': %s",
-                filepath,
-                errno ? strerror(errno) : RPT_("unable to load movie clip"));
-  }
-
-  id_us_min(id_cast<ID *>(clip));
-
-  WM_main_add_notifier(NC_ID | NA_ADDED, nullptr);
-
-  return clip;
-}
-
 static Mask *rna_Main_mask_new(Main *bmain, const char *name)
 {
   char safe_name[MAX_ID_NAME - 2];
@@ -796,7 +761,6 @@ RNA_MAIN_ID_TAG_FUNCS_DEF(particles, particles, ID_PA)
 RNA_MAIN_ID_TAG_FUNCS_DEF(palettes, palettes, ID_PAL)
 RNA_MAIN_ID_TAG_FUNCS_DEF(gpencils, gpencils, ID_GD_LEGACY)
 RNA_MAIN_ID_TAG_FUNCS_DEF(grease_pencils, grease_pencils, ID_GP)
-RNA_MAIN_ID_TAG_FUNCS_DEF(movieclips, movieclips, ID_MC)
 RNA_MAIN_ID_TAG_FUNCS_DEF(masks, masks, ID_MSK)
 RNA_MAIN_ID_TAG_FUNCS_DEF(linestyle, linestyles, ID_LS)
 RNA_MAIN_ID_TAG_FUNCS_DEF(cachefiles, cachefiles, ID_CF)
@@ -2015,59 +1979,6 @@ void RNA_def_main_grease_pencil(BlenderRNA *brna, PropertyRNA *cprop)
                   "Decrement user counter of all data-blocks used by this Grease Pencil");
   RNA_def_boolean(
       func, "do_ui_user", true, "", "Make sure interface does not reference this Grease Pencil");
-}
-
-void RNA_def_main_movieclips(BlenderRNA *brna, PropertyRNA *cprop)
-{
-  StructRNA *srna;
-  FunctionRNA *func;
-  PropertyRNA *parm;
-
-  RNA_def_property_srna(cprop, "BlendDataMovieClips");
-  srna = RNA_def_struct(brna, "BlendDataMovieClips", nullptr);
-  RNA_def_struct_sdna(srna, "Main");
-  RNA_def_struct_ui_text(srna, "Main Movie Clips", "Collection of movie clips");
-
-  func = RNA_def_function(srna, "tag", "rna_Main_movieclips_tag");
-  parm = RNA_def_boolean(func, "value", false, "Value", "");
-  RNA_def_parameter_flags(parm, PropertyFlag(0), PARM_REQUIRED);
-
-  func = RNA_def_function(srna, "remove", "rna_Main_ID_remove");
-  RNA_def_function_flag(func, FUNC_USE_REPORTS);
-  RNA_def_function_ui_description(func, "Remove a movie clip from the current blendfile.");
-  parm = RNA_def_pointer(func, "clip", "MovieClip", "", "Movie clip to remove");
-  RNA_def_parameter_flags(parm, PROP_NEVER_NULL, PARM_REQUIRED | PARM_RNAPTR);
-  RNA_def_parameter_clear_flags(parm, PROP_THICK_WRAP, ParameterFlag(0));
-  RNA_def_boolean(
-      func, "do_unlink", true, "", "Unlink all usages of this movie clip before deleting it");
-  RNA_def_boolean(func,
-                  "do_id_user",
-                  true,
-                  "",
-                  "Decrement user counter of all data-blocks used by this movie clip");
-  RNA_def_boolean(
-      func, "do_ui_user", true, "", "Make sure interface does not reference this movie clip");
-
-  /* load func */
-  func = RNA_def_function(srna, "load", "rna_Main_movieclip_load");
-  RNA_def_function_flag(func, FUNC_USE_REPORTS);
-  RNA_def_function_ui_description(
-      func,
-      "Add a new movie clip to the main database from a file "
-      "(while ``check_existing`` is disabled for consistency with other load functions, "
-      "behavior with multiple movie-clips using the same file may incorrectly generate proxies)");
-  parm = RNA_def_string_file_path(
-      func, "filepath", "Path", FILE_MAX, "", "path for the data-block");
-  RNA_def_parameter_flags(parm, PROP_PATH_SUPPORTS_BLEND_RELATIVE, PARM_REQUIRED);
-  RNA_def_boolean(func,
-                  "check_existing",
-                  false,
-                  "",
-                  "Using existing data-block if this file is already loaded");
-  /* return type */
-  parm = RNA_def_pointer(func, "clip", "MovieClip", "", "New movie clip data-block");
-  RNA_def_parameter_flags(parm, PROP_NEVER_NULL, ParameterFlag(0));
-  RNA_def_function_return(func, parm);
 }
 
 void RNA_def_main_masks(BlenderRNA *brna, PropertyRNA *cprop)

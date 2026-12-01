@@ -4973,8 +4973,7 @@ static bool followtrack_context_init(FollowTrackContext *context,
   }
 
   context->depsgraph_time = DEG_get_ctime(context->depsgraph);
-  context->clip_frame = BKE_movieclip_remap_scene_to_clip_frame(context->clip,
-                                                                context->depsgraph_time);
+  context->clip_frame = context->depsgraph_time;
 
   return true;
 }
@@ -5186,10 +5185,8 @@ static void followtrack_evaluate_using_2d_position(FollowTrackContext *context, 
     return;
   }
 
-  int clip_width, clip_height;
-  MovieClipUser user = {};
-  BKE_movieclip_user_set_frame(&user, clip_frame);
-  BKE_movieclip_get_size(clip, &user, &clip_width, &clip_height);
+  int clip_width = 0, clip_height = 0;
+  UNUSED_VARS(clip);
 
   float marker_position[2];
   BKE_tracking_marker_get_subframe_position(track, clip_frame, marker_position);
@@ -5321,7 +5318,7 @@ static void camerasolver_evaluate(bConstraint *con,
     MovieTracking *tracking = &clip->tracking;
     MovieTrackingObject *tracking_object = BKE_tracking_object_get_camera(tracking);
     const float ctime = DEG_get_ctime(depsgraph);
-    const float framenr = BKE_movieclip_remap_scene_to_clip_frame(clip, ctime);
+    const float framenr = ctime;
 
     BKE_tracking_camera_get_reconstructed_interpolate(tracking, tracking_object, framenr, mat);
 
@@ -5390,7 +5387,7 @@ static void objectsolver_evaluate(bConstraint *con,
 
   float mat[4][4], obmat[4][4], imat[4][4], parmat[4][4];
   float ctime = DEG_get_ctime(depsgraph);
-  float framenr = BKE_movieclip_remap_scene_to_clip_frame(clip, ctime);
+  float framenr = ctime;
 
   BKE_tracking_camera_get_reconstructed_interpolate(tracking, tracking_object, framenr, mat);
 

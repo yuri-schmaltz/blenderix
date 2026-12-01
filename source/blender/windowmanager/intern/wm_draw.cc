@@ -493,14 +493,6 @@ static bool wm_draw_region_stereo_set(Main *bmain,
       break;
     }
     case SPACE_NODE: {
-      if (region->regiontype == RGN_TYPE_WINDOW) {
-        SpaceNode *snode = area->spacedata.first_as<SpaceNode>();
-        if ((snode->flag & SNODE_BACKDRAW) && ED_node_is_compositor(snode)) {
-          Image *ima = BKE_image_ensure_viewer(bmain, IMA_TYPE_COMPOSITE, "Viewer Node");
-          ima->eye = sview;
-          return true;
-        }
-      }
       break;
     }
     case SPACE_SEQ: {

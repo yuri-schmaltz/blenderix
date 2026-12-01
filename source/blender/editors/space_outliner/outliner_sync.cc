@@ -34,7 +34,6 @@
 
 #include "ANIM_armature.hh"
 
-#include "tree/tree_element_seq.hh"
 
 #include "outliner_intern.hh"
 
@@ -259,27 +258,8 @@ static void outliner_select_sync_to_pose_bone(TreeElement *te,
   }
 }
 
-static void outliner_select_sync_to_strip(WorkSpace *workspace, const TreeElement *te)
+static void outliner_select_sync_to_strip(WorkSpace * /*workspace*/, const TreeElement * /*te*/)
 {
-  Scene *sequencer_scene = workspace->sequencer_scene;
-  if (!sequencer_scene) {
-    return;
-  }
-  const TreeStoreElem *tselem = TREESTORE(te);
-
-  const TreeElementStrip *te_strip = tree_element_cast<TreeElementStrip>(te);
-  Strip *strip = &te_strip->get_strip();
-
-  if (tselem->flag & TSE_ACTIVE) {
-    seq::select_active_set(sequencer_scene, strip);
-  }
-
-  if (tselem->flag & TSE_SELECTED) {
-    strip->flag |= SEQ_SELECT;
-  }
-  else {
-    strip->flag &= ~SEQ_SELECT;
-  }
 }
 
 /** Sync select and active flags from outliner to active view layer, bones, and sequencer. */
@@ -445,26 +425,8 @@ static void outliner_select_sync_from_pose_bone(bPoseChannel *pchan_active,
   }
 }
 
-static void outliner_select_sync_from_strip(Strip *strip_active, const TreeElement *te)
+static void outliner_select_sync_from_strip(Strip * /*strip_active*/, const TreeElement * /*te*/)
 {
-  TreeStoreElem *tselem = TREESTORE(te);
-
-  const TreeElementStrip *te_strip = tree_element_cast<TreeElementStrip>(te);
-  const Strip *strip = &te_strip->get_strip();
-
-  if (strip == strip_active) {
-    tselem->flag |= TSE_ACTIVE;
-  }
-  else {
-    tselem->flag &= ~TSE_ACTIVE;
-  }
-
-  if (strip->flag & SEQ_SELECT) {
-    tselem->flag |= TSE_SELECTED;
-  }
-  else {
-    tselem->flag &= ~TSE_SELECTED;
-  }
 }
 
 /**
@@ -558,13 +520,12 @@ static void get_sync_select_active_data(const bContext *C, SyncSelectActiveData 
 {
   const Main *bmain = CTX_data_main(C);
   Scene *scene = CTX_data_scene(C);
-  Scene *sequencer_scene = CTX_data_sequencer_scene(C);
   ViewLayer *view_layer = CTX_data_view_layer(C);
   BKE_view_layer_synced_ensure(*bmain, scene, view_layer);
   active_data->object = BKE_view_layer_active_object_get(view_layer);
   active_data->edit_bone = CTX_data_active_bone(C);
   active_data->pose_channel = CTX_data_active_pose_bone(C);
-  active_data->strip = sequencer_scene ? seq::select_active_get(sequencer_scene) : nullptr;
+  active_data->strip = nullptr;
 }
 
 bool outliner_sync_selection(const bContext *C,

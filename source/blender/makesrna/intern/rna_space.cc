@@ -2801,15 +2801,10 @@ static void rna_SpaceNodeEditor_node_tree_set(PointerRNA *ptr,
   ED_node_tree_start(region, snode, static_cast<bNodeTree *>(value.data), nullptr, nullptr);
 }
 
-static bool rna_SpaceNodeEditor_selected_node_group_poll(PointerRNA *space_node_pointer,
+static bool rna_SpaceNodeEditor_selected_node_group_poll(PointerRNA * /*space_node_pointer*/,
                                                          const PointerRNA value)
 {
-  SpaceNode *space_node = space_node_pointer->data_as<SpaceNode>();
   const bNodeTree &ntree = *static_cast<const bNodeTree *>(value.data);
-  if (ED_node_is_compositor(space_node)) {
-    return ntree.type == NTREE_COMPOSIT;
-  }
-
   if (ntree.type != NTREE_GEOMETRY) {
     return false;
   }
@@ -8632,22 +8627,6 @@ static void rna_def_space_clip(BlenderRNA *brna)
                                                 (1 << RGN_TYPE_HUD) | (1 << RGN_TYPE_CHANNELS));
 
   /* movieclip */
-  prop = RNA_def_property(srna, "clip", PROP_POINTER, PROP_NONE);
-  RNA_def_property_flag(prop, PROP_EDITABLE);
-  RNA_def_property_ui_text(prop, "Movie Clip", "Movie clip displayed and edited in this space");
-  RNA_def_property_pointer_funcs(prop, nullptr, "rna_SpaceClipEditor_clip_set", nullptr, nullptr);
-  RNA_def_property_clear_flag(prop, PROP_ID_REFCOUNT);
-  RNA_def_property_update(prop, NC_SPACE | ND_SPACE_CLIP, nullptr);
-
-  /* clip user */
-  prop = RNA_def_property(srna, "clip_user", PROP_POINTER, PROP_NONE);
-  RNA_def_property_flag(prop, PROP_NEVER_NULL);
-  RNA_def_property_struct_type(prop, "MovieClipUser");
-  RNA_def_property_pointer_sdna(prop, nullptr, "user");
-  RNA_def_property_ui_text(
-      prop, "Movie Clip User", "Parameters defining which frame of the movie clip is displayed");
-  RNA_def_property_update(prop, NC_SPACE | ND_SPACE_CLIP, nullptr);
-
   /* mask */
   rna_def_space_mask_info(srna, NC_SPACE | ND_SPACE_CLIP, "rna_SpaceClipEditor_mask_set");
 

@@ -16,7 +16,7 @@
 
 namespace blender::deg {
 
-SceneBackup::SceneBackup(const Depsgraph *depsgraph) : sequencer_backup(depsgraph)
+SceneBackup::SceneBackup(const Depsgraph * /*depsgraph*/)
 {
   reset();
 }

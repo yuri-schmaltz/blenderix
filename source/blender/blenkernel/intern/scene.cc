@@ -1023,12 +1023,8 @@ static bool strip_foreach_path_callback(Strip *strip, void *user_data)
   return true;
 }
 
-static void scene_foreach_path(ID *id, BPathForeachPathData *bpath_data)
+static void scene_foreach_path(ID * /*id*/, BPathForeachPathData * /*bpath_data*/)
 {
-  Scene *scene = id_cast<Scene *>(id);
-  if (scene->ed != nullptr) {
-    seq::foreach_strip(&scene->ed->seqbase, strip_foreach_path_callback, bpath_data);
-  }
 }
 
 static void scene_foreach_working_space_color(ID *id, const IDTypeForeachColorFunctionCallback &fn)
@@ -1243,7 +1239,7 @@ static void link_recurs_seq(BlendDataReader *reader, ListBaseT<Strip> *lb)
 
   for (Strip &strip : lb->items_mutable()) {
     /* Sanity check. */
-    if (!seq::is_valid_strip_channel(&strip)) {
+    if (strip.channel < 1 || strip.channel > seq::MAX_CHANNELS) {
       BLI_freelinkN(lb, &strip);
       BLO_read_data_reports(reader)->count.sequence_strips_skipped++;
     }
@@ -1944,7 +1940,7 @@ Scene *BKE_scene_duplicate(Main *bmain,
     /* Remove sequencer if not full copy */
     /* XXX Why in Hell? :/ */
     remove_sequencer_fcurves(sce_copy);
-    seq::editing_free(sce_copy, true);
+    sce_copy->ed = nullptr;
   }
 
   /* The final step is to ensure that all of the newly duplicated IDs are used by other newly

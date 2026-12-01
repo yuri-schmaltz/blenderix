@@ -2087,16 +2087,6 @@ bool ED_screen_stereo3d_required(const bScreen *screen, const Scene *scene)
         break;
       }
       case SPACE_NODE: {
-        SpaceNode *snode;
-
-        if (!is_multiview) {
-          continue;
-        }
-
-        snode = area.spacedata.first_as<SpaceNode>();
-        if ((snode->flag & SNODE_BACKDRAW) && ED_node_is_compositor(snode)) {
-          return true;
-        }
         break;
       }
       case SPACE_SEQ: {

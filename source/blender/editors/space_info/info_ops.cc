@@ -539,14 +539,6 @@ static wmOperatorStatus find_missing_files_exec(bContext *C, wmOperator *op)
   BPathSummary summary;
   BKE_bpath_missing_files_find(bmain, searchpath.c_str(), op->reports, find_all, &summary);
 
-  if (summary.count_changed > 0) {
-    /* Notify sequencers to clear media presence and image caches. */
-    for (Scene &scene : bmain->scenes) {
-      seq::relations_refresh_all(&scene);
-    }
-    WM_main_add_notifier(NC_SCENE | ND_SEQUENCER, nullptr);
-  }
-
   return OPERATOR_FINISHED;
 }
 

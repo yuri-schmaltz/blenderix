@@ -21,7 +21,6 @@ RuntimeBackup::RuntimeBackup(const Depsgraph *depsgraph)
       scene_backup(depsgraph),
       sound_backup(depsgraph),
       object_backup(depsgraph),
-      movieclip_backup(depsgraph),
       volume_backup(depsgraph)
 {
 }
@@ -49,9 +48,6 @@ void RuntimeBackup::init_from_id(ID *id)
       break;
     case ID_SO:
       sound_backup.init_from_sound(reinterpret_cast<bSound *>(id));
-      break;
-    case ID_MC:
-      movieclip_backup.init_from_movieclip(reinterpret_cast<MovieClip *>(id));
       break;
     case ID_VO:
       volume_backup.init_from_volume(reinterpret_cast<Volume *>(id));
@@ -81,9 +77,6 @@ void RuntimeBackup::restore_to_id(ID *id)
       break;
     case ID_SO:
       sound_backup.restore_to_sound(reinterpret_cast<bSound *>(id));
-      break;
-    case ID_MC:
-      movieclip_backup.restore_to_movieclip(reinterpret_cast<MovieClip *>(id));
       break;
     case ID_VO:
       volume_backup.restore_to_volume(reinterpret_cast<Volume *>(id));

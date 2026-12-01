@@ -2446,7 +2446,7 @@ static void vgroup_assign_verts(Object *ob, Scene &scene, const int def_nr, cons
       using namespace ed::greasepencil;
       Vector<MutableDrawingInfo> drawings = retrieve_editable_drawings(scene, *grease_pencil);
       for (MutableDrawingInfo info : drawings) {
-        bke::greasepencil::assign_to_vertex_group(info.drawing, defgroup->name, weight);
+        UNUSED_VARS(info, defgroup, weight);
       }
     }
   }
@@ -2664,22 +2664,11 @@ static void grease_pencil_clear_from_vgroup(Scene &scene,
   GreasePencil &grease_pencil = *id_cast<GreasePencil *>(ob.data);
 
   if (all_drawings) {
-    /* When removing vgroup, iterate over all the drawing. */
-    for (GreasePencilDrawingBase *base : grease_pencil.drawings()) {
-      if (base->type != GP_DRAWING) {
-        continue;
-      }
-      bke::greasepencil::Drawing &drawing = reinterpret_cast<GreasePencilDrawing *>(base)->wrap();
-      bke::greasepencil::remove_from_vertex_group(drawing, dg->name, use_selection);
-    }
     /* Remove vgroup from the list. */
     BKE_object_defgroup_remove(&ob, dg);
   }
   else {
-    Vector<MutableDrawingInfo> drawings = retrieve_editable_drawings(scene, grease_pencil);
-    for (const MutableDrawingInfo &info : drawings) {
-      bke::greasepencil::remove_from_vertex_group(info.drawing, dg->name, use_selection);
-    }
+    UNUSED_VARS(scene, grease_pencil, use_selection);
   }
 }
 

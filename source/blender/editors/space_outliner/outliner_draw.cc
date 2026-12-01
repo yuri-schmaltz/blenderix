@@ -83,11 +83,9 @@
 
 #include "outliner_intern.hh"
 #include "tree/tree_element.hh"
-#include "tree/tree_element_grease_pencil_node.hh"
 #include "tree/tree_element_id.hh"
 #include "tree/tree_element_overrides.hh"
 #include "tree/tree_element_rna.hh"
-#include "tree/tree_element_seq.hh"
 #include "tree/tree_iterator.hh"
 
 namespace blender {
@@ -922,22 +920,6 @@ static void namebutton_fn(bContext *C, TreeStoreElem *tselem, const char *oldnam
           undo_str = CTX_N_(BLT_I18NCONTEXT_OPERATOR_DEFAULT, "Rename Annotation Layer");
           break;
         }
-        case TSE_GREASE_PENCIL_NODE: {
-          GreasePencil &grease_pencil = *id_cast<GreasePencil *>(tselem->id);
-          bke::greasepencil::TreeNode &node =
-              tree_element_cast<TreeElementGreasePencilNode>(te)->node();
-
-          /* The node already has the new name set. To properly rename the node, we need to first
-           * store the new name, restore the old name in the node, and then call the rename
-           * function. */
-          std::string new_name(node.name());
-          node.set_name(oldname);
-          grease_pencil.rename_node(*bmain, node, new_name);
-          DEG_id_tag_update(&grease_pencil.id, ID_RECALC_SYNC_TO_EVAL);
-          WM_event_add_notifier(C, NC_ID | NA_RENAME, nullptr);
-          undo_str = CTX_N_(BLT_I18NCONTEXT_OPERATOR_DEFAULT, "Rename Grease Pencil Drawing");
-          break;
-        }
         case TSE_R_LAYER: {
           Scene *scene = id_cast<Scene *>(tselem->id);
           ViewLayer *view_layer = static_cast<ViewLayer *>(te->directdata);
@@ -1643,40 +1625,6 @@ static void outliner_draw_restrictbuts(ui::Block *block,
                                TIP_("Restrict editing of strokes and keyframes in this layer"));
           button_func_set(bt, restrictbutton_gp_layer_flag_fn, id, gpl);
           button_flag_enable(bt, ui::BUT_DRAG_LOCK);
-        }
-      }
-      else if (tselem->type == TSE_GREASE_PENCIL_NODE) {
-        bke::greasepencil::TreeNode &node =
-            tree_element_cast<TreeElementGreasePencilNode>(&te)->node();
-        PointerRNA ptr;
-        PropertyRNA *hide_prop;
-        if (node.is_layer()) {
-          ptr = RNA_pointer_create_discrete(tselem->id, RNA_GreasePencilLayer, &node);
-          hide_prop = RNA_struct_type_find_property(RNA_GreasePencilLayer, "hide");
-        }
-        else if (node.is_group()) {
-          ptr = RNA_pointer_create_discrete(tselem->id, RNA_GreasePencilLayerGroup, &node);
-          hide_prop = RNA_struct_type_find_property(RNA_GreasePencilLayerGroup, "hide");
-        }
-
-        if (space_outliner->show_restrict_flags & SO_RESTRICT_HIDE) {
-          bt = uiDefIconButR_prop(block,
-                                  ui::ButtonType::IconToggle,
-                                  0,
-                                  int(region->v2d.cur.xmax - restrict_offsets.hide),
-                                  te.ys,
-                                  UI_UNIT_X,
-                                  UI_UNIT_Y,
-                                  &ptr,
-                                  hide_prop,
-                                  -1,
-                                  0,
-                                  0,
-                                  std::nullopt);
-          button_flag_enable(bt, ui::BUT_DRAG_LOCK);
-          if (node.parent_group() && !node.parent_group()->is_visible()) {
-            button_flag_enable(bt, ui::BUT_INACTIVE);
-          }
         }
       }
       else if (outliner_is_collection_tree_element(&te)) {
@@ -3020,13 +2968,6 @@ static void outliner_draw_iconrow(ui::Block *block,
       {
         outliner_draw_iconrow_doit(block, &te, xmax, offsx, ys, alpha_fac, active, 1);
       }
-      else if (tselem->type == TSE_GREASE_PENCIL_NODE &&
-               tree_element_cast<TreeElementGreasePencilNode>(&te)->node().is_group())
-      {
-        /* Grease Pencil layer groups are tree nodes, but they shouldn't be counted. We only want
-         * to keep track of the nodes that are layers and show the total number of layers in a
-         * node. Adding the count of groups would add a lot of clutter. */
-      }
       else {
         const int index = tree_element_id_type_to_index(&te);
         merged->num_elements[index]++;
@@ -3137,11 +3078,6 @@ static bool element_should_draw_faded(const TreeViewContext &tvc,
       const bool is_visible = layer_collection->runtime_flag & LAYER_COLLECTION_VISIBLE_VIEW_LAYER;
       const bool is_excluded = layer_collection->flag & LAYER_COLLECTION_EXCLUDE;
       return !is_visible || is_excluded;
-    }
-    case TSE_GREASE_PENCIL_NODE: {
-      bke::greasepencil::TreeNode &node =
-          tree_element_cast<TreeElementGreasePencilNode>(te)->node();
-      return !node.is_visible();
     }
     default: {
       if (te->parent) {
@@ -3474,14 +3410,6 @@ static void outliner_draw_hierarchy_lines_recursive(uint pos,
         if (subtree_contains_object(&te.subtree)) {
           draw_hierarchy_line = true;
           use_dashed_line = true;
-          y = *starty;
-        }
-      }
-      else if (tselem->type == TSE_GREASE_PENCIL_NODE) {
-        bke::greasepencil::TreeNode &node =
-            tree_element_cast<TreeElementGreasePencilNode>(&te)->node();
-        if (node.is_group() && node.as_group().num_direct_nodes() > 0) {
-          draw_hierarchy_line = true;
           y = *starty;
         }
       }

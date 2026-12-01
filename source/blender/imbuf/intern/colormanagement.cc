@@ -1144,17 +1144,6 @@ void IMB_colormanagement_check_file_config(Main *bmain)
                                                   global_role_default_sequencer);
     }
 
-    /* Check sequencer strip input colorspace. */
-    if (scene.ed != nullptr) {
-      seq::foreach_strip(&scene.ed->seqbase, [&](Strip *strip) {
-        if (strip->data) {
-          ok &= colormanage_check_colorspace_settings(
-              &strip->data->colorspace_settings, "sequencer strip", log_level);
-        }
-        return true;
-      });
-    }
-
     is_missing_opencolorio_config |= (!ok && !ID_IS_LINKED(&scene.id));
   }
 

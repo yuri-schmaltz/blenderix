@@ -97,10 +97,8 @@
 
 #include "outliner_intern.hh"
 #include "tree/tree_element.hh"
-#include "tree/tree_element_grease_pencil_node.hh"
 #include "tree/tree_element_overrides.hh"
 #include "tree/tree_element_rna.hh"
-#include "tree/tree_element_seq.hh"
 #include "tree/tree_iterator.hh"
 
 namespace blender::ed::outliner {
@@ -2339,32 +2337,11 @@ static void ebone_fn(int event, TreeElement *te, TreeStoreElem * /*tselem*/, voi
   }
 }
 
-static void sequence_fn(int event, TreeElement *te, TreeStoreElem * /*tselem*/, void *scene_ptr)
+static void sequence_fn(int /*event*/,
+                        TreeElement * /*te*/,
+                        TreeStoreElem * /*tselem*/,
+                        void * /*scene_ptr*/)
 {
-  TreeElementStrip *te_strip = tree_element_cast<TreeElementStrip>(te);
-  Strip *strip = &te_strip->get_strip();
-  Scene *scene = static_cast<Scene *>(scene_ptr);
-  Editing *ed = seq::editing_get(scene);
-  if (BLI_findindex(ed->current_strips(), strip) != -1) {
-    if (event == OL_DOP_SELECT) {
-      strip->flag |= SEQ_SELECT;
-    }
-    else if (event == OL_DOP_DESELECT) {
-      strip->flag &= ~SEQ_SELECT;
-    }
-    else if (event == OL_DOP_HIDE) {
-      if (!(strip->flag & SEQ_MUTE)) {
-        strip->flag |= SEQ_MUTE;
-        seq::relations_invalidate_cache(scene, strip);
-      }
-    }
-    else if (event == OL_DOP_UNHIDE) {
-      if (strip->flag & SEQ_MUTE) {
-        strip->flag &= ~SEQ_MUTE;
-        seq::relations_invalidate_cache(scene, strip);
-      }
-    }
-  }
 }
 
 static void gpencil_layer_fn(int event,
@@ -2388,25 +2365,11 @@ static void gpencil_layer_fn(int event,
   }
 }
 
-static void grease_pencil_node_fn(int event,
-                                  TreeElement *te,
+static void grease_pencil_node_fn(int /*event*/,
+                                  TreeElement * /*te*/,
                                   TreeStoreElem * /*tselem*/,
                                   void * /*arg*/)
 {
-  bke::greasepencil::TreeNode &node = tree_element_cast<TreeElementGreasePencilNode>(te)->node();
-
-  if (event == OL_DOP_SELECT) {
-    node.set_selected(true);
-  }
-  else if (event == OL_DOP_DESELECT) {
-    node.set_selected(false);
-  }
-  else if (event == OL_DOP_HIDE) {
-    node.set_visible(false);
-  }
-  else if (event == OL_DOP_UNHIDE) {
-    node.set_visible(true);
-  }
 }
 
 static void data_select_linked_fn(int event,

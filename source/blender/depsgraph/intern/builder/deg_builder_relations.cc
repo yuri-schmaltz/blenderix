@@ -3568,16 +3568,8 @@ void DepsgraphRelationBuilder::build_scene_sequencer(Scene *scene)
   /* TODO(sergey): Trace as a scene sequencer. */
 
   build_scene_audio(scene);
-  ComponentKey scene_audio_key(&scene->id, NodeType::AUDIO);
   /* Make sure dependencies from sequences data goes to the sequencer evaluation. */
   ComponentKey sequencer_key(&scene->id, NodeType::SEQUENCER);
-
-  Seq_build_prop_cb_data cb_data = {this, scene, sequencer_key, false};
-
-  seq::foreach_strip(&scene->ed->seqbase, strip_build_prop_cb, &cb_data);
-  if (cb_data.has_audio_strips) {
-    add_relation(sequencer_key, scene_audio_key, "Sequencer -> Audio");
-  }
   OperationKey scene_cache_key(&scene->id, NodeType::CACHE, OperationCode::AUDIO_CACHE_INVALIDATE);
   add_relation(sequencer_key,
                scene_cache_key,

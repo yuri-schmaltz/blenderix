@@ -357,24 +357,6 @@ class TreeDisplayOverrideLibraryHierarchies final : public AbstractTreeDisplay {
 
 enum class StripAddOp : int8_t { Noop = 0, Add, None };
 
-/**
- * \brief Tree-Display for the Video Sequencer display mode
- */
-class TreeDisplaySequencer final : public AbstractTreeDisplay {
- public:
-  TreeDisplaySequencer(SpaceOutliner &space_outliner);
-
-  ListBaseT<TreeElement> build_tree(const TreeSourceData &source_data) override;
-
- private:
-  TreeElement *add_sequencer_contents() const;
-  /**
-   * Helped function to put duplicate sequence in the same tree.
-   */
-  StripAddOp need_add_strip_dup(Strip *strip) const;
-  void add_strip_dup(Strip *strip, TreeElement *te, short index);
-};
-
 /* -------------------------------------------------------------------- */
 /* Orphaned Data Tree-Display */
 
