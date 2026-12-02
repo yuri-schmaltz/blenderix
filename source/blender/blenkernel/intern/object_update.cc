@@ -21,7 +21,6 @@
 #include "BKE_constraint.h"
 #include "BKE_curve.hh"
 #include "BKE_curves.h"
-#include "BKE_displist.h"
 #include "BKE_editmesh.hh"
 #include "BKE_grease_pencil.h"
 #include "BKE_grease_pencil.hh"
@@ -214,11 +213,9 @@ void BKE_object_handle_data_update(Depsgraph *depsgraph, Scene *scene, Object *o
 
     case OB_CURVES_LEGACY:
     case OB_SURF:
-    case OB_FONT: {
-      bool for_render = (DEG_get_mode(depsgraph) == DAG_EVAL_RENDER);
-      BKE_displist_make_curveTypes(depsgraph, scene, ob, for_render);
+    case OB_FONT:
+      BKE_object_free_derived_caches(ob);
       break;
-    }
 
     case OB_LATTICE:
       BKE_lattice_modifiers_calc(depsgraph, scene, ob);

@@ -26,8 +26,8 @@
 #include "BLT_translation.hh"
 
 #include "BKE_curves.hh"
-#include "BKE_deform.hh"
 #include "BKE_displist.h"
+#include "BKE_deform.hh"
 #include "BKE_editmesh.hh"
 #include "BKE_geometry_set.hh"
 #include "BKE_geometry_set_instances.hh"
@@ -627,115 +627,6 @@ void BKE_pointcloud_to_mesh(Main *bmain, Depsgraph *depsgraph, Scene * /*scene*/
 }
 
 /* Create a temporary object to be used for nurbs-to-mesh conversion. */
-static Object *object_for_curve_to_mesh_create(const Object *object)
-{
-  const Curve *curve = id_cast<const Curve *>(object->data);
-
-  /* Create a temporary object which can be evaluated and modified by generic
-   * curve evaluation (hence the #LIB_ID_COPY_SET_COPIED_ON_WRITE flag). */
-  Object *temp_object = id_cast<Object *>(BKE_id_copy_ex(
-      nullptr, &object->id, nullptr, LIB_ID_COPY_LOCALIZE | LIB_ID_COPY_SET_COPIED_ON_WRITE));
-
-  /* Remove all modifiers, since we don't want them to be applied. */
-  BKE_object_free_modifiers(temp_object, LIB_ID_CREATE_NO_USER_REFCOUNT);
-
-  /* Need to create copy of curve itself as well, since it will be changed by the curve evaluation
-   * process. NOTE: Copies the data, but not the shape-keys. */
-  temp_object->data = BKE_id_copy_ex(nullptr,
-                                     static_cast<const ID *>(object->data),
-                                     nullptr,
-                                     LIB_ID_COPY_LOCALIZE | LIB_ID_COPY_SET_COPIED_ON_WRITE);
-  Curve *temp_curve = id_cast<Curve *>(temp_object->data);
-
-  /* Make sure texture space is calculated for a copy of curve, it will be used for the final
-   * result. */
-  BKE_curve_texspace_calc(temp_curve);
-
-  /* Temporarily set edit so we get updates from edit mode, but also because for text data-blocks
-   * copying it while in edit mode gives invalid data structures. */
-  temp_curve->editfont = curve->editfont;
-  temp_curve->editnurb = curve->editnurb;
-
-  return temp_object;
-}
-
-static void object_for_curve_to_mesh_free(Object *temp_object)
-{
-  /* Clear edit mode pointers that were explicitly copied to the temporary curve. */
-  ID *final_object_data = temp_object->data;
-  if (GS(final_object_data->name) == ID_CU_LEGACY) {
-    Curve &curve = *reinterpret_cast<Curve *>(final_object_data);
-    curve.editfont = nullptr;
-    curve.editnurb = nullptr;
-  }
-
-  /* Only free the final object data if it is *not* stored in the #data_eval field. This is still
-   * necessary because #temp_object's data could be replaced by a #Curve data-block that isn't also
-   * assigned to #data_eval. */
-  const bool object_data_stored_in_data_eval = final_object_data ==
-                                               temp_object->runtime->data_eval;
-
-  BKE_id_free(nullptr, temp_object);
-  if (!object_data_stored_in_data_eval) {
-    BKE_id_free(nullptr, final_object_data);
-  }
-}
-
-/**
- * Populate `object->runtime->curve_cache` which is then used to create the mesh.
- */
-static void curve_to_mesh_eval_ensure(Object &object)
-{
-  BLI_assert(GS(object.data->name) == ID_CU_LEGACY);
-  Curve &curve = *id_cast<Curve *>(object.data);
-  /* Clear all modifiers for the bevel object.
-   *
-   * This is because they can not be reliably evaluated for an original object (at least because
-   * the state of dependencies is not know).
-   *
-   * So we create temporary copy of the object which will use same data as the original bevel, but
-   * will have no modifiers. */
-  Object bevel_object = dna::shallow_zero_initialize();
-  bke::ObjectRuntime bevel_runtime;
-  if (curve.bevobj != nullptr) {
-    bevel_object = dna::shallow_copy(*curve.bevobj);
-    bevel_runtime = *curve.bevobj->runtime;
-    bevel_object.runtime = &bevel_runtime;
-
-    bevel_object.modifiers.clear_no_delete();
-    BKE_object_runtime_reset(&bevel_object);
-    curve.bevobj = &bevel_object;
-  }
-
-  /* Same thing for taper. */
-  Object taper_object = dna::shallow_zero_initialize();
-  bke::ObjectRuntime taper_runtime;
-  if (curve.taperobj != nullptr) {
-    taper_object = dna::shallow_copy(*curve.taperobj);
-    taper_runtime = *curve.taperobj->runtime;
-    taper_object.runtime = &taper_runtime;
-
-    taper_object.modifiers.clear_no_delete();
-    BKE_object_runtime_reset(&taper_object);
-    curve.taperobj = &taper_object;
-  }
-
-  /* NOTE: We don't have dependency graph or scene here, so we pass nullptr. This is all fine since
-   * they are only used for modifier stack, which we have explicitly disabled for all objects.
-   *
-   * TODO(sergey): This is a very fragile logic, but proper solution requires re-writing quite a
-   * bit of internal functions (#BKE_mesh_nomain_to_mesh) and also Mesh From Curve operator.
-   * Brecht says hold off with that. */
-  BKE_displist_make_curveTypes(nullptr, nullptr, &object, true);
-
-  if (bevel_object.runtime) {
-    BKE_object_runtime_free_data(&bevel_object);
-  }
-  if (taper_object.runtime) {
-    BKE_object_runtime_free_data(&taper_object);
-  }
-}
-
 static const Curves *get_evaluated_curves_from_object(const Object *object)
 {
   if (bke::GeometrySet *geometry_set_eval = object->runtime->geometry_set_eval) {
@@ -753,40 +644,6 @@ static Mesh *mesh_new_from_evaluated_curve_type_object(const Object *evaluated_o
     return bke::curve_to_wire_mesh(curves->geometry.wrap());
   }
   return nullptr;
-}
-
-static Mesh *mesh_new_from_curve_type_object(const Object *object)
-{
-  /* If the object is evaluated, it should either have an evaluated mesh or curve data already.
-   * The mesh can be duplicated, or the curve converted to wire mesh edges. */
-  if (DEG_is_evaluated(object)) {
-    return mesh_new_from_evaluated_curve_type_object(object);
-  }
-
-  /* Otherwise, create a temporary "fake" evaluated object and try again. This might have
-   * different results, since in order to avoid having adverse affects to other original objects,
-   * modifiers are cleared. An alternative would be to create a temporary depsgraph only for this
-   * object and its dependencies. */
-  Object *temp_object = object_for_curve_to_mesh_create(object);
-  ID *temp_data = temp_object->data;
-  curve_to_mesh_eval_ensure(*temp_object);
-
-  /* If evaluating the curve replaced object data with different data, free the original data. */
-  if (temp_data != temp_object->data) {
-    if (GS(temp_data->name) == ID_CU_LEGACY) {
-      /* Clear edit mode pointers that were explicitly copied to the temporary curve. */
-      Curve *curve = reinterpret_cast<Curve *>(temp_data);
-      curve->editfont = nullptr;
-      curve->editnurb = nullptr;
-    }
-    BKE_id_free(nullptr, temp_data);
-  }
-
-  Mesh *mesh = mesh_new_from_evaluated_curve_type_object(temp_object);
-
-  object_for_curve_to_mesh_free(temp_object);
-
-  return mesh;
 }
 
 static Mesh *mesh_new_from_mball_object(Object *object)
@@ -917,7 +774,9 @@ Mesh *BKE_mesh_new_from_object(Depsgraph *depsgraph,
     case OB_FONT:
     case OB_CURVES_LEGACY:
     case OB_SURF:
-      new_mesh = mesh_new_from_curve_type_object(object);
+      if (DEG_is_evaluated(object)) {
+        new_mesh = mesh_new_from_evaluated_curve_type_object(object);
+      }
       break;
     case OB_MBALL:
       new_mesh = mesh_new_from_mball_object(object);

@@ -14,9 +14,6 @@
 
 namespace blender {
 
-struct Depsgraph;
-struct Nurb;
-
 /** #DispList.type */
 enum {
   /** A closed polygon (that can be filled). */
@@ -50,11 +47,6 @@ enum {
   DL_REVERSED = (1 << 4),
 };
 
-/* prototypes */
-
-struct Object;
-struct Scene;
-
 /* Used for curves, nurbs, meta-balls. */
 struct DispList {
   struct DispList *next, *prev;
@@ -70,20 +62,6 @@ struct DispList {
 DispList *BKE_displist_find(ListBaseT<DispList> *lb, int type);
 void BKE_displist_free(ListBaseT<DispList> *lb);
 
-void BKE_displist_make_curveTypes(struct Depsgraph *depsgraph,
-                                  const struct Scene *scene,
-                                  struct Object *ob,
-                                  bool for_render);
-
-void BKE_curve_calc_modifiers_pre(struct Depsgraph *depsgraph,
-                                  const struct Scene *scene,
-                                  struct Object *ob,
-                                  ListBaseT<Nurb> *source_nurb,
-                                  ListBaseT<Nurb> *target_nurb,
-                                  bool for_render);
-bool BKE_displist_surfindex_get(
-    const struct DispList *dl, int a, int *b, int *p1, int *p2, int *p3, int *p4);
-
 /**
  * \param normal_proj: Optional normal that's used to project the scan-fill verts into 2D coords.
  * Pass this along if known since it saves time calculating the normal.
@@ -98,12 +76,6 @@ void BKE_displist_fill(const ListBaseT<DispList> *dispbase,
                        bool flip_normal,
                        CurveFillSolverType fill_solver,
                        CurveFillRuleType fill_rule);
-
-float BKE_displist_calc_taper(struct Depsgraph *depsgraph,
-                              const struct Scene *scene,
-                              struct Object *taperobj,
-                              int cur,
-                              int tot);
 
 void BKE_displist_minmax(const ListBaseT<DispList> *dispbase, float min[3], float max[3]);
 
