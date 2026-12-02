@@ -154,18 +154,6 @@ void COLLECTION_OT_objects_remove(wmOperatorType *ot);
 void COLLECTION_OT_objects_add_active(wmOperatorType *ot);
 void COLLECTION_OT_objects_remove_active(wmOperatorType *ot);
 
-/* object_light_linking_ops.cc */
-
-void OBJECT_OT_light_linking_receiver_collection_new(wmOperatorType *ot);
-void OBJECT_OT_light_linking_receivers_select(wmOperatorType *ot);
-void OBJECT_OT_light_linking_receivers_link(wmOperatorType *ot);
-
-void OBJECT_OT_light_linking_blocker_collection_new(wmOperatorType *ot);
-void OBJECT_OT_light_linking_blockers_select(wmOperatorType *ot);
-void OBJECT_OT_light_linking_blockers_link(wmOperatorType *ot);
-
-void OBJECT_OT_light_linking_unlink_from_collection(wmOperatorType *ot);
-
 /* `object_modifier.cc` */
 
 bool edit_modifier_poll_generic(bContext *C,

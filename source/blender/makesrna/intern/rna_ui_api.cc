@@ -2699,33 +2699,6 @@ void RNA_api_ui_layout(StructRNA *srna)
   RNA_def_parameter_flags(parm, PROP_NEVER_NULL, PARM_REQUIRED);
   api_ui_item_common_text(func);
 
-  func = RNA_def_function(
-      srna, "template_light_linking_collection", "template_light_linking_collection");
-  RNA_def_function_ui_description(func,
-                                  "Visualization of a content of a light linking collection");
-  RNA_def_function_flag(func, FUNC_USE_CONTEXT);
-  parm = RNA_def_pointer(func,
-                         "context_layout",
-                         "UILayout",
-                         "",
-                         "Layout to set active list element as context properties");
-  RNA_def_parameter_flags(parm, PROP_NEVER_NULL, PARM_REQUIRED);
-  api_ui_item_rna_common(func);
-
-  func = RNA_def_function(srna, "template_bone_collection_tree", "template_bone_collection_tree");
-  RNA_def_function_ui_description(func, "Show bone collections tree");
-  RNA_def_function_flag(func, FUNC_USE_CONTEXT);
-
-  func = RNA_def_function(
-      srna, "template_project_asset_libraries_tree", "template_project_asset_libraries_tree");
-  RNA_def_function_ui_description(func, "Show current project's asset library tree");
-  RNA_def_function_flag(func, FUNC_USE_CONTEXT);
-
-  func = RNA_def_function(
-      srna, "template_grease_pencil_layer_tree", "template_grease_pencil_layer_tree");
-  RNA_def_function_ui_description(func, "View of the active Grease Pencil layer tree");
-  RNA_def_function_flag(func, FUNC_USE_CONTEXT);
-
   func = RNA_def_function(srna, "template_node_tree_interface", "template_tree_interface");
   RNA_def_function_ui_description(func, "Show a node tree interface");
   RNA_def_function_flag(func, FUNC_USE_CONTEXT);
