@@ -2532,11 +2532,6 @@ MenuType *button_menutype_get(const Button *but);
  * This is a bit of a hack but best keep it in one place at least.
  */
 PanelType *button_paneltype_get(const Button *but);
-/**
- * This is a bit of a hack but best keep it in one place at least.
- */
-std::optional<StringRefNull> button_asset_shelf_type_idname_get(const Button *but);
-
 /* templates */
 void template_header(Layout *layout, bContext *C);
 void template_id(Layout *layout,
@@ -2690,13 +2685,6 @@ void template_greasepencil_color_preview(Layout *layout,
 void template_operator_redo_properties(Layout *layout, const bContext *C);
 
 void template_constraint_header(Layout *layout, PointerRNA *ptr);
-void template_preview(Layout *layout,
-                      bContext *C,
-                      ID *id,
-                      bool show_buttons,
-                      ID *parent,
-                      MTex *slot,
-                      const char *preview_id);
 void template_color_ramp(Layout *layout, PointerRNA *ptr, StringRefNull propname, bool expand);
 /**
  * \param icon_scale: Scale of the icon, 1x == button height.
@@ -2918,9 +2906,6 @@ int template_recent_files(Layout *layout,
 int template_recent_projects(Layout *layout, int rows);
 void template_project_splash(Layout *layout, bContext *C);
 void template_file_select_path(Layout *layout, bContext *C, FileSelectParams *params);
-
-void template_asset_shelf_popover(
-    Layout &layout, const bContext &C, StringRefNull asset_shelf_id, StringRef name, int icon);
 
 void template_tree_interface(Layout *layout, const bContext *C, PointerRNA *ptr);
 /**

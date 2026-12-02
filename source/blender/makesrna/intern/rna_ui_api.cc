@@ -1283,20 +1283,6 @@ static int rna_ui_get_enum_icon(bContext *C,
   return icon;
 }
 
-void rna_uiTemplateAssetShelfPopover(Layout *layout,
-                                     bContext *C,
-                                     const char *asset_shelf_id,
-                                     const char *name,
-                                     BIFIconID icon,
-                                     int icon_value)
-{
-  if (icon_value && !icon) {
-    icon = icon_value;
-  }
-
-  ui::template_asset_shelf_popover(*layout, *C, asset_shelf_id, name ? name : "", icon);
-}
-
 PointerRNA rna_uiTemplatePopupConfirm(Layout *layout,
                                       ReportList *reports,
                                       const char *opname,
@@ -2278,24 +2264,6 @@ void RNA_api_ui_layout(StructRNA *srna)
   parm = RNA_def_pointer(func, "data", "Constraint", "", "Constraint data");
   RNA_def_parameter_flags(parm, PROP_NEVER_NULL, PARM_REQUIRED | PARM_RNAPTR);
 
-  func = RNA_def_function(srna, "template_preview", "template_preview");
-  RNA_def_function_ui_description(
-      func, "Item. A preview window for materials, textures, lights or worlds.");
-  RNA_def_function_flag(func, FUNC_USE_CONTEXT);
-  parm = RNA_def_pointer(func, "id", "ID", "", "ID data-block");
-  RNA_def_parameter_flags(parm, PropertyFlag(0), PARM_REQUIRED);
-  RNA_def_boolean(func, "show_buttons", true, "", "Show preview buttons?");
-  RNA_def_pointer(func, "parent", "ID", "", "ID data-block");
-  RNA_def_pointer(func, "slot", "TextureSlot", "", "Texture slot");
-  RNA_def_string(
-      func,
-      "preview_id",
-      nullptr,
-      0,
-      "",
-      "Identifier of this preview widget, if not set the ID type will be used "
-      "(i.e. all previews of materials without explicit ID will have the same size...).");
-
   func = RNA_def_function(srna, "template_curve_mapping", "template_curve_mapping");
   RNA_def_function_ui_description(
       func, "Item. A curve mapping widget used for e.g falloff curves for lights.");
@@ -2714,25 +2682,6 @@ void RNA_api_ui_layout(StructRNA *srna)
   RNA_def_function_flag(func, FUNC_USE_CONTEXT);
   parm = RNA_def_pointer(func, "node", "Node", "Node", "Display inputs of this node");
   RNA_def_parameter_flags(parm, PROP_NEVER_NULL, PARM_REQUIRED | PARM_RNAPTR);
-
-  func = RNA_def_function(srna, "template_asset_shelf_popover", "rna_uiTemplateAssetShelfPopover");
-  RNA_def_function_ui_description(func, "Create a button to open an asset shelf in a popover");
-  RNA_def_function_flag(func, FUNC_USE_CONTEXT);
-  parm = RNA_def_string(func,
-                        "asset_shelf",
-                        nullptr,
-                        0,
-                        "",
-                        "Identifier of the asset shelf to display (``bl_idname``)");
-  RNA_def_parameter_flags(parm, PropertyFlag(0), PARM_REQUIRED);
-  parm = RNA_def_string(
-      func, "name", nullptr, 0, "", "Optional name to indicate the active asset");
-  RNA_def_property_clear_flag(parm, PROP_NEVER_NULL);
-  parm = RNA_def_property(func, "icon", PROP_ENUM, PROP_NONE);
-  RNA_def_property_enum_items(parm, rna_enum_icon_items);
-  RNA_def_property_ui_text(parm, "Icon", "Override automatic icon of the item");
-  parm = RNA_def_property(func, "icon_value", PROP_INT, PROP_UNSIGNED);
-  RNA_def_property_ui_text(parm, "Icon Value", "Override automatic icon of the item");
 
   /* A version of `operator` that defines a [Cancel, Confirm] pair of buttons. */
   func = RNA_def_function(srna, "template_popup_confirm", "rna_uiTemplatePopupConfirm");

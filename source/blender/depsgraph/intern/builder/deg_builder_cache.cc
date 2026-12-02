@@ -8,12 +8,7 @@
 
 #include "intern/builder/deg_builder_cache.h"
 
-#include "DNA_anim_types.h"
-
-#include "BKE_anim_data.hh"
-
 #include "RNA_access.hh"
-#include "RNA_path.hh"
 
 namespace blender::deg {
 
@@ -62,32 +57,11 @@ uint64_t AnimatedPropertyID::hash() const
 
 AnimatedPropertyStorage::AnimatedPropertyStorage() : is_fully_initialized(false) {}
 
-void AnimatedPropertyStorage::initializeFromID(DepsgraphBuilderCache *builder_cache, const ID *id)
+void AnimatedPropertyStorage::initializeFromID(DepsgraphBuilderCache * /*builder_cache*/,
+                                               const ID * /*id*/)
 {
-  PointerRNA own_pointer_rna = RNA_id_pointer_create(const_cast<ID *>(id));
-  BKE_fcurves_id_cb(const_cast<ID *>(id), [&](ID * /*id*/, FCurve *fcurve) {
-    const StringRefNull rna_path = fcurve->rna_path();
-    if (rna_path.is_empty()) {
-      return;
-    }
-    /* Resolve property. */
-    PointerRNA pointer_rna;
-    PropertyRNA *property_rna = nullptr;
-    if (!RNA_path_resolve_property(
-            &own_pointer_rna, rna_path.c_str(), &pointer_rna, &property_rna))
-    {
-      return;
-    }
-    /* Get storage for the ID.
-     * This is needed to deal with cases when nested datablock is animated by its parent. */
-    AnimatedPropertyStorage *animated_property_storage = this;
-    if (pointer_rna.owner_id != own_pointer_rna.owner_id) {
-      animated_property_storage = builder_cache->ensureAnimatedPropertyStorage(
-          pointer_rna.owner_id);
-    }
-    /* Set the property as animated. */
-    animated_property_storage->tagPropertyAsAnimated(&pointer_rna, property_rna);
-  });
+  /* The mesh-only fork has no animation system, so no property is ever driven by an F-Curve
+   * and there is nothing to tag as animated. */
 }
 
 void AnimatedPropertyStorage::tagPropertyAsAnimated(const AnimatedPropertyID &property_id)

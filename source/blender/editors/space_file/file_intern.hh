@@ -260,12 +260,6 @@ void file_path_to_ui_path(const char *path, MutableCStr r_path);
 
 namespace ed::asset_browser {
 
-void file_create_asset_catalog_tree_view_in_layout(const bContext *C,
-                                                   asset_system::AssetLibrary *asset_library,
-                                                   ui::Layout &layout,
-                                                   SpaceFile *space_file,
-                                                   FileAssetSelectParams *params);
-
 class AssetCatalogFilterSettings;
 
 AssetCatalogFilterSettings *file_create_asset_catalog_filter_settings();

@@ -6380,11 +6380,6 @@ PanelType *button_paneltype_get(const Button *but)
   return nullptr;
 }
 
-std::optional<StringRefNull> button_asset_shelf_type_idname_get(const Button *but)
-{
-  return asset_shelf_idname_from_button_context(but);
-}
-
 void menutype_draw(bContext *C, MenuType *mt, Layout *layout)
 {
   Menu menu{};

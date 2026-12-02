@@ -165,13 +165,6 @@ static const char *shortcut_get_operator_property(bContext *C, Button *but, IDPr
     return "WM_OT_call_menu";
   }
 
-  if (std::optional asset_shelf_idname = button_asset_shelf_type_idname_get(but)) {
-    IDProperty *prop = bke::idprop::create_group(__func__).release();
-    IDP_AddToGroup(prop, bke::idprop::create("name", *asset_shelf_idname).release());
-    *r_prop = prop;
-    return "WM_OT_call_asset_shelf_popover";
-  }
-
   if (PanelType *pt = button_paneltype_get(but)) {
     IDProperty *prop = bke::idprop::create_group(__func__).release();
     IDP_AddToGroup(prop, bke::idprop::create("name", pt->idname).release());

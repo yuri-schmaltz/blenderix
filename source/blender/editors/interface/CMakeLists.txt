@@ -58,7 +58,6 @@ set(SRC
   regions/interface_regions.cc
   interface_string_search.cc
   interface_style.cc
-  templates/interface_template_asset_shelf_popover.cc
   templates/interface_template_attribute_search.cc
   templates/interface_template_cache_file.cc
   templates/interface_template_color_management.cc
@@ -81,7 +80,6 @@ set(SRC
   templates/interface_template_node_inputs.cc
   templates/interface_template_node_tree_interface.cc
   templates/interface_template_operator_property.cc
-  templates/interface_template_preview.cc
   templates/interface_template_project_splash.cc
   templates/interface_template_recent_files.cc
   templates/interface_template_running_jobs.cc
