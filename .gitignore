@@ -1,6 +1,11 @@
 # generic files to ignore
 .*
 
+# The repository tracks its GitHub workflows, so keep them out of the
+# generic "ignore every dotfile" rule above.
+!.github/
+!.github/**
+
 # python temp paths
 __pycache__/
 *.py[cod]

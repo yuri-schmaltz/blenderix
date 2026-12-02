@@ -5,6 +5,9 @@ from __future__ import annotations
 
 import importlib.util
 import pathlib
+import subprocess
+import sys
+import tempfile
 import unittest
 
 MODULE_PATH = pathlib.Path(__file__).with_name("collect_undefined_symbols.py")
@@ -46,6 +49,23 @@ class CollectUndefinedSymbolsTest(unittest.TestCase):
     def test_log_without_object_files_yields_nothing(self):
         log = ["some.cc:(.text+0x0): undefined reference to `foo()'"]
         self.assertEqual(collect_module.collect(log), [])
+
+    def test_archive_reference_on_the_same_line_is_attributed(self):
+        log = ["/usr/bin/ld.bfd: lib/libbf_blenkernel.a(displist.cc.o): "
+               "(.text+0xf): undefined reference to `missing()'"]
+        self.assertEqual(collect_module.collect(log), [("displist.cc.o", "missing()")])
+
+    def test_ninja_audit_rejects_other_failures(self):
+        with tempfile.TemporaryDirectory() as directory:
+            log = pathlib.Path(directory) / "strict.log"
+            command = [sys.executable, str(MODULE_PATH), str(log), "--ninja-target", "bin/blender"]
+            valid = "FAILED: [code=1] bin/blender\n" + LINKER_LOG
+            log.write_text(valid)
+            self.assertEqual(subprocess.run(command, capture_output=True).returncode, 0)
+            log.write_text("FAILED: source/foo.cc.o\n" + valid)
+            self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
+            log.write_text(valid + "/usr/bin/ld: cannot find -lmissing\n")
+            self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
 
     def test_log_without_references_yields_nothing(self):
         log = ["/usr/bin/ld: CMakeFiles/blender.dir/source/foo.cc.o: in function `bar()':"]

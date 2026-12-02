@@ -18,7 +18,14 @@ import os
 import re
 import sys
 
-OBJECT_RE = re.compile(r"^/.*?/([^/]+\.o)\b")
+OBJECT_RE = re.compile(
+    r"^/\S*ld(?:\.bfd)?: (?:\S+\(([^/()]+\.o)\)|(?:\S+/)?([^/\s:]+\.o)):"
+)
+FAILED_RE = re.compile(r"^FAILED: (?:\[code=\d+\] )?(\S+)")
+OTHER_LINK_ERROR_RE = re.compile(
+    r"(?:cannot find|cannot open|file format not recognized|multiple definition|"
+    r"relocation truncated|DSO missing from command line|internal error|fatal error)"
+)
 REFERENCE_RE = re.compile(r"undefined reference to [`'](?P<symbol>[^`']+)'")
 
 
@@ -29,8 +36,9 @@ def collect(log_lines: list[str]) -> list[tuple[str, str]]:
     for line in log_lines:
         object_match = OBJECT_RE.match(line)
         if object_match:
-            current_object = object_match.group(1)
-            continue
+            current_object = next(group for group in object_match.groups() if group)
+        elif FAILED_RE.match(line):
+            current_object = ""
         reference_match = REFERENCE_RE.search(line)
         if reference_match and current_object:
             pairs.add((current_object, reference_match.group("symbol")))
@@ -41,12 +49,21 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("log", help="path to the linker log")
     parser.add_argument("--output", help="write the TSV pairs here (default: stdout)")
+    parser.add_argument("--ninja-target", help="validate a failed Ninja link for this target")
     args = parser.parse_args()
 
     with open(args.log, encoding="utf-8", errors="replace") as handle:
         lines = handle.readlines()
 
-    pairs = sorted(set(collect(lines)))
+    pairs = collect(lines)
+    if args.ninja_target:
+        failures = [match.group(1) for line in lines if (match := FAILED_RE.match(line))]
+        if (
+            failures != [args.ninja_target]
+            or not pairs
+            or any(OTHER_LINK_ERROR_RE.search(line) for line in lines)
+        ):
+            parser.error(f"expected only undefined references while linking {args.ninja_target}")
     output = "".join(f"{obj}\t{symbol}\n" for obj, symbol in pairs)
     if args.output:
         os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)

@@ -1,0 +1,147 @@
+name: Strict Link Audit
+
+# Diagnostic workflow: builds BlenderiX with WITH_STRICT_BLENDER_LINK=ON so the
+# linker refuses to hide the references to subsystems that were removed from the
+# mesh-only fork. The build is expected to fail at link time; the job captures
+# the undefined symbols and publishes them as an artifact and in the job
+# summary. Run it manually to measure the remaining non-mesh residue.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/strict-link-audit.yml'
+      - 'build_files/ci/strict-link-audit.trigger'
+      - 'build_files/ci/collect_undefined_symbols.py'
+      - 'build_files/ci/test_collect_undefined_symbols.py'
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          lfs: false
+
+      - name: Install minimal Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake ninja-build build-essential gcc-14 g++-14 python3.14-dev git-lfs pkg-config \
+            libx11-dev libxxf86vm-dev libxcursor-dev libxi-dev libxrandr-dev libxinerama-dev \
+            libgl-dev libepoxy-dev libfreetype-dev libpng-dev libjpeg-dev zlib1g-dev libzstd-dev \
+            libtbb-dev libgmp-dev \
+            libgtest-dev libgmock-dev libgflags-dev libgoogle-glog-dev \
+            libfmt-dev libopenexr-dev libtiff-dev libopenjp2-7-dev libwebp-dev libheif-dev robin-map-dev libopencolorio-dev libbrotli-dev libpugixml-dev \
+            && sudo mkdir -p /include /usr/include/opencv4
+
+      - name: Restore Blender assets
+        run: build_files/ci/restore_lfs.sh
+
+      - name: Install pinned Eigen
+        run: cmake -DEIGEN_PREFIX="$RUNNER_TEMP/eigen" -P build_files/ci/install_eigen.cmake
+
+      - name: Install pinned OpenImageIO
+        run: cmake -DOIIO_PREFIX="$RUNNER_TEMP/openimageio" -P build_files/ci/install_openimageio.cmake
+
+      - name: Configure CMake (mesh-only, strict link)
+        run: |
+          OCIO_CMAKE=$(find /usr -iname "OpenColorIOConfig.cmake" -o -iname "opencolorio-config.cmake" 2>/dev/null | head -n1)
+          EXTRA_CMAKE_ARGS=""
+          if [ -n "$OCIO_CMAKE" ]; then
+            EXTRA_CMAKE_ARGS="-DOpenColorIO_DIR=$(dirname "$OCIO_CMAKE")"
+          fi
+          cmake -S . -B ../build -G Ninja \
+            -DCMAKE_C_COMPILER=gcc-14 \
+            -DCMAKE_CXX_COMPILER=g++-14 \
+            -DPYTHON_VERSION=3.14 \
+            -DEigen3_DIR="$RUNNER_TEMP/eigen/share/eigen3/cmake" \
+            -DOpenImageIO_DIR="$RUNNER_TEMP/openimageio/lib/cmake/OpenImageIO" \
+            '-DCMAKE_INSTALL_RPATH=$ORIGIN/lib' \
+            -DWITH_GTESTS=ON \
+            -DWITH_MOD_REMESH=ON \
+            -DWITH_INSTALL_PORTABLE=ON \
+            -DWITH_LIBS_PRECOMPILED=OFF \
+            -DWITH_EMBREE=OFF \
+            -DWITH_MANIFOLD=OFF \
+            -DWITH_VULKAN_BACKEND=OFF \
+            -DWITH_OPENSUBDIV=OFF \
+            -DWITH_PYTHON_INSTALL=OFF \
+            -DWITH_CYCLES=OFF \
+            -DWITH_MOD_FLUID=OFF \
+            -DWITH_MOD_OCEANSIM=OFF \
+            -DWITH_FREESTYLE=OFF \
+            -DWITH_AUDASPACE=OFF \
+            -DWITH_CODEC_FFMPEG=OFF \
+            -DWITH_CODEC_SNDFILE=OFF \
+            -DWITH_ALEMBIC=OFF \
+            -DWITH_USD=OFF \
+            -DWITH_HYDRA=OFF \
+            -DWITH_MATERIALX=OFF \
+            -DWITH_LIBMV=OFF \
+            -DWITH_XR_OPENXR=OFF \
+            -DWITH_BULLET=OFF \
+            -DWITH_JOLT=OFF \
+            -DWITH_OPENVDB=OFF \
+            -DWITH_NANOVDB=OFF \
+            -DWITH_OPENIMAGEDENOISE=OFF \
+            -DWITH_OPENTIMELINEIO=OFF \
+            -DWITH_IO_GREASE_PENCIL=OFF \
+            -DWITH_IO_SPZ=OFF \
+            -DWITH_UV_SLIM=OFF \
+            -DWITH_IK_SOLVER=OFF \
+            -DWITH_IK_ITASC=OFF \
+            -DWITH_POTRACE=OFF \
+            -DWITH_HARU=OFF \
+            -DWITH_PUGIXML=OFF \
+            -DWITH_FFTW3=OFF \
+            -DWITH_BLENDER_THUMBNAILER=OFF \
+            -DWITH_INTERNATIONAL=OFF \
+            -DWITH_DRACO=OFF \
+            -DWITH_KTX=OFF \
+            -DWITH_MESHOPTIMIZER=OFF \
+            -DWITH_QUADRIFLOW=OFF \
+            -DWITH_STRICT_BLENDER_LINK=ON \
+            $EXTRA_CMAKE_ARGS
+
+      - name: Test link audit helpers
+        run: python3 build_files/ci/test_collect_undefined_symbols.py
+
+      - name: Build dual contouring prerequisites
+        run: cmake --build ../build --target bf_intern_dualcon --parallel
+
+      - name: Audit strict links
+        run: |
+          set -euo pipefail
+          audit_dir="$RUNNER_TEMP/strict-link"
+          mkdir -p "$audit_dir"
+          summary="$audit_dir/summary.txt"
+          git rev-parse HEAD | tee "$summary"
+          for target in bin/blender bin/tests/blender_test; do
+            name="${target##*/}"
+            log="$audit_dir/$name.log"
+            out="$audit_dir/$name.tsv"
+            if ninja -C ../build "$target" >"$log" 2>&1; then
+              : > "$out"
+            else
+              python3 build_files/ci/collect_undefined_symbols.py "$log" \
+                --ninja-target "$target" --output "$out" || { tail -n 100 "$log"; exit 1; }
+            fi
+            refs=$(grep -c 'undefined reference to' "$log" || true)
+            pairs=$(wc -l < "$out")
+            files=$(cut -f1 "$out" | sort -u | wc -l)
+            echo "$target: $refs references, $pairs object/symbol pairs, $files objects" | tee -a "$summary"
+          done
+          files=$(cut -f1 "$audit_dir/blender.tsv" "$audit_dir/blender_test.tsv" | sort -u | wc -l)
+          echo "Objects across both targets: $files" | tee -a "$summary"
+          cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload audit artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: strict-link-audit
+          path: ${{ runner.temp }}/strict-link/
+          if-no-files-found: warn
