@@ -87,7 +87,6 @@ set(DEFSRC
   rna_test.cc
   rna_texture.cc
   rna_timeline.cc
-  rna_tracking.cc
   rna_ui.cc
   rna_userdef.cc
   rna_vfont.cc

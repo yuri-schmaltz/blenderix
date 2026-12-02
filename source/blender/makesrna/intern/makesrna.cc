@@ -4164,7 +4164,6 @@ static RNAProcessItem PROCESS_ITEMS[] = {
     {"rna_wm_undo.cc", nullptr, RNA_def_undo},
     {"rna_workspace.cc", "rna_workspace_api.cc", RNA_def_workspace},
     {"rna_world.cc", nullptr, RNA_def_world},
-    {"rna_tracking.cc", nullptr, RNA_def_tracking},
     {"rna_mask.cc", nullptr, RNA_def_mask},
     {"rna_xr.cc", nullptr, RNA_def_xr},
     {nullptr, nullptr},

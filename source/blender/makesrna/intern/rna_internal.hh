@@ -229,7 +229,6 @@ void RNA_def_wm(BlenderRNA *brna);
 void RNA_def_wm_gizmo(BlenderRNA *brna);
 void RNA_def_workspace(BlenderRNA *brna);
 void RNA_def_world(BlenderRNA *brna);
-void RNA_def_tracking(BlenderRNA *brna);
 void RNA_def_mask(BlenderRNA *brna);
 void RNA_def_xr(BlenderRNA *brna);
 

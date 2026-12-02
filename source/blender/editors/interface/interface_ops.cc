@@ -1255,9 +1255,6 @@ bool context_copy_to_selected_list(bContext *C,
   else if (RNA_struct_is_a(ptr->type, RNA_NlaStrip)) {
     *r_lb = CTX_data_collection_get(C, "selected_nla_strips");
   }
-  else if (RNA_struct_is_a(ptr->type, RNA_MovieTrackingTrack)) {
-    *r_lb = CTX_data_collection_get(C, "selected_movieclip_tracks");
-  }
   else if (RNA_struct_is_a(ptr->type, RNA_ShapeKey)) {
     context_selected_key_blocks(ptr->owner_id, r_lb);
   }
