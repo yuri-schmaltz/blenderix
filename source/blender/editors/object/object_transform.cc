@@ -59,9 +59,7 @@
 #include "WM_types.hh"
 
 #include "ANIM_keyframing.hh"
-#include "ANIM_keyingsets.hh"
 
-#include "ED_anim_api.hh"
 #include "ED_mesh.hh"
 #include "ED_object.hh"
 #include "ED_screen.hh"
@@ -289,8 +287,7 @@ static void object_clear_scale(Object *ob, const bool clear_delta)
 static wmOperatorStatus object_clear_transform_generic_exec(bContext *C,
                                                             wmOperator *op,
                                                             void (*clear_func)(Object *,
-                                                                               const bool),
-                                                            const char default_ksName[])
+                                                                               const bool))
 {
   Depsgraph *depsgraph = CTX_data_depsgraph_pointer(C);
   Main *bmain = CTX_data_main(C);
@@ -298,10 +295,9 @@ static wmOperatorStatus object_clear_transform_generic_exec(bContext *C,
   ViewLayer *view_layer = CTX_data_view_layer(C);
   /* May be null. */
   View3D *v3d = CTX_wm_view3d(C);
-  KeyingSet *ks;
   const bool clear_delta = RNA_boolean_get(op->ptr, "clear_delta");
 
-  BLI_assert(!ELEM(nullptr, clear_func, default_ksName));
+  BLI_assert(clear_func != nullptr);
 
   Vector<Object *> objects;
   FOREACH_SELECTED_EDITABLE_OBJECT_BEGIN (view_layer, v3d, ob) {
@@ -332,13 +328,6 @@ static wmOperatorStatus object_clear_transform_generic_exec(bContext *C,
     xds = data_xform_container_create();
   }
 
-  /* get KeyingSet to use */
-  ks = animrig::get_keyingset_for_autokeying(scene, default_ksName);
-
-  if (animrig::is_autokey_on(scene)) {
-    ANIM_deselect_keys_in_animation_editors(C);
-  }
-
   for (Object *ob : objects) {
     if (use_transform_data_origin) {
       data_xform_container_item_ensure(xds, ob);
@@ -346,8 +335,6 @@ static wmOperatorStatus object_clear_transform_generic_exec(bContext *C,
 
     /* run provided clearing function */
     clear_func(ob, clear_delta);
-
-    animrig::autokeyframe_object(C, scene, ob, ks);
 
     /* tag for updates */
     DEG_id_tag_update(&ob->id, ID_RECALC_TRANSFORM);
@@ -377,7 +364,7 @@ static wmOperatorStatus object_clear_transform_generic_exec(bContext *C,
 
 static wmOperatorStatus object_location_clear_exec(bContext *C, wmOperator *op)
 {
-  return object_clear_transform_generic_exec(C, op, object_clear_loc, ANIM_KS_LOCATION_ID);
+  return object_clear_transform_generic_exec(C, op, object_clear_loc);
 }
 
 void OBJECT_OT_location_clear(wmOperatorType *ot)
@@ -411,7 +398,7 @@ void OBJECT_OT_location_clear(wmOperatorType *ot)
 
 static wmOperatorStatus object_rotation_clear_exec(bContext *C, wmOperator *op)
 {
-  return object_clear_transform_generic_exec(C, op, object_clear_rot, ANIM_KS_ROTATION_ID);
+  return object_clear_transform_generic_exec(C, op, object_clear_rot);
 }
 
 void OBJECT_OT_rotation_clear(wmOperatorType *ot)
@@ -445,7 +432,7 @@ void OBJECT_OT_rotation_clear(wmOperatorType *ot)
 
 static wmOperatorStatus object_scale_clear_exec(bContext *C, wmOperator *op)
 {
-  return object_clear_transform_generic_exec(C, op, object_clear_scale, ANIM_KS_SCALING_ID);
+  return object_clear_transform_generic_exec(C, op, object_clear_scale);
 }
 
 void OBJECT_OT_scale_clear(wmOperatorType *ot)

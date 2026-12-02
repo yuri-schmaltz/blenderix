@@ -529,14 +529,7 @@ class TOPBAR_PT_name(Panel):
         space = context.space_data
         space_type = None if (space is None) else space.type
         found = False
-        if space_type == 'SEQUENCE_EDITOR':
-            layout.label(text="Sequence Strip Name")
-            item = context.active_strip
-            if item:
-                row = row_with_icon(layout, 'SEQUENCE')
-                row.prop(item, "name", text="")
-                found = True
-        elif space_type == 'NODE_EDITOR':
+        if space_type == 'NODE_EDITOR':
             layout.label(text="Node Label")
             item = context.active_node
             if item:
@@ -587,10 +580,6 @@ class TOPBAR_PT_name_marker(Panel):
 
     @staticmethod
     def get_selected_marker(context):
-        sd = context.space_data
-        if sd.type == 'SEQUENCE_EDITOR':
-            with context.temp_override(scene=context.sequencer_scene):
-                return context.selected_markers[0] if context.selected_markers else None
         return context.selected_markers[0] if context.selected_markers else None
 
     @staticmethod

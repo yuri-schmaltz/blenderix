@@ -21,8 +21,6 @@
 #include "DNA_view3d_types.h"
 #include "DNA_world_types.h"
 
-#include "RNA_path.hh"
-
 #include "MEM_guardedalloc.h"
 
 #include "BLI_array_utils_c.hh"
@@ -58,9 +56,6 @@
 #include "ED_screen.hh"
 #include "ED_undo.hh"
 #include "ED_view3d.hh"
-
-#include "ANIM_keyframing.hh"
-#include "ANIM_keyingsets.hh"
 
 #include "UI_resources.hh"
 
@@ -732,40 +727,10 @@ bool ED_view3d_camera_lock_sync(const Depsgraph *depsgraph, View3D *v3d, RegionV
 bool ED_view3d_camera_autokey(
     const Scene *scene, ID *id_key, bContext *C, const bool do_rotate, const bool do_translate)
 {
-  BLI_assert(GS(id_key->name) == ID_OB);
-  /* While `autokeyframe_object` does already call `autokeyframe_cfra_can_key` we need this here
-   * because at the time of writing this it returns void. Once the keying result is returned, like
-   * implemented for `animrig::insert_keyframes`, this `if` can be removed. */
-  if (!animrig::autokeyframe_cfra_can_key(scene, id_key)) {
-    return false;
-  }
-
-  Object *camera_object = reinterpret_cast<Object *>(id_key);
-
-  Vector<RNAPath> rna_paths;
-
-  if (do_rotate) {
-    switch (camera_object->rotmode) {
-      case ROT_MODE_QUAT:
-        rna_paths.append({"rotation_quaternion"});
-        break;
-
-      case ROT_MODE_AXISANGLE:
-        rna_paths.append({"rotation_axis_angle"});
-        break;
-
-      default:
-        rna_paths.append({"rotation_euler"});
-        break;
-    }
-  }
-  if (do_translate) {
-    rna_paths.append({"location"});
-  }
-
-  animrig::autokeyframe_object(C, scene, camera_object, rna_paths);
-  WM_main_add_notifier(NC_ANIMATION | ND_KEYFRAME | NA_ADDED, nullptr);
-  return true;
+  /* Camera auto-keying writes animation keyframes, which the mesh-only fork does not support.
+   * Keep the entry point so the camera navigation code stays valid, but never key anything. */
+  UNUSED_VARS(scene, id_key, C, do_rotate, do_translate);
+  return false;
 }
 
 bool ED_view3d_camera_lock_autokey(

@@ -49,8 +49,6 @@
 #include "ED_screen.hh"
 #include "ED_select_utils.hh"
 
-#include "ANIM_keyingsets.hh"
-
 #include "UI_interface.hh"
 #include "UI_interface_layout.hh"
 #include "UI_resources.hh"
@@ -640,7 +638,6 @@ enum {
   OBJECT_GRPSEL_HOOK = 7,
   OBJECT_GRPSEL_PASS = 8,
   OBJECT_GRPSEL_COLOR = 9,
-  OBJECT_GRPSEL_KEYINGSET = 10,
   OBJECT_GRPSEL_LIGHT_TYPE = 11,
 };
 
@@ -654,11 +651,6 @@ static const EnumPropertyItem prop_select_grouped_types[] = {
     {OBJECT_GRPSEL_HOOK, "HOOK", 0, "Hook", ""},
     {OBJECT_GRPSEL_PASS, "PASS", 0, "Pass", "Render pass index"},
     {OBJECT_GRPSEL_COLOR, "COLOR", 0, "Color", "Object color"},
-    {OBJECT_GRPSEL_KEYINGSET,
-     "KEYINGSET",
-     0,
-     "Keying Set",
-     "Objects included in active Keying Set"},
     {OBJECT_GRPSEL_LIGHT_TYPE, "LIGHT_TYPE", 0, "Light Type", "Matching light types"},
     {0, nullptr, 0, nullptr, nullptr},
 };
@@ -871,54 +863,6 @@ static bool select_grouped_color(bContext *C, Object *ob)
   return changed;
 }
 
-static bool select_grouped_keyingset(bContext *C, Object * /*ob*/, ReportList *reports)
-{
-  KeyingSet *ks = animrig::scene_get_active_keyingset(CTX_data_scene(C));
-  bool changed = false;
-
-  /* firstly, validate KeyingSet */
-  if (ks == nullptr) {
-    BKE_report(reports, RPT_ERROR, "No active Keying Set to use");
-    return false;
-  }
-  if (animrig::validate_keyingset(C, nullptr, ks) != animrig::ModifyKeyReturn::SUCCESS) {
-    if (ks->paths.first_ == nullptr) {
-      if ((ks->flag & KEYINGSET_ABSOLUTE) == 0) {
-        BKE_report(reports,
-                   RPT_ERROR,
-                   "Use another Keying Set, as the active one depends on the currently "
-                   "selected objects or cannot find any targets due to unsuitable context");
-      }
-      else {
-        BKE_report(reports, RPT_ERROR, "Keying Set does not contain any paths");
-      }
-    }
-    return false;
-  }
-
-  /* select each object that Keying Set refers to */
-  /* TODO: perhaps to be more in line with the rest of these, we should only take objects
-   * if the passed in object is included in this too */
-  CTX_DATA_BEGIN (C, Base *, base, selectable_bases) {
-    /* only check for this object if it isn't selected already, to limit time wasted */
-    if ((base->flag & BASE_SELECTED) == 0) {
-      /* This is the slow way... we could end up with > 500 items here,
-       * with none matching, but end up doing this on 1000 objects. */
-      for (KS_Path &ksp : ks->paths) {
-        /* if id matches, select then stop looping (match found) */
-        if (ksp.id == id_cast<ID *>(base->object)) {
-          base_select(base, BA_SELECT);
-          changed = true;
-          break;
-        }
-      }
-    }
-  }
-  CTX_DATA_END;
-
-  return changed;
-}
-
 static wmOperatorStatus object_select_grouped_exec(bContext *C, wmOperator *op)
 {
   const Main *bmain = CTX_data_main(C);
@@ -969,9 +913,6 @@ static wmOperatorStatus object_select_grouped_exec(bContext *C, wmOperator *op)
       break;
     case OBJECT_GRPSEL_COLOR:
       changed |= select_grouped_color(C, ob);
-      break;
-    case OBJECT_GRPSEL_KEYINGSET:
-      changed |= select_grouped_keyingset(C, ob, op->reports);
       break;
     case OBJECT_GRPSEL_LIGHT_TYPE:
       if (ob->type != OB_LAMP) {

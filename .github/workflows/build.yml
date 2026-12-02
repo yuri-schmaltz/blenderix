@@ -95,6 +95,9 @@ jobs:
             -DWITH_QUADRIFLOW=OFF \
             $EXTRA_CMAKE_ARGS
 
+      - name: Test link audit helpers
+        run: python3 -m unittest discover -s build_files/ci -p "test_*.py" -v
+
       - name: Build
         run: |
           cmake --build ../build --target bf_intern_dualcon --parallel

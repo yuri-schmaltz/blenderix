@@ -23,11 +23,6 @@
 #include "BKE_rigidbody.h"
 #include "BKE_scene.hh"
 
-#include "ANIM_action.hh"
-#include "ANIM_keyframing.hh"
-#include "ANIM_rna.hh"
-
-#include "ED_anim_api.hh"
 #include "ED_object.hh"
 
 #include "DEG_depsgraph_query.hh"
@@ -751,109 +746,8 @@ static void createTransObject(bContext *C, TransInfo *t)
 /** \} */
 
 /* -------------------------------------------------------------------- */
-/** \name Transform (Auto-Keyframing)
- * \{ */
-
-/* Return if we need to update motion paths, only if they already exist,
- * and we will insert a keyframe at the end of transform. */
-static bool motionpath_need_update_object(Scene *scene, Object *ob)
-{
-  /* XXX: there's potential here for problems with unkeyed rotations/scale,
-   *      but for now (until proper data-locality for baking operations),
-   *      this should be a better fix for #24451 and #37755
-   */
-
-  if (animrig::autokeyframe_cfra_can_key(scene, &ob->id)) {
-    return (ob->avs.path_bakeflag & MOTIONPATH_BAKE_HAS_PATHS) != 0;
-  }
-
-  return false;
-}
-
-/** \} */
-
-/* -------------------------------------------------------------------- */
 /** \name Recalc Data Object
  * \{ */
-
-/* Given the transform mode `tmode` return a Vector of RNA paths that were possibly modified during
- * that transformation. */
-static Vector<RNAPath> get_affected_rna_paths_from_transform_mode(
-    const Main &bmain,
-    const eTfmMode tmode,
-    Scene *scene,
-    ViewLayer *view_layer,
-    Object *ob,
-    const StringRef rotation_path,
-    const bool transforming_more_than_one_object)
-{
-  Vector<RNAPath> rna_paths;
-
-  /* Handle the cases where we always need to key location, regardless of
-   * transform mode. */
-  if (scene->toolsettings->transform_pivot_point == V3D_AROUND_ACTIVE) {
-    BKE_view_layer_synced_ensure(bmain, scene, view_layer);
-    if (ob != BKE_view_layer_active_object_get(view_layer)) {
-      rna_paths.append({"location"});
-    }
-  }
-  else if (transforming_more_than_one_object &&
-           scene->toolsettings->transform_pivot_point != V3D_AROUND_LOCAL_ORIGINS)
-  {
-    rna_paths.append({"location"});
-  }
-  else if (scene->toolsettings->transform_pivot_point == V3D_AROUND_CURSOR) {
-    rna_paths.append({"location"});
-  }
-
-  /* Handle the transform-mode-specific cases. */
-  switch (tmode) {
-    case TFM_TRANSLATION:
-      rna_paths.append_non_duplicates({"location"});
-      break;
-
-    case TFM_ROTATION:
-    case TFM_TRACKBALL:
-      if ((scene->toolsettings->transform_flag & SCE_XFORM_AXIS_ALIGN) == 0) {
-        rna_paths.append({rotation_path});
-      }
-      break;
-
-    case TFM_RESIZE:
-      if ((scene->toolsettings->transform_flag & SCE_XFORM_AXIS_ALIGN) == 0) {
-        rna_paths.append({"scale"});
-      }
-      break;
-
-    default:
-      rna_paths.append_non_duplicates({"location"});
-      rna_paths.append({rotation_path});
-      rna_paths.append({"scale"});
-  }
-
-  return rna_paths;
-}
-
-static void autokeyframe_object(bContext *C,
-                                Scene *scene,
-                                Object *ob,
-                                const eTfmMode tmode,
-                                const bool transforming_more_than_one_object)
-{
-  Vector<RNAPath> rna_paths;
-  ViewLayer *view_layer = CTX_data_view_layer(C);
-  const StringRefNull rotation_path = animrig::get_rotation_mode_path(eRotationModes(ob->rotmode));
-
-  if (animrig::is_keying_flag(scene, AUTOKEY_FLAG_INSERTNEEDED)) {
-    const Main *bmain = CTX_data_main(C);
-    rna_paths = get_affected_rna_paths_from_transform_mode(
-        *bmain, tmode, scene, view_layer, ob, rotation_path, transforming_more_than_one_object);
-  }
-  else {
-    rna_paths = {{"location"}, {rotation_path}, {"scale"}};
-  }
-  animrig::autokeyframe_object(C, scene, ob, rna_paths.as_span());
-}
 
 static void recalcData_objects(TransInfo *t)
 {
@@ -909,74 +803,6 @@ static void special_aftertrans_update__object(bContext *C, TransInfo *t)
     DEG_id_tag_update(&ob->id, ID_RECALC_TRANSFORM);
   }
   return;
-  bool motionpath_update = false;
-
-  if (animrig::is_autokey_on(t->scene) && !canceled) {
-    ANIM_deselect_keys_in_animation_editors(C);
-  }
-
-  VectorSet<Object *> modified_objects;
-  for (int i = 0; i < tc->data_len; i++) {
-    TransData *td = tc->data + i;
-    TransDataExtension *td_ext = tc->data_ext + i;
-    ListBaseT<PTCacheID> pidlist;
-    ob = static_cast<Object *>(td->extra);
-    modified_objects.add(ob);
-
-    if (td->flag & TD_SKIP) {
-      continue;
-    }
-
-    /* Flag object caches as outdated. */
-    BKE_ptcache_ids_from_object(&pidlist, ob, t->scene, MAX_DUPLI_RECUR);
-    for (PTCacheID &pid : pidlist) {
-      if (pid.type != PTCACHE_TYPE_PARTICLES) {
-        /* Particles don't need reset on geometry change. */
-        pid.cache->flag |= PTCACHE_OUTDATED;
-      }
-    }
-    pidlist.free_no_destruct();
-
-    /* Point-cache refresh. */
-    if (BKE_ptcache_object_reset(t->scene, ob, PTCACHE_RESET_OUTDATED)) {
-      DEG_id_tag_update(&ob->id, ID_RECALC_GEOMETRY);
-    }
-
-    /* Needed for proper updating of "quick cached" dynamics.
-     * Creates troubles for moving animated objects without
-     * auto-key though, probably needed is an animation-system override?
-     * NOTE(@jahka): Please remove if some other solution is found. */
-    DEG_id_tag_update(&ob->id, ID_RECALC_TRANSFORM);
-
-    /* Set auto-key if necessary. */
-    if (!canceled) {
-      autokeyframe_object(C, t->scene, ob, t->mode, tc->data_len > 1);
-    }
-
-    if (motionpath_need_update_object(t->scene, ob)) {
-      motionpath_update = true;
-      MPathTarget mpt;
-      mpt.mpath = ob->mpath;
-      mpt.ob = ob;
-      animviz_clear_motionpath_preview({mpt});
-    }
-
-    /* Restore rigid body transform. */
-    if (ob->rigidbody_object && canceled) {
-      float ctime = BKE_scene_ctime_get(t->scene);
-      if (BKE_rigidbody_check_sim_running(t->scene->rigidbody_world, ctime)) {
-        BKE_rigidbody_aftertrans_update(
-            ob, td_ext->oloc, td_ext->orot, td_ext->oquat, td_ext->orotAxis, td_ext->orotAngle);
-      }
-    }
-  }
-
-  if (!canceled && motionpath_update) {
-    /* Update motion paths once for all transformed objects. */
-    object::motion_paths_recalc(C, t->scene, modified_objects);
-  }
-
-  clear_trans_object_base_flags(t);
 }
 
 /** \} */

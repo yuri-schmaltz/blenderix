@@ -184,7 +184,7 @@ class _defs_annotate:
 
             gpl = context.active_annotation_layer
             if gpl is not None:
-                if context.space_data.type in {'VIEW_3D', 'SEQUENCE_EDITOR', 'IMAGE_EDITOR', 'NODE_EDITOR'}:
+                if context.space_data.type in {'VIEW_3D', 'IMAGE_EDITOR', 'NODE_EDITOR'}:
                     layout.label(text="Annotation:")
                     if region_type == 'TOOL_HEADER':
                         sub = layout.split(align=True, factor=0.5)
@@ -221,7 +221,7 @@ class _defs_annotate:
                 row.prop(tool_settings, "use_annotation_stroke_endpoints")
                 row.prop(tool_settings, "use_annotation_project_only_selected")
 
-        elif space_type in {'IMAGE_EDITOR', 'NODE_EDITOR', 'SEQUENCE_EDITOR', 'CLIP_EDITOR'}:
+        elif space_type in {'IMAGE_EDITOR', 'NODE_EDITOR', 'CLIP_EDITOR'}:
             row = layout.row(align=True)
             row.prop(tool_settings, "annotation_stroke_placement_view2d", text="Placement")
 

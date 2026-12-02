@@ -2948,14 +2948,7 @@ class WM_OT_batch_rename(Operator):
 
     @staticmethod
     def _markers_from_context(context, space_type, only_selected):
-        from contextlib import nullcontext
-        if space_type == 'SEQUENCE_EDITOR':
-            context_manager = context.temp_override(scene=context.sequencer_scene)
-        else:
-            context_manager = nullcontext()
-
-        with context_manager:
-            return context.selected_markers if only_selected else context.markers
+        return context.selected_markers if only_selected else context.markers
 
     @staticmethod
     def _markers_label(markers):

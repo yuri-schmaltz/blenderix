@@ -26,6 +26,7 @@ O repositório mantém apenas o código-fonte e o mínimo necessário para compi
 - `intern/` — bibliotecas internas
 - `extern/` — bibliotecas externas incorporadas
 - `scripts/` — scripts Python de interface, operadores, tema e keymap
+- `tests/gtests/` — harness GTest que compila as suítes unitárias em `source/` e as registra no CTest
 - `build_files/`, `CMakeLists.txt`, `GNUmakefile` — sistema de build
 - `release/` — assets de runtime (incluindo o tema padrão *Blender Themes 0023* em `release/datafiles/userdef/userdef_default_theme.c`)
 - `icon.png` — ícone oficial do aplicativo (referenciado pelo build em `source/creator/CMakeLists.txt` e `source/blender/editors/datafiles/CMakeLists.txt`)
