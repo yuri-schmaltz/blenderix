@@ -3504,13 +3504,6 @@ static void rna_def_constraint_follow_track(BlenderRNA *brna)
 
   RNA_define_lib_overridable(true);
 
-  /* movie clip */
-  prop = RNA_def_property(srna, "clip", PROP_POINTER, PROP_NONE);
-  RNA_def_property_pointer_sdna(prop, nullptr, "clip");
-  RNA_def_property_ui_text(prop, "Movie Clip", "Movie Clip to get tracking data from");
-  RNA_def_property_flag(prop, PROP_EDITABLE);
-  RNA_def_property_update(prop, NC_OBJECT | ND_CONSTRAINT, "rna_Constraint_dependency_update");
-
   /* track */
   prop = RNA_def_property(srna, "track", PROP_STRING, PROP_NONE);
   RNA_def_property_string_sdna(prop, nullptr, "track");
@@ -3595,13 +3588,6 @@ static void rna_def_constraint_camera_solver(BlenderRNA *brna)
 
   RNA_define_lib_overridable(true);
 
-  /* movie clip */
-  prop = RNA_def_property(srna, "clip", PROP_POINTER, PROP_NONE);
-  RNA_def_property_pointer_sdna(prop, nullptr, "clip");
-  RNA_def_property_ui_text(prop, "Movie Clip", "Movie Clip to get tracking data from");
-  RNA_def_property_flag(prop, PROP_EDITABLE);
-  RNA_def_property_update(prop, NC_OBJECT | ND_CONSTRAINT, "rna_Constraint_dependency_update");
-
   /* use default clip */
   prop = RNA_def_property(srna, "use_active_clip", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_boolean_sdna(prop, nullptr, "flag", CAMERASOLVER_ACTIVECLIP);
@@ -3624,13 +3610,6 @@ static void rna_def_constraint_object_solver(BlenderRNA *brna)
   RNA_def_struct_ui_icon(srna, ICON_CON_OBJECTSOLVER);
 
   RNA_define_lib_overridable(true);
-
-  /* movie clip */
-  prop = RNA_def_property(srna, "clip", PROP_POINTER, PROP_NONE);
-  RNA_def_property_pointer_sdna(prop, nullptr, "clip");
-  RNA_def_property_ui_text(prop, "Movie Clip", "Movie Clip to get tracking data from");
-  RNA_def_property_flag(prop, PROP_EDITABLE);
-  RNA_def_property_update(prop, NC_OBJECT | ND_CONSTRAINT, "rna_Constraint_dependency_update");
 
   /* use default clip */
   prop = RNA_def_property(srna, "use_active_clip", PROP_BOOLEAN, PROP_NONE);

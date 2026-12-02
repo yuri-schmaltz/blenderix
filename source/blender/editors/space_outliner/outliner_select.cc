@@ -194,7 +194,7 @@ static void do_outliner_object_select_recursive(
   }
 }
 
-static void do_outliner_bone_select_recursive(bArmature * /*arm*/, Bone *bone_parent, bool select)
+static void do_outliner_bone_select_recursive(bArmature *arm, Bone *bone_parent, bool select)
 {
   for (Bone &bone : bone_parent->childbase) {
     if (select && ((bone.flag & BONE_UNSELECTABLE) == 0)) {

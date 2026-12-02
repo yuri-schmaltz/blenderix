@@ -8715,12 +8715,6 @@ static void rna_def_space_clip(BlenderRNA *brna)
   RNA_def_property_ui_text(prop, "Show Metadata", "Show metadata of clip");
   RNA_def_property_update(prop, NC_SPACE | ND_SPACE_CLIP, nullptr);
 
-  /* scopes */
-  prop = RNA_def_property(srna, "scopes", PROP_POINTER, PROP_NONE);
-  RNA_def_property_pointer_sdna(prop, nullptr, "scopes");
-  RNA_def_property_struct_type(prop, "MovieClipScopes");
-  RNA_def_property_ui_text(prop, "Scopes", "Scopes to visualize movie clip statistics");
-
   /* show names */
   prop = RNA_def_property(srna, "show_names", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_boolean_sdna(prop, nullptr, "flag", SC_SHOW_NAMES);
