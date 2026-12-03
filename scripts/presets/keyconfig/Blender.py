@@ -39,16 +39,11 @@ class Prefs(bpy.types.KeyConfigPreferences):
     spacebar_action: EnumProperty(
         name="Spacebar Action",
         items=(
-            ('PLAY', "Play",
-             "Toggle animation playback "
-             "('Shift-Space' for Tools or brush asset popup)",
-             1),
             ('TOOL', "Tools",
-             "Open the popup tool-bar or brush asset popup\n"
+             "Open the popup toolbar\n"
              "When holding 'Space' for the tool-bar popup:\n"
-             "\u2022 Pressing the a tool shortcut switches to it immediately.\n"
-             "\u2022 Dragging the cursor over a tool and releasing activates it (like a pie menu).\n"
-             "For Play use 'Shift-Space'",
+             "\u2022 Pressing a tool shortcut switches to it immediately.\n"
+             "\u2022 Dragging the cursor over a tool and releasing activates it (like a pie menu).",
              0),
             ('SEARCH', "Search",
              "Open the operator search popup",
@@ -57,7 +52,7 @@ class Prefs(bpy.types.KeyConfigPreferences):
         description=(
             "Action when 'Space' is pressed"
         ),
-        default='PLAY',
+        default='SEARCH',
         update=update_fn,
     )
     tool_key_mode: EnumProperty(
@@ -343,7 +338,7 @@ def load():
         blender_default.Params(
             select_mouse=kc_prefs.select_mouse,
             use_mouse_emulate_3_button=use_mouse_emulate_3_button,
-            spacebar_action=kc_prefs.spacebar_action,
+            spacebar_action='TOOL' if kc_prefs.spacebar_action == 'TOOL' else 'SEARCH',
             use_key_activate_tools=(kc_prefs.tool_key_mode == 'TOOL'),
             use_region_toggle_pie=kc_prefs.use_region_toggle_pie,
             v3d_tilde_action=kc_prefs.v3d_tilde_action,

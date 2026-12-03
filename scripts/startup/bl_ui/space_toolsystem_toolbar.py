@@ -23,7 +23,6 @@ from bpy.types import (
 from bpy.app.translations import (
     pgettext_iface as iface_,
     pgettext_tip as tip_,
-    contexts as i18n_contexts,
 )
 
 from bl_ui.space_toolsystem_common import (
@@ -164,145 +163,6 @@ class _defs_view3d_generic:
             icon="ops.view3d.ruler",
             widget="VIEW3D_GGT_ruler",
             keymap="3D View Tool: Measure",
-        )
-
-
-class _defs_annotate:
-
-    def draw_settings_common(context, layout, tool):
-        gpd = context.annotation_data
-        region_type = context.region.type
-
-        if gpd is not None:
-            if gpd.layers.active_note is not None:
-                text = gpd.layers.active_note
-                maxw = 25
-                if len(text) > maxw:
-                    text = text[:maxw - 5] + '..' + text[-3:]
-            else:
-                text = ""
-
-            gpl = context.active_annotation_layer
-            if gpl is not None:
-                if context.space_data.type in {'VIEW_3D', 'IMAGE_EDITOR', 'NODE_EDITOR'}:
-                    layout.label(text="Annotation:")
-                    if region_type == 'TOOL_HEADER':
-                        sub = layout.split(align=True, factor=0.5)
-                        sub.ui_units_x = 6.5
-                        sub.prop(gpl, "color", text="")
-                    else:
-                        sub = layout.row(align=True)
-                        sub.prop(gpl, "color", text="")
-                    sub.popover(
-                        panel="TOPBAR_PT_annotation_layers",
-                        text=text,
-                    )
-                elif context.space_data.type == 'PROPERTIES':
-                    row = layout.row(align=True)
-                    row.prop(gpl, "color", text="Annotation")
-                    row.popover(
-                        panel="TOPBAR_PT_annotation_layers",
-                        text=text,
-                    )
-                else:
-                    layout.label(text="Annotation:")
-                    layout.prop(gpl, "color", text="")
-
-        space_type = tool.space_type
-        tool_settings = context.tool_settings
-
-        if space_type == 'VIEW_3D':
-            if region_type == 'TOOL_HEADER':
-                row = layout.row(align=True)
-            else:
-                row = layout.row().column(align=True)
-            row.prop(tool_settings, "annotation_stroke_placement_view3d", text="Placement")
-            if tool_settings.annotation_stroke_placement_view3d in {'SURFACE', 'STROKE'}:
-                row.prop(tool_settings, "use_annotation_stroke_endpoints")
-                row.prop(tool_settings, "use_annotation_project_only_selected")
-
-        elif space_type in {'IMAGE_EDITOR', 'NODE_EDITOR', 'CLIP_EDITOR'}:
-            row = layout.row(align=True)
-            row.prop(tool_settings, "annotation_stroke_placement_view2d", text="Placement")
-
-        if tool.idname == "builtin.annotate_line":
-            props = tool.operator_properties("gpencil.annotate")
-            if region_type == 'TOOL_HEADER':
-                row = layout.row()
-                row.ui_units_x = 15
-                row.prop(props, "arrowstyle_start", text="Start")
-                row.separator()
-                row.prop(props, "arrowstyle_end", text="End", text_ctxt=i18n_contexts.id_curve)
-            else:
-                col = layout.row().column(align=True)
-                col.prop(props, "arrowstyle_start", text="Style Start")
-                col.prop(props, "arrowstyle_end", text="End")
-        elif tool.idname == "builtin.annotate":
-            props = tool.operator_properties("gpencil.annotate")
-            if region_type == 'TOOL_HEADER':
-                row = layout.row()
-                row.prop(props, "use_stabilizer", text="Stabilize Stroke")
-                subrow = layout.row(align=False)
-                subrow.active = props.use_stabilizer
-                subrow.prop(props, "stabilizer_radius", text="Radius", slider=True)
-                subrow.prop(props, "stabilizer_factor", text="Factor", slider=True)
-            else:
-                layout.prop(props, "use_stabilizer", text="Stabilize Stroke")
-                col = layout.column(align=False)
-                col.active = props.use_stabilizer
-                col.prop(props, "stabilizer_radius", text="Radius", slider=True)
-                col.prop(props, "stabilizer_factor", text="Factor", slider=True)
-
-    @ToolDef.from_fn.with_args(draw_settings=draw_settings_common)
-    def scribble(*, draw_settings):
-        return dict(
-            idname="builtin.annotate",
-            label="Annotate",
-            icon="ops.gpencil.draw",
-            cursor='PAINT_BRUSH',
-            keymap="Generic Tool: Annotate",
-            draw_settings=draw_settings,
-            options={'KEYMAP_FALLBACK'},
-        )
-
-    @ToolDef.from_fn.with_args(draw_settings=draw_settings_common)
-    def line(*, draw_settings):
-        return dict(
-            idname="builtin.annotate_line",
-            label="Annotate Line",
-            icon="ops.gpencil.draw.line",
-            cursor='PAINT_BRUSH',
-            keymap="Generic Tool: Annotate Line",
-            draw_settings=draw_settings,
-            options={'KEYMAP_FALLBACK'},
-        )
-
-    @ToolDef.from_fn.with_args(draw_settings=draw_settings_common)
-    def poly(*, draw_settings):
-        return dict(
-            idname="builtin.annotate_polygon",
-            label="Annotate Polygon",
-            icon="ops.gpencil.draw.poly",
-            cursor='PAINT_BRUSH',
-            keymap="Generic Tool: Annotate Polygon",
-            draw_settings=draw_settings,
-            options={'KEYMAP_FALLBACK'},
-        )
-
-    @ToolDef.from_fn
-    def eraser():
-        def draw_settings(context, layout, _tool):
-            # TODO: Move this setting to tool_settings
-            prefs = context.preferences
-            layout.prop(prefs.edit, "grease_pencil_eraser_radius", text="Radius")
-        return dict(
-            idname="builtin.annotate_eraser",
-            label="Annotate Eraser",
-            icon="ops.gpencil.draw.eraser",
-            cursor='ERASER',
-            keymap="Generic Tool: Annotate Eraser",
-            draw_settings=draw_settings,
-            options={'KEYMAP_FALLBACK'},
         )
 
 
@@ -762,61 +622,6 @@ class _defs_view3d_add:
 
 # -----------------------------------------------------------------------------
 # Object Modes (named based on context.mode)
-
-class _defs_edit_armature:
-
-    @ToolDef.from_fn
-    def roll():
-        return dict(
-            idname="builtin.roll",
-            label="Roll",
-            icon="ops.armature.bone.roll",
-            widget="VIEW3D_GGT_tool_generic_handle_free",
-            keymap=(),
-        )
-
-    @ToolDef.from_fn
-    def bone_envelope():
-        return dict(
-            idname="builtin.bone_envelope",
-            label="Bone Envelope",
-            icon="ops.transform.bone_envelope",
-            widget="VIEW3D_GGT_tool_generic_handle_free",
-            keymap=(),
-        )
-
-    @ToolDef.from_fn
-    def bone_size():
-        return dict(
-            idname="builtin.bone_size",
-            label="B-Bone Size",
-            icon="ops.transform.bone_size",
-            widget="VIEW3D_GGT_tool_generic_handle_free",
-            keymap=(),
-        )
-
-    @ToolDef.from_fn
-    def extrude():
-        return dict(
-            idname="builtin.extrude",
-            label="Extrude",
-            icon="ops.armature.extrude_move",
-            widget="VIEW3D_GGT_xform_extrude",
-            keymap=(),
-            draw_settings=_template_widget.VIEW3D_GGT_xform_extrude.draw_settings,
-        )
-
-    @ToolDef.from_fn
-    def extrude_cursor():
-        return dict(
-            idname="builtin.extrude_to_cursor",
-            label="Extrude to Cursor",
-            cursor='CROSSHAIR',
-            icon="ops.armature.extrude_cursor",
-            widget=None,
-            keymap=(),
-        )
-
 
 class _defs_edit_mesh:
 
@@ -1304,258 +1109,6 @@ def curve_draw_settings(context, layout, tool, *, extra=False):
     col.prop(props, "bezier_as_nurbs", text="As NURBS")
 
 
-class _defs_edit_curve:
-
-    @ToolDef.from_fn
-    def draw():
-        return dict(
-            idname="builtin.draw",
-            label="Draw",
-            cursor='PAINT_BRUSH',
-            icon="ops.curve.draw",
-            widget=None,
-            keymap=(),
-            draw_settings=curve_draw_settings,
-        )
-
-    @ToolDef.from_fn
-    def extrude():
-        return dict(
-            idname="builtin.extrude",
-            label="Extrude",
-            icon="ops.curve.extrude_move",
-            widget="VIEW3D_GGT_xform_extrude",
-            keymap=(),
-            draw_settings=_template_widget.VIEW3D_GGT_xform_extrude.draw_settings,
-        )
-
-    @ToolDef.from_fn
-    def extrude_cursor():
-        return dict(
-            idname="builtin.extrude_cursor",
-            label="Extrude to Cursor",
-            cursor='CROSSHAIR',
-            icon="ops.curve.extrude_cursor",
-            widget=None,
-            keymap=(),
-        )
-
-    @ToolDef.from_fn
-    def pen():
-        def draw_settings(_context, layout, tool):
-            props = tool.operator_properties("curve.pen")
-            layout.prop(props, "close_spline")
-            layout.prop(props, "extrude_handle")
-        return dict(
-            idname="builtin.pen",
-            label="Curve Pen",
-            cursor='CROSSHAIR',
-            icon="ops.curve.pen",
-            widget=None,
-            keymap=(),
-            draw_settings=draw_settings,
-        )
-
-    @ToolDef.from_fn
-    def tilt():
-        return dict(
-            idname="builtin.tilt",
-            label="Tilt",
-            icon="ops.transform.tilt",
-            widget="VIEW3D_GGT_tool_generic_handle_free",
-            keymap=(),
-        )
-
-    @ToolDef.from_fn
-    def curve_radius():
-        return dict(
-            idname="builtin.radius",
-            label="Radius",
-            description=(
-                "Expand or contract the radius of the selected curve points"
-            ),
-            icon="ops.curve.radius",
-            widget="VIEW3D_GGT_tool_generic_handle_free",
-            keymap=(),
-        )
-
-    @ToolDef.from_fn
-    def curve_vertex_randomize():
-        def draw_settings(_context, layout, tool):
-            props = tool.operator_properties("transform.vertex_random")
-            layout.prop(props, "uniform")
-            layout.prop(props, "normal")
-            layout.prop(props, "seed")
-        return dict(
-            idname="builtin.randomize",
-            label="Randomize",
-            icon="ops.curve.vertex_random",
-            widget="VIEW3D_GGT_tool_generic_handle_normal",
-            keymap=(),
-            draw_settings=draw_settings,
-        )
-
-
-class _defs_edit_curves:
-
-    @ToolDef.from_fn
-    def draw():
-        def curve_draw(context, layout, tool, *, extra=False):
-            curve_draw_settings(context, layout, tool, extra=extra)
-
-        return dict(
-            idname="builtin.draw",
-            label="Draw",
-            cursor='PAINT_BRUSH',
-            icon="ops.curve.draw",
-            widget=None,
-            keymap=(),
-            draw_settings=curve_draw,
-        )
-
-    @ToolDef.from_fn
-    def pen():
-        def draw_settings(context, layout, tool):
-            props = tool.operator_properties("curves.pen")
-            layout.prop(props, "size")
-        return dict(
-            idname="builtin.pen",
-            label="Pen",
-            cursor='CROSSHAIR',
-            icon="ops.curve.pen",
-            widget=None,
-            keymap=(),
-            draw_settings=draw_settings,
-        )
-
-
-class _defs_edit_text:
-
-    @ToolDef.from_fn
-    def select_text():
-        return dict(
-            idname="builtin.select_text",
-            label="Select Text",
-            cursor='TEXT',
-            icon="ops.generic.select_box",
-            widget=None,
-            keymap=(),
-        )
-
-
-class _defs_pose:
-
-    @ToolDef.from_fn
-    def breakdown():
-        return dict(
-            idname="builtin.breakdowner",
-            label="Breakdowner",
-            icon="ops.pose.breakdowner",
-            widget=None,
-            keymap="3D View Tool: Breakdowner",
-        )
-
-    @ToolDef.from_fn
-    def push():
-        return dict(
-            idname="builtin.push",
-            label="Push",
-            icon="ops.pose.push",
-            widget=None,
-            keymap="3D View Tool: Push",
-        )
-
-    @ToolDef.from_fn
-    def relax():
-        return dict(
-            idname="builtin.relax",
-            label="Relax",
-            icon="ops.pose.relax",
-            widget=None,
-            keymap="3D View Tool: Relax",
-        )
-
-
-class _defs_grease_pencil_edit:
-    @ToolDef.from_fn
-    def shear():
-        def draw_settings(context, layout, _tool):
-            _template_widget.VIEW3D_GGT_xform_gizmo.draw_settings_with_index(context, layout, 2)
-        return dict(
-            idname="builtin.shear",
-            label="Shear",
-            icon="ops.gpencil.edit_shear",
-            widget="VIEW3D_GGT_xform_shear",
-            keymap="3D View Tool: Shear",
-            draw_settings=draw_settings,
-        )
-
-    @ToolDef.from_fn
-    def interpolate():
-        def draw_settings(_context, layout, tool):
-            props = tool.operator_properties("grease_pencil.interpolate")
-            layout.prop(props, "layers")
-            layout.prop(props, "exclude_breakdowns")
-            layout.prop(props, "flip")
-            layout.prop(props, "smooth_factor")
-            layout.prop(props, "smooth_steps")
-
-        return dict(
-            idname="builtin.interpolate",
-            label="Interpolate",
-            icon="ops.pose.breakdowner",
-            cursor='DEFAULT',
-            widget=None,
-            keymap=(),
-            draw_settings=draw_settings,
-        )
-
-    @ToolDef.from_fn
-    def texture_gradient():
-        return dict(
-            idname="builtin.texture_gradient",
-            label="Gradient",
-            icon="ops.paint.weight_gradient",
-            widget=None,
-            keymap=(),
-        )
-
-    @ToolDef.from_fn
-    def pen():
-        def draw_settings(context, layout, tool):
-            props = tool.operator_properties("grease_pencil.pen")
-            layout.prop(props, "size")
-
-            layout.separator()
-            tool_settings = context.tool_settings
-
-            sub = layout.row(align=True)
-            sub.prop_with_popover(
-                tool_settings,
-                "gpencil_stroke_placement_view3d",
-                text="",
-                panel="VIEW3D_PT_grease_pencil_origin",
-            )
-
-            sub = layout.row(align=True)
-            sub.active = tool_settings.gpencil_stroke_placement_view3d != 'SURFACE'
-            sub.prop_with_popover(
-                tool_settings.gpencil_sculpt,
-                "lock_axis",
-                text="",
-                panel="VIEW3D_PT_grease_pencil_lock",
-            )
-        return dict(
-            idname="builtin.pen",
-            label="Pen",
-            cursor='CROSSHAIR',
-            icon="ops.curve.pen",
-            widget=None,
-            keymap=(),
-            draw_settings=draw_settings,
-        )
-
-
 class VIEW3D_PT_tools_active(ToolSelectPanelHelper, Panel):
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'TOOLS'
@@ -1631,15 +1184,6 @@ class VIEW3D_PT_tools_active(ToolSelectPanelHelper, Panel):
         ),
     )
 
-    _tools_annotate = (
-        (
-            _defs_annotate.scribble,
-            _defs_annotate.line,
-            _defs_annotate.poly,
-            _defs_annotate.eraser,
-        ),
-    )
-
     _tools_view3d_add = (
         _defs_view3d_add.cube_add,
         _defs_view3d_add.cone_add,
@@ -1649,19 +1193,12 @@ class VIEW3D_PT_tools_active(ToolSelectPanelHelper, Panel):
         _defs_view3d_add.ico_sphere_add,
     )
 
-    _tools_pose = (
-        _defs_pose.breakdown,
-        _defs_pose.push,
-        _defs_pose.relax,
-    )
-
     _tools_default = (
         *_tools_select,
         _defs_view3d_generic.cursor,
         None,
         *_tools_transform,
         None,
-        *_tools_annotate,
         _defs_view3d_generic.ruler,
     )
 
@@ -1678,23 +1215,6 @@ class VIEW3D_PT_tools_active(ToolSelectPanelHelper, Panel):
             *_tools_default,
             None,
             _tools_view3d_add,
-            None,
-            _tools_pose,
-        ],
-        'EDIT_ARMATURE': [
-            *_tools_default,
-            None,
-            _defs_edit_armature.roll,
-            (
-                _defs_edit_armature.bone_size,
-                _defs_edit_armature.bone_envelope,
-            ),
-            None,
-            (
-                _defs_edit_armature.extrude,
-                _defs_edit_armature.extrude_cursor,
-            ),
-            _defs_transform.shear,
         ],
         'EDIT_MESH': [
             *_tools_default,
@@ -1741,83 +1261,6 @@ class VIEW3D_PT_tools_active(ToolSelectPanelHelper, Panel):
                 _defs_edit_mesh.rip_region,
                 _defs_edit_mesh.rip_edge,
             ),
-        ],
-        'EDIT_CURVE': [
-            *_tools_default,
-            None,
-            _defs_edit_curve.draw,
-            _defs_edit_curve.pen,
-            (
-                _defs_edit_curve.extrude,
-                _defs_edit_curve.extrude_cursor,
-            ),
-            None,
-            _defs_edit_curve.curve_radius,
-            _defs_edit_curve.tilt,
-            None,
-            _defs_transform.shear,
-            _defs_edit_curve.curve_vertex_randomize,
-        ],
-        'EDIT_CURVES': [
-            *_tools_default,
-            None,
-            _defs_edit_curves.draw,
-            _defs_edit_curves.pen,
-            None,
-            _defs_edit_curve.curve_radius,
-            _defs_edit_curve.tilt,
-        ],
-        'EDIT_SURFACE': [
-            *_tools_default,
-            None,
-            _defs_transform.shear,
-        ],
-        'EDIT_METABALL': [
-            *_tools_default,
-            None,
-            _defs_transform.shear,
-        ],
-        'EDIT_LATTICE': [
-            *_tools_default,
-            None,
-            _defs_transform.shear,
-        ],
-        'EDIT_TEXT': [
-            _defs_edit_text.select_text,
-            _defs_view3d_generic.cursor,
-            None,
-            *_tools_annotate,
-            _defs_view3d_generic.ruler,
-        ],
-        'EDIT_GREASE_PENCIL': [
-            *_tools_select,
-            _defs_view3d_generic.cursor,
-            None,
-            *_tools_transform,
-            None,
-            _defs_grease_pencil_edit.pen,
-            None,
-            _defs_edit_curve.curve_radius,
-            _defs_transform.bend,
-            (
-                _defs_grease_pencil_edit.shear,
-                _defs_edit_mesh.tosphere,
-            ),
-            None,
-            _defs_grease_pencil_edit.interpolate,
-            None,
-            _defs_grease_pencil_edit.texture_gradient,
-            None,
-            *_tools_annotate,
-        ],
-        'EDIT_POINTCLOUD': [
-            *_tools_select,
-            _defs_view3d_generic.cursor,
-            None,
-            *_tools_transform,
-            None,
-            *_tools_annotate,
-            _defs_view3d_generic.ruler,
         ],
     }
 

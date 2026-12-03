@@ -47,7 +47,6 @@
 #include "DNA_object_force_types.h"
 #include "DNA_object_types.h"
 #include "DNA_particle_types.h"
-#include "DNA_rigidbody_types.h"
 #include "DNA_scene_types.h"
 #include "DNA_sequence_types.h"
 #include "DNA_sound_types.h"
@@ -58,7 +57,6 @@
 #include "DNA_world_types.h"
 
 #include "BKE_action.hh"
-#include "BKE_anim_data.hh"
 #include "BKE_collection.hh"
 #include "BKE_collision.h"
 #include "BKE_constraint.h"
@@ -75,7 +73,6 @@
 #include "BKE_material.hh"
 #include "BKE_mball.hh"
 #include "BKE_modifier.hh"
-#include "BKE_nla.hh"
 #include "BKE_node.hh"
 #include "BKE_node_runtime.hh"
 #include "BKE_pointcache.h"
@@ -85,7 +82,6 @@
 #include "RNA_prototypes.hh"
 #include "RNA_types.hh"
 
-#include "ANIM_action.hh"
 #include "SEQ_iterator.hh"
 
 #include "DEG_depsgraph.hh"
@@ -94,7 +90,6 @@
 
 #include "intern/builder/deg_builder.h"
 #include "intern/builder/deg_builder_pchanmap.h"
-#include "intern/builder/deg_builder_relations_drivers.h"
 #include "intern/debug/deg_debug.h"
 #include "intern/depsgraph_physics.hh"
 #include "intern/eval/deg_eval_copy_on_write.h"
@@ -115,57 +110,6 @@ namespace blender::deg {
 /* Relations Builder */
 
 namespace {
-
-bool is_time_dependent_scene_driver_target(const DriverTarget *target)
-{
-  return target->rna_path != nullptr && STREQ(target->rna_path, "frame_current");
-}
-
-bool driver_target_depends_on_time(const DriverVar *variable, const DriverTarget *target)
-{
-  if (variable->type == DVAR_TYPE_CONTEXT_PROP &&
-      target->context_property == DTAR_CONTEXT_PROPERTY_ACTIVE_SCENE)
-  {
-    return is_time_dependent_scene_driver_target(target);
-  }
-
-  if (target->idtype == ID_SCE) {
-    return is_time_dependent_scene_driver_target(target);
-  }
-
-  return false;
-}
-
-bool driver_variable_depends_on_time(const DriverVar *variable)
-{
-  for (int i = 0; i < variable->num_targets; ++i) {
-    if (driver_target_depends_on_time(variable, &variable->targets[i])) {
-      return true;
-    }
-  }
-  return false;
-}
-
-bool driver_variables_depends_on_time(const ListBaseT<DriverVar> *variables)
-{
-  for (const DriverVar &variable : *variables) {
-    if (driver_variable_depends_on_time(&variable)) {
-      return true;
-    }
-  }
-  return false;
-}
-
-bool driver_depends_on_time(ChannelDriver *driver)
-{
-  if (BKE_driver_expression_depends_on_time(driver)) {
-    return true;
-  }
-  if (driver_variables_depends_on_time(&driver->variables)) {
-    return true;
-  }
-  return false;
-}
 
 bool particle_system_depends_on_time(ParticleSystem *psys)
 {
@@ -193,24 +137,6 @@ bool object_particles_depends_on_time(Object *object)
     }
   }
   return false;
-}
-
-bool check_id_has_anim_component(ID *id)
-{
-  AnimData *adt = BKE_animdata_from_id(id);
-  if (adt == nullptr) {
-    return false;
-  }
-  return (adt->action != nullptr) || !adt->nla_tracks.is_empty();
-}
-
-bool check_id_has_driver_component(ID *id)
-{
-  AnimData *adt = BKE_animdata_from_id(id);
-  if (adt == nullptr) {
-    return false;
-  }
-  return !adt->drivers.is_empty();
 }
 
 OperationCode bone_target_opcode(ID *target,
@@ -525,9 +451,6 @@ void DepsgraphRelationBuilder::build_id(ID *id)
 
   const ID_Type id_type = id->id_type();
   switch (id_type) {
-    case ID_AC:
-      build_action(id_cast<bAction *>(id));
-      break;
     case ID_AR:
       build_armature(id_cast<bArmature *>(id));
       break;
@@ -598,9 +521,6 @@ void DepsgraphRelationBuilder::build_id(ID *id)
       break;
     case ID_SCE:
       build_scene_parameters(id_cast<Scene *>(id));
-      break;
-    case ID_PA:
-      build_particle_settings(id_cast<ParticleSettings *>(id));
       break;
     case ID_VF:
       build_vfont((VFont *)id);
@@ -834,10 +754,6 @@ void DepsgraphRelationBuilder::build_object(Object *object)
   /* Object data. */
   build_object_data(object);
 
-  /* Particle systems. */
-  if (object->particlesystem.first() != nullptr) {
-    build_particle_systems(object);
-  }
 
   /* Force field Texture. */
   if ((object->pd != nullptr) && (object->pd->forcefield == PFIELD_TEXTURE) &&
@@ -847,7 +763,6 @@ void DepsgraphRelationBuilder::build_object(Object *object)
   }
 
   build_object_instance_collection(object);
-  build_object_pointcache(object);
 
   build_object_shading(object);
   build_object_light_linking(object);
@@ -1020,9 +935,6 @@ void DepsgraphRelationBuilder::build_object_data(Object *object)
       }
       break;
     }
-    case OB_ARMATURE:
-      build_rig(object);
-      break;
     case OB_LAMP:
       build_object_data_light(object);
       break;
@@ -1216,106 +1128,6 @@ void DepsgraphRelationBuilder::build_object_parent(Object *object)
   /* Dupliverts uses original vertex index. */
   if (parent->transflag & OB_DUPLIVERTS) {
     add_customdata_mask(parent, DEGCustomDataMeshMasks::MaskVert(CD_MASK_ORIGINDEX));
-  }
-}
-
-/* Returns the modifier that is last in the modifier stack. */
-static const ModifierData *get_latter_modifier(const ModifierData *md1, const ModifierData *md2)
-{
-  if (md1 == nullptr) {
-    return md2;
-  }
-  if (md2 == nullptr) {
-    return md1;
-  }
-
-  for (const ModifierData *md = md2->prev; md; md = md->prev) {
-    if (md == md1) {
-      return md2;
-    }
-  }
-  return md1;
-}
-
-void DepsgraphRelationBuilder::build_object_pointcache(Object *object)
-{
-  UNUSED_VARS(object);
-  return;
-  std::optional<ComponentKey> point_cache_key;
-  bool has_rigid_body_relation = false;
-  bool has_geometry_eval_relation = false;
-  const ModifierData *last_input_modifier = nullptr;
-  BKE_ptcache_foreach_object_cache(
-      *object, *scene_, false, [&](PTCacheID &ptcache_id, ModifierData *md) {
-        if (!point_cache_key) {
-          point_cache_key = ComponentKey(&object->id, NodeType::POINT_CACHE);
-        }
-
-        /* Check which components needs the point cache. */
-        if (!has_geometry_eval_relation) {
-          has_geometry_eval_relation = true;
-
-          OperationKey geometry_key(&object->id, NodeType::GEOMETRY, OperationCode::GEOMETRY_EVAL);
-          add_relation(*point_cache_key, geometry_key, "Point Cache -> Geometry");
-        }
-        if (!has_rigid_body_relation && ptcache_id.type == PTCACHE_TYPE_RIGIDBODY) {
-          if (object->rigidbody_object->type == RBO_TYPE_PASSIVE) {
-            return true;
-          }
-          has_rigid_body_relation = true;
-
-          OperationKey transform_key(
-              &object->id, NodeType::TRANSFORM, OperationCode::TRANSFORM_SIMULATION_INIT);
-          add_relation(*point_cache_key, transform_key, "Point Cache -> Rigid Body");
-          /* Manual changes to effectors need to invalidate simulation.
-           *
-           * Don't add this relation for the render pipeline dependency graph as it does not
-           * contain rigid body simulation. Good thing is that there are no user edits in such
-           * dependency graph, so the relation is not really needed in it. */
-          if (!graph_->is_render_pipeline_depsgraph) {
-            OperationKey rigidbody_rebuild_key(
-                &scene_->id, NodeType::TRANSFORM, OperationCode::RIGIDBODY_REBUILD);
-            add_relation(rigidbody_rebuild_key,
-                         *point_cache_key,
-                         "Rigid Body Rebuild -> Point Cache Reset",
-                         RELATION_FLAG_FLUSH_USER_EDIT_ONLY);
-          }
-        }
-
-        if (md && md->prev) {
-          last_input_modifier = get_latter_modifier(last_input_modifier, md->prev);
-        }
-
-        return true;
-      });
-
-  /* Manual edits to any dependency (or self) should reset the point cache. */
-  if (point_cache_key) {
-    OperationKey transform_eval_key(
-        &object->id, NodeType::TRANSFORM, OperationCode::TRANSFORM_EVAL);
-    add_relation(transform_eval_key,
-                 *point_cache_key,
-                 "Transform Simulation -> Point Cache",
-                 RELATION_FLAG_FLUSH_USER_EDIT_ONLY);
-
-    /* For caches in specific modifiers:
-     * Input data changes from previous modifiers require a point cache reset. */
-    if (last_input_modifier != nullptr) {
-      const OperationKey input_modifier_key(
-          &object->id, NodeType::GEOMETRY, OperationCode::MODIFIER, last_input_modifier->name);
-      add_relation(input_modifier_key,
-                   *point_cache_key,
-                   "Previous Modifier -> Point Cache",
-                   RELATION_FLAG_FLUSH_USER_EDIT_ONLY);
-    }
-    else {
-      OperationKey geometry_init_key(
-          &object->id, NodeType::GEOMETRY, OperationCode::GEOMETRY_EVAL_INIT);
-      add_relation(geometry_init_key,
-                   *point_cache_key,
-                   "Geometry Init -> Point Cache",
-                   RELATION_FLAG_FLUSH_USER_EDIT_ONLY);
-    }
   }
 }
 
@@ -1616,196 +1428,6 @@ void DepsgraphRelationBuilder::build_animdata(ID *id)
 
   /* Images. */
   build_animation_images(id);
-  /* Animation curves, NLA, and Animation datablock. */
-  build_animdata_curves(id);
-  /* Drivers. */
-  build_animdata_drivers(id);
-
-  if (check_id_has_anim_component(id)) {
-    ComponentKey animation_key(id, NodeType::ANIMATION);
-    ComponentKey parameters_key(id, NodeType::PARAMETERS);
-    add_relation(animation_key, parameters_key, "Animation -> Parameters");
-    build_animdata_force(id);
-  }
-}
-
-void DepsgraphRelationBuilder::build_animdata_curves(ID *id)
-{
-  AnimData *adt = BKE_animdata_from_id(id);
-  if (adt == nullptr) {
-    return;
-  }
-  if (adt->action != nullptr) {
-    build_action(adt->action);
-  }
-  if (adt->action == nullptr && adt->nla_tracks.is_empty()) {
-    return;
-  }
-  /* Ensure evaluation order from entry to exit. */
-  OperationKey animation_entry_key(id, NodeType::ANIMATION, OperationCode::ANIMATION_ENTRY);
-  OperationKey animation_eval_key(id, NodeType::ANIMATION, OperationCode::ANIMATION_EVAL);
-  OperationKey animation_exit_key(id, NodeType::ANIMATION, OperationCode::ANIMATION_EXIT);
-  add_relation(animation_entry_key, animation_eval_key, "Init -> Eval");
-  add_relation(animation_eval_key, animation_exit_key, "Eval -> Exit");
-  /* Wire up dependency from Actions. */
-  ComponentKey adt_key(id, NodeType::ANIMATION);
-  /* Relation from action itself. */
-  if (adt->action != nullptr) {
-    ComponentKey action_key(&adt->action->id, NodeType::ANIMATION);
-    add_relation(action_key, adt_key, "Action -> Animation");
-  }
-  /* Get source operations. */
-  Node *node_from = get_node(adt_key);
-  BLI_assert(node_from != nullptr);
-  if (node_from == nullptr) {
-    return;
-  }
-  OperationNode *operation_from = node_from->get_exit_operation();
-  BLI_assert(operation_from != nullptr);
-  /* Build relations from animation operation to properties it changes. */
-  if (adt->action != nullptr) {
-    build_animdata_action_targets(id, adt->slot_handle, adt_key, operation_from, adt->action);
-  }
-  for (NlaTrack &nlt : adt->nla_tracks) {
-    if (!BKE_nlatrack_is_enabled(*adt, nlt)) {
-      continue;
-    }
-    build_animdata_nlastrip_targets(id, adt_key, operation_from, &nlt.strips);
-  }
-}
-
-void DepsgraphRelationBuilder::build_animdata_fcurve_target(
-    ID *id, PointerRNA id_ptr, ComponentKey &adt_key, OperationNode *operation_from, FCurve *fcu)
-{
-  PointerRNA ptr;
-  PropertyRNA *prop;
-  int index;
-  if (!RNA_path_resolve_full(&id_ptr, fcu->rna_path().c_str(), &ptr, &prop, &index)) {
-    return;
-  }
-  Node *node_to = rna_node_query_.find_node(&ptr, prop, RNAPointerSource::ENTRY);
-  if (node_to == nullptr) {
-    return;
-  }
-  OperationNode *operation_to = node_to->get_entry_operation();
-  /* NOTE: Special case for bones, avoid relation from animation to
-   * each of the bones. Bone evaluation could only start from pose
-   * init anyway. */
-  if (operation_to->opcode == OperationCode::BONE_LOCAL) {
-    OperationKey pose_init_key(id, NodeType::EVAL_POSE, OperationCode::POSE_INIT);
-    add_relation(adt_key, pose_init_key, "Animation -> Prop", RELATION_CHECK_BEFORE_ADD);
-    return;
-  }
-  graph_->add_new_relation(
-      operation_from, operation_to, "Animation -> Prop", RELATION_CHECK_BEFORE_ADD);
-  /* It is possible that animation is writing to a nested ID data-block,
-   * need to make sure animation is evaluated after target ID is copied. */
-  const IDNode *id_node_from = operation_from->owner->owner;
-  const IDNode *id_node_to = operation_to->owner->owner;
-  if (id_node_from != id_node_to) {
-    ComponentKey cow_key(id_node_to->id_orig, NodeType::COPY_ON_EVAL);
-    add_relation(cow_key,
-                 adt_key,
-                 "Animated Copy-on-Eval -> Animation",
-                 RELATION_CHECK_BEFORE_ADD | RELATION_FLAG_NO_FLUSH);
-  }
-}
-
-void DepsgraphRelationBuilder::build_animdata_action_targets(ID *id,
-                                                             const int32_t slot_handle,
-                                                             ComponentKey &adt_key,
-                                                             OperationNode *operation_from,
-                                                             bAction *dna_action)
-{
-  BLI_assert(id != nullptr);
-  BLI_assert(operation_from != nullptr);
-  BLI_assert(dna_action != nullptr);
-  animrig::Action &action = dna_action->wrap();
-
-  if (action.is_empty()) {
-    return;
-  }
-
-  const animrig::Slot *slot = action.slot_for_handle(slot_handle);
-  if (slot == nullptr) {
-    /* If there's no matching slot, there's no Action dependency. */
-    return;
-  }
-
-  PointerRNA id_ptr = RNA_id_pointer_create(id);
-
-  for (animrig::Layer *layer : action.layers()) {
-    for (animrig::Strip *strip : layer->strips()) {
-      switch (strip->type()) {
-        case animrig::Strip::Type::Keyframe: {
-          animrig::StripKeyframeData &strip_data = strip->data<animrig::StripKeyframeData>(action);
-          animrig::Channelbag *channels = strip_data.channelbag_for_slot(*slot);
-          if (channels == nullptr) {
-            /* Go to next strip. */
-            break;
-          }
-          for (FCurve *fcu : channels->fcurves()) {
-            build_animdata_fcurve_target(id, id_ptr, adt_key, operation_from, fcu);
-          }
-          break;
-        }
-      }
-    }
-  }
-}
-
-void DepsgraphRelationBuilder::build_animdata_nlastrip_targets(ID *id,
-                                                               ComponentKey &adt_key,
-                                                               OperationNode *operation_from,
-                                                               ListBaseT<NlaStrip> *strips)
-{
-  for (NlaStrip &strip : *strips) {
-    if (strip.act != nullptr) {
-      build_action(strip.act);
-
-      ComponentKey action_key(&strip.act->id, NodeType::ANIMATION);
-      add_relation(action_key, adt_key, "Action -> Animation");
-
-      build_animdata_action_targets(
-          id, strip.action_slot_handle, adt_key, operation_from, strip.act);
-    }
-    else if (strip.strips.first() != nullptr) {
-      build_animdata_nlastrip_targets(id, adt_key, operation_from, &strip.strips);
-    }
-  }
-}
-
-void DepsgraphRelationBuilder::build_animdata_drivers(ID *id)
-{
-  AnimData *adt = BKE_animdata_from_id(id);
-  if (adt == nullptr || adt->drivers.is_empty()) {
-    return;
-  }
-  ComponentKey adt_key(id, NodeType::ANIMATION);
-  OperationKey driver_unshare_key(id, NodeType::PARAMETERS, OperationCode::DRIVER_UNSHARE);
-
-  for (FCurve &fcu : adt->drivers) {
-    OperationKey driver_key(
-        id, NodeType::PARAMETERS, OperationCode::DRIVER, fcu.rna_path().c_str(), fcu.array_index);
-
-    /* create the driver's relations to targets */
-    build_driver(id, &fcu);
-
-    /* prevent driver from occurring before its own animation... */
-    if (adt->action || adt->nla_tracks.first_) {
-      add_relation(adt_key, driver_key, "AnimData Before Drivers");
-    }
-
-    if (data_path_maybe_shared(*id, fcu.rna_path())) {
-      add_relation(driver_unshare_key, driver_key, "Un-share shared data before drivers");
-    }
-  }
-
-  /* Un-sharing writes to the driven properties, which can also be written by the animation. */
-  OperationKey animation_exit_key(id, NodeType::ANIMATION, OperationCode::ANIMATION_EXIT);
-  if (has_node(animation_exit_key) && has_node(driver_unshare_key)) {
-    add_relation(animation_exit_key, driver_unshare_key, "AnimData Before Un-share");
-  }
 }
 
 void DepsgraphRelationBuilder::build_animation_images(ID *id)
@@ -1841,411 +1463,6 @@ void DepsgraphRelationBuilder::build_animation_images(ID *id)
       add_relation(ntree_output_key, image_animation_key, "NTree Output -> Image Animation");
     }
   }
-}
-
-void DepsgraphRelationBuilder::build_animdata_force(ID *id)
-{
-  if (id->id_type() != ID_OB) {
-    return;
-  }
-
-  const Object *object = id_cast<Object *>(id);
-  if (object->pd == nullptr || object->pd->forcefield == PFIELD_NULL) {
-    return;
-  }
-
-  /* Updates to animation data (in the UI, for example by altering FCurve Modifier parameters
-   * animating force field strength) may need to rebuild the rigid body world. */
-  ComponentKey animation_key(id, NodeType::ANIMATION);
-  OperationKey rigidbody_key(&scene_->id, NodeType::TRANSFORM, OperationCode::RIGIDBODY_REBUILD);
-  add_relation(animation_key, rigidbody_key, "Animation -> Rigid Body");
-}
-
-void DepsgraphRelationBuilder::build_action(bAction *dna_action)
-{
-  if (built_map_.check_is_built_and_tag(dna_action)) {
-    return;
-  }
-
-  const BuilderStack::ScopedEntry stack_entry = stack_.trace(dna_action->id);
-
-  build_parameters(&dna_action->id);
-  build_idproperties(dna_action->id.properties);
-  build_idproperties(dna_action->id.system_properties);
-
-  for (TimeMarker &marker : dna_action->markers) {
-    build_idproperties(marker.prop);
-  }
-
-  animrig::Action &action = dna_action->wrap();
-  if (!action.is_empty()) {
-    TimeSourceKey time_src_key;
-    ComponentKey animation_key(&dna_action->id, NodeType::ANIMATION);
-    add_relation(time_src_key, animation_key, "TimeSrc -> Animation");
-  }
-}
-
-void DepsgraphRelationBuilder::build_driver(ID *id, FCurve *fcu)
-{
-  ChannelDriver *driver = fcu->driver;
-  OperationKey driver_key(
-      id, NodeType::PARAMETERS, OperationCode::DRIVER, fcu->rna_path().c_str(), fcu->array_index);
-  /* Driver -> data components (for interleaved evaluation
-   * bones/constraints/modifiers). */
-  build_driver_data(id, fcu);
-  /* Loop over variables to get the target relationships. */
-  build_driver_variables(id, fcu);
-  /* It's quite tricky to detect if the driver actually depends on time or
-   * not, so for now we'll be quite conservative here about optimization and
-   * consider all python drivers to be depending on time. */
-  if (driver_depends_on_time(driver)) {
-    TimeSourceKey time_src_key;
-    add_relation(time_src_key, driver_key, "TimeSrc -> Driver");
-  }
-}
-
-void DepsgraphRelationBuilder::build_driver_data(ID *id, FCurve *fcu)
-{
-  /* Validate the RNA path pointer just in case. */
-  const StringRefNull rna_path = fcu->rna_path();
-  if (rna_path.is_empty()) {
-    return;
-  }
-  /* Parse the RNA path to find the target property pointer. */
-  RNAPathKey property_entry_key(id, rna_path.c_str(), RNAPointerSource::ENTRY);
-  if (!property_entry_key.ptr) {
-    /* TODO(sergey): This would only mean that driver is broken.
-     * so we can't create relation anyway. However, we need to avoid
-     * adding drivers which are known to be buggy to a dependency
-     * graph, in order to save computational power. */
-    return;
-  }
-  OperationKey driver_key(
-      id, NodeType::PARAMETERS, OperationCode::DRIVER, rna_path.c_str(), fcu->array_index);
-  /* If the target of the driver is a Bone property, find the Armature data,
-   * and then link the driver to all pose bone evaluation components that use
-   * it. This is necessary to provide more granular dependencies specifically for
-   * Bone objects, because the armature data doesn't have per-bone components,
-   * and generic add_relation can only add one link. */
-  ID *id_ptr = property_entry_key.ptr.owner_id;
-  bool is_bone = id_ptr && property_entry_key.ptr.type == RNA_Bone;
-  /* If the Bone property is referenced via obj.pose.bones[].bone,
-   * the RNA pointer refers to the Object ID, so skip to data. */
-  if (is_bone && id_ptr->id_type() == ID_OB) {
-    id_ptr = (id_cast<Object *>(id_ptr))->data;
-  }
-  if (is_bone && id_ptr->id_type() == ID_AR) {
-    /* Drivers on armature-level bone settings (i.e. bbone stuff),
-     * which will affect the evaluation of corresponding pose bones. */
-    Bone *bone = static_cast<Bone *>(property_entry_key.ptr.data);
-    if (bone == nullptr) {
-      fprintf(
-          stderr, "Couldn't find armature bone name for driver path - '%s'\n", rna_path.c_str());
-      return;
-    }
-
-    const char *prop_identifier = RNA_property_identifier(property_entry_key.prop);
-    const bool driver_targets_bbone = STRPREFIX(prop_identifier, "bbone_");
-
-    /* Find objects which use this, and make their eval callbacks depend on this. */
-    for (IDNode *to_node : graph_->id_nodes) {
-      if (to_node->id_orig->id_type() != ID_OB) {
-        continue;
-      }
-
-      /* We only care about objects with pose data which use this. */
-      Object *object = id_cast<Object *>(to_node->id_orig);
-      if (object->data != id_ptr || object->pose == nullptr) {
-        continue;
-      }
-
-      bPoseChannel *pchan = BKE_pose_channel_find_name(object->pose, bone->name);
-      if (pchan == nullptr) {
-        continue;
-      }
-
-      OperationCode target_op = OperationCode::BONE_LOCAL;
-      if (driver_targets_bbone) {
-        target_op = check_pchan_has_bbone_segments(object, pchan) ? OperationCode::BONE_SEGMENTS :
-                                                                    OperationCode::BONE_DONE;
-      }
-      OperationKey bone_key(&object->id, NodeType::BONE, pchan->name, target_op);
-      add_relation(driver_key, bone_key, "Arm Bone -> Driver -> Bone");
-    }
-    /* Make the driver depend on copy-on-eval, similar to the generic case below. */
-    if (id_ptr != id) {
-      ComponentKey cow_key(id_ptr, NodeType::COPY_ON_EVAL);
-      add_relation(
-          cow_key, driver_key, "Driven Copy-on-Eval -> Driver", RELATION_CHECK_BEFORE_ADD);
-    }
-  }
-  else {
-    /* If it's not a Bone, handle the generic single dependency case. */
-    Node *node_to = get_node(property_entry_key);
-    if (node_to != nullptr) {
-      add_relation(driver_key, property_entry_key, "Driver -> Driven Property");
-    }
-
-    /* Similar to the case with f-curves, driver might drive a nested
-     * data-block, which means driver execution should wait for that
-     * data-block to be copied. */
-    {
-      PointerRNA id_ptr = RNA_id_pointer_create(id);
-      PointerRNA ptr;
-      if (RNA_path_resolve_full(&id_ptr, rna_path.c_str(), &ptr, nullptr, nullptr)) {
-        if (id_ptr.owner_id != ptr.owner_id) {
-          ComponentKey cow_key(ptr.owner_id, NodeType::COPY_ON_EVAL);
-          add_relation(
-              cow_key, driver_key, "Driven Copy-on-Eval -> Driver", RELATION_CHECK_BEFORE_ADD);
-        }
-      }
-    }
-    if (rna_prop_affects_parameters_node(&property_entry_key.ptr, property_entry_key.prop)) {
-      RNAPathKey property_exit_key(property_entry_key.id,
-                                   property_entry_key.ptr,
-                                   property_entry_key.prop,
-                                   RNAPointerSource::EXIT);
-      OperationKey parameters_key(id, NodeType::PARAMETERS, OperationCode::PARAMETERS_EVAL);
-      add_relation(property_exit_key, parameters_key, "Driven Property -> Properties");
-    }
-  }
-
-  /* Assume drivers on a node tree affect the evaluated output of the node tree. In theory we could
-   * check if the driven value actually affects the output, i.e. if it drives a node that is linked
-   * to the output. */
-  if (id_ptr->id_type() == ID_NT) {
-    ComponentKey ntree_output_key(id_ptr, NodeType::NTREE_OUTPUT);
-    add_relation(driver_key, ntree_output_key, "Drivers -> NTree Output");
-    if (reinterpret_cast<bNodeTree *>(id_ptr)->type == NTREE_GEOMETRY) {
-      OperationKey ntree_geo_preprocess_key(
-          id, NodeType::NTREE_GEOMETRY_PREPROCESS, OperationCode::NTREE_GEOMETRY_PREPROCESS);
-      add_relation(driver_key, ntree_geo_preprocess_key, "Drivers -> NTree Geo Preprocess");
-    }
-  }
-}
-
-void DepsgraphRelationBuilder::build_driver_variables(ID *id, FCurve *fcu)
-{
-  ChannelDriver *driver = fcu->driver;
-  const StringRefNull rna_path = fcu->rna_path();
-  OperationKey driver_key(
-      id, NodeType::PARAMETERS, OperationCode::DRIVER, rna_path.c_str(), fcu->array_index);
-
-  const RNAPathKey self_key(id, rna_path.c_str(), RNAPointerSource::ENTRY);
-
-  DriverTargetContext driver_target_context;
-  driver_target_context.scene = graph_->scene;
-  driver_target_context.view_layer = graph_->view_layer;
-
-  for (DriverVar &dvar : driver->variables) {
-    /* Only used targets. */
-    DRIVER_TARGETS_USED_LOOPER_BEGIN (&dvar) {
-      PointerRNA target_prop;
-      if (!driver_get_target_property(&driver_target_context, &dvar, dtar, &target_prop)) {
-        continue;
-      }
-
-      /* Property is always expected to be resolved to a non-null RNA property, which is always
-       * relative to some ID. */
-      BLI_assert(target_prop.owner_id);
-
-      ID *target_id = target_prop.owner_id;
-
-      build_id(target_id);
-      build_driver_id_property(target_prop, dtar->rna_path);
-
-      Object *object = nullptr;
-      if (target_id->id_type() == ID_OB) {
-        object = id_cast<Object *>(target_id);
-      }
-      /* Special handling for directly-named bones. */
-      if ((dtar->flag & DTAR_FLAG_STRUCT_REF) && (object && object->type == OB_ARMATURE) &&
-          (dtar->pchan_name[0]))
-      {
-        bPoseChannel *target_pchan = BKE_pose_channel_find_name(object->pose, dtar->pchan_name);
-        if (target_pchan == nullptr) {
-          continue;
-        }
-        OperationKey variable_key(
-            target_id, NodeType::BONE, target_pchan->name, OperationCode::BONE_DONE);
-        if (is_same_bone_dependency(variable_key, self_key)) {
-          continue;
-        }
-        add_relation(variable_key, driver_key, "Bone Target -> Driver");
-      }
-      else if (dtar->flag & DTAR_FLAG_STRUCT_REF) {
-        /* Get node associated with the object's transforms. */
-        if (target_id == id) {
-          /* Ignore input dependency if we're driving properties of
-           * the same ID, otherwise we'll be ending up in a cyclic
-           * dependency here. */
-          continue;
-        }
-        OperationKey target_key(target_id, NodeType::TRANSFORM, OperationCode::TRANSFORM_FINAL);
-        add_relation(target_key, driver_key, "Target -> Driver");
-      }
-      else if (dtar->rna_path != nullptr && dtar->rna_path[0] != '\0') {
-        build_driver_rna_path_variable(
-            driver_key, self_key, target_id, target_prop, dtar->rna_path);
-
-        /* Add relations to all other cameras used by the scene timeline if applicable. */
-        if (const char *camera_path = get_rna_path_relative_to_scene_camera(
-                scene_, target_prop, dtar->rna_path))
-        {
-          build_driver_scene_camera_variable(driver_key, self_key, scene_, camera_path);
-        }
-
-        /* The RNA getter for `object.data` can write to the mesh datablock due
-         * to the call to `BKE_mesh_wrapper_ensure_subdivision()`. This relation
-         * ensures it is safe to call when the driver is evaluated.
-         *
-         * For the sake of making the code more generic/defensive, the relation
-         * is added for any geometry type.
-         *
-         * See #96289 for more info. */
-        if (object != nullptr && OB_TYPE_IS_GEOMETRY(object->type)) {
-          StringRef rna_path(dtar->rna_path);
-          if (rna_path == "data" || rna_path.startswith("data.")) {
-            ComponentKey ob_key(target_id, NodeType::GEOMETRY);
-            add_relation(ob_key, driver_key, "ID -> Driver");
-          }
-        }
-      }
-      else {
-        /* If rna_path is nullptr, and DTAR_FLAG_STRUCT_REF isn't set, this
-         * is an incomplete target reference, so nothing to do here. */
-      }
-    }
-    DRIVER_TARGETS_LOOPER_END;
-  }
-}
-
-void DepsgraphRelationBuilder::build_driver_scene_camera_variable(const OperationKey &driver_key,
-                                                                  const RNAPathKey &self_key,
-                                                                  Scene *scene,
-                                                                  const char *rna_path)
-{
-  /* First, add relations to all cameras used in the timeline,
-   * excluding scene->camera which was already handled by the caller. */
-  bool animated = false;
-
-  for (TimeMarker &marker : scene->markers) {
-    if (!ELEM(marker.camera, nullptr, scene->camera)) {
-      PointerRNA camera_ptr = RNA_id_pointer_create(&marker.camera->id);
-      build_driver_id_property(camera_ptr, rna_path);
-      build_driver_rna_path_variable(driver_key, self_key, &scene->id, camera_ptr, rna_path);
-      animated = true;
-    }
-  }
-
-  /* If timeline indeed switches the camera, this variable also implicitly depends on time. */
-  if (animated) {
-    TimeSourceKey time_src_key;
-    add_relation(time_src_key, driver_key, "TimeSrc -> Driver Camera Ref");
-  }
-}
-
-void DepsgraphRelationBuilder::build_driver_rna_path_variable(const OperationKey &driver_key,
-                                                              const RNAPathKey &self_key,
-                                                              ID *target_id,
-                                                              const PointerRNA &target_prop,
-                                                              const char *rna_path)
-{
-  RNAPathKey variable_exit_key(target_prop, rna_path, RNAPointerSource::EXIT);
-  if (!variable_exit_key.ptr) {
-    return;
-  }
-  if (is_same_bone_dependency(variable_exit_key, self_key) ||
-      is_same_nodetree_node_dependency(variable_exit_key, self_key))
-  {
-    return;
-  }
-  add_relation(variable_exit_key, driver_key, "RNA Target -> Driver");
-
-  /* It is possible that RNA path points to a property of a different ID than the target_id:
-   * for example, paths like "data" on Object, "camera" on Scene.
-   *
-   * For the demonstration purposes lets consider a driver variable uses Scene ID as target
-   * and "camera.location.x" as its RNA path. If the scene has 2 different cameras at
-   * 2 different locations changing the active scene camera is expected to immediately be
-   * reflected in the variable value. In order to achieve this behavior we create a relation
-   * from the target ID to the driver so that if the ID property of the target ID changes the
-   * driver is re-evaluated.
-   *
-   * The most straightforward (at the moment of writing this comment) way of figuring out
-   * such relation is to use copy-on-evaluation operation of the target ID. There are two down
-   * sides of this approach which are considered a design limitation as there is a belief
-   * that they are not common in practice or are not reliable due to other issues:
-   *
-   * - IDs which are not covered with the copy-on-evaluation mechanism.
-   *
-   *   Such IDs are either do not have ID properties, or are not part of the dependency
-   *   graph.
-   *
-   * - Modifications of evaluated IDs from a Python handler.
-   *   Such modifications are not fully integrated in the dependency graph evaluation as it
-   *   has issues with copy-on-evaluation tagging and the fact that relations are defined by the
-   *   original main database status.
-   *
-   * The original report for this is #98618.
-   *
-   * The not-so-obvious part is that we don't do such relation for the context properties.
-   * They are resolved at the graph build time and do not change at runtime (#107081).
-   * Thus scene has to be excluded as a special case; this is OK because changes to
-   * scene.camera not caused by animation should actually force a dependency graph rebuild.
-   */
-  if (target_id != variable_exit_key.ptr.owner_id && target_id->id_type() != ID_SCE) {
-    if (deg_eval_copy_is_needed(target_id->id_type())) {
-      ComponentKey target_id_key(target_id, NodeType::COPY_ON_EVAL);
-      add_relation(target_id_key, driver_key, "Target ID -> Driver");
-    }
-  }
-}
-
-void DepsgraphRelationBuilder::build_driver_id_property(const PointerRNA &target_prop,
-                                                        const char *rna_path_from_target_prop)
-{
-  if (rna_path_from_target_prop == nullptr || rna_path_from_target_prop[0] == '\0') {
-    return;
-  }
-
-  PointerRNA ptr;
-  PropertyRNA *prop;
-  int index;
-  if (!RNA_path_resolve_full(&target_prop, rna_path_from_target_prop, &ptr, &prop, &index)) {
-    return;
-  }
-  if (prop == nullptr) {
-    return;
-  }
-  if (!rna_prop_affects_parameters_node(&ptr, prop)) {
-    return;
-  }
-  if (ptr.owner_id) {
-    build_id(ptr.owner_id);
-  }
-  const char *prop_identifier = RNA_property_identifier(prop);
-  /* Custom properties of bones are placed in their components to improve granularity. */
-  OperationKey id_property_key;
-  if (RNA_struct_is_a(ptr.type, RNA_PoseBone)) {
-    const bPoseChannel *pchan = static_cast<const bPoseChannel *>(ptr.data);
-    id_property_key = OperationKey(
-        ptr.owner_id, NodeType::BONE, pchan->name, OperationCode::ID_PROPERTY, prop_identifier);
-    /* Create relation from the parameters component so that tagging armature for parameters update
-     * properly propagates updates to all properties on bones and deeper (if needed). */
-    OperationKey parameters_init_key(
-        ptr.owner_id, NodeType::PARAMETERS, OperationCode::PARAMETERS_ENTRY);
-    add_relation(
-        parameters_init_key, id_property_key, "Init -> ID Property", RELATION_CHECK_BEFORE_ADD);
-  }
-  else {
-    id_property_key = OperationKey(
-        ptr.owner_id, NodeType::PARAMETERS, OperationCode::ID_PROPERTY, prop_identifier);
-  }
-  OperationKey parameters_exit_key(
-      ptr.owner_id, NodeType::PARAMETERS, OperationCode::PARAMETERS_EXIT);
-  add_relation(
-      id_property_key, parameters_exit_key, "ID Property -> Done", RELATION_CHECK_BEFORE_ADD);
 }
 
 void DepsgraphRelationBuilder::build_parameters(ID *id)
@@ -2292,278 +1509,6 @@ void DepsgraphRelationBuilder::build_world(World *world)
         &world->nodetree->id, NodeType::NTREE_OUTPUT, OperationCode::NTREE_OUTPUT);
     add_relation(ntree_key, world_key, "World's NTree");
     build_nested_nodetree(&world->id, world->nodetree);
-  }
-}
-
-void DepsgraphRelationBuilder::build_rigidbody(Scene *scene)
-{
-  RigidBodyWorld *rbw = scene->rigidbody_world;
-  OperationKey rb_init_key(&scene->id, NodeType::TRANSFORM, OperationCode::RIGIDBODY_REBUILD);
-  OperationKey rb_simulate_key(&scene->id, NodeType::TRANSFORM, OperationCode::RIGIDBODY_SIM);
-  /* Simulation depends on time. */
-  TimeSourceKey time_src_key;
-  add_relation(time_src_key, rb_init_key, "TimeSrc -> Rigidbody Init");
-  /* Simulation should always be run after initialization. */
-  /* NOTE: It is possible in theory to have dependency cycle which involves
-   * this relation. We never want it to be killed. */
-  add_relation(rb_init_key, rb_simulate_key, "Rigidbody [Init -> SimStep]", RELATION_FLAG_GODMODE);
-  /* Effectors should be evaluated at the time simulation is being
-   * initialized.
-   * TODO(sergey): Verify that it indeed goes to initialization and not to a
-   * simulation. */
-  ListBaseT<EffectorRelation> *effector_relations = build_effector_relations(
-      graph_, rbw->effector_weights->group);
-  for (EffectorRelation &effector_relation : *effector_relations) {
-    ComponentKey effector_transform_key(&effector_relation.ob->id, NodeType::TRANSFORM);
-    add_relation(effector_transform_key, rb_init_key, "RigidBody Field");
-    if (effector_relation.pd != nullptr) {
-      const short shape = effector_relation.pd->shape;
-      if (ELEM(shape, PFIELD_SHAPE_SURFACE, PFIELD_SHAPE_POINTS)) {
-        ComponentKey effector_geometry_key(&effector_relation.ob->id, NodeType::GEOMETRY);
-        add_relation(effector_geometry_key, rb_init_key, "RigidBody Field");
-      }
-      if ((effector_relation.pd->forcefield == PFIELD_TEXTURE) &&
-          (effector_relation.pd->tex != nullptr))
-      {
-        ComponentKey tex_key(&effector_relation.pd->tex->id, NodeType::GENERIC_DATABLOCK);
-        add_relation(tex_key, rb_init_key, "Force field Texture");
-      }
-    }
-  }
-  /* Objects. */
-  if (rbw->group != nullptr) {
-    build_collection(nullptr, rbw->group);
-    FOREACH_COLLECTION_OBJECT_RECURSIVE_BEGIN (rbw->group, object) {
-      if (object->type != OB_MESH) {
-        continue;
-      }
-      if (object->rigidbody_object == nullptr) {
-        continue;
-      }
-
-      if (object->parent != nullptr && object->parent->rigidbody_object != nullptr &&
-          object->parent->rigidbody_object->shape == RB_SHAPE_COMPOUND)
-      {
-        /* If we are a child of a compound shape object, the transforms and sim evaluation will be
-         * handled by the parent compound shape object. Do not add any evaluation triggers
-         * for the child objects.
-         */
-        continue;
-      }
-
-      /* Simulation uses object transformation after parenting and solving constraints. */
-      OperationKey object_transform_simulation_init_key(
-          &object->id, NodeType::TRANSFORM, OperationCode::TRANSFORM_SIMULATION_INIT);
-      OperationKey object_transform_eval_key(
-          &object->id, NodeType::TRANSFORM, OperationCode::TRANSFORM_EVAL);
-      add_relation(object_transform_simulation_init_key,
-                   rb_simulate_key,
-                   "Object Transform -> Rigidbody Sim Eval");
-      /* Geometry must be known to create the rigid body. RBO_MESH_BASE
-       * uses the non-evaluated mesh, so then the evaluation is
-       * unnecessary. */
-      if (rigidbody_object_depends_on_evaluated_geometry(object->rigidbody_object)) {
-        /* NOTE: We prefer this relation to be never killed, to avoid
-         * access partially evaluated mesh from solver. */
-        ComponentKey object_geometry_key(&object->id, NodeType::GEOMETRY);
-        add_relation(object_geometry_key,
-                     rb_simulate_key,
-                     "Object Geom Eval -> Rigidbody Sim Eval",
-                     RELATION_FLAG_GODMODE);
-      }
-
-      /* Final transform is whatever the solver gave to us. */
-      if (object->rigidbody_object->type == RBO_TYPE_ACTIVE) {
-        /* We do not have to update the objects final transform after the simulation if it is
-         * passive or controlled by the animation system in blender.
-         * (Bullet doesn't move the object at all in these cases).
-         * But we can't update the depsgraph when the animated property in changed during playback.
-         * So always assume that active bodies needs updating. */
-        OperationKey rb_transform_copy_key(
-            &object->id, NodeType::TRANSFORM, OperationCode::RIGIDBODY_TRANSFORM_COPY);
-        /* Rigid body synchronization depends on the actual simulation. */
-        add_relation(rb_simulate_key, rb_transform_copy_key, "Rigidbody Sim Eval -> RBO Sync");
-
-        OperationKey object_transform_final_key(
-            &object->id, NodeType::TRANSFORM, OperationCode::TRANSFORM_FINAL);
-        add_relation(rb_transform_copy_key,
-                     object_transform_final_key,
-                     "Rigidbody Sync -> Transform Final");
-      }
-
-      /* Relations between colliders and force fields, needed for force field absorption. */
-      build_collision_relations(graph_, nullptr, eModifierType_Collision);
-    }
-    FOREACH_COLLECTION_OBJECT_RECURSIVE_END;
-  }
-}
-
-void DepsgraphRelationBuilder::build_particle_systems(Object *object)
-{
-  OperationKey obdata_ubereval_key(&object->id, NodeType::GEOMETRY, OperationCode::GEOMETRY_EVAL);
-  OperationKey eval_init_key(
-      &object->id, NodeType::PARTICLE_SYSTEM, OperationCode::PARTICLE_SYSTEM_INIT);
-  OperationKey eval_done_key(
-      &object->id, NodeType::PARTICLE_SYSTEM, OperationCode::PARTICLE_SYSTEM_DONE);
-  ComponentKey eval_key(&object->id, NodeType::PARTICLE_SYSTEM);
-  if (BKE_ptcache_object_has(scene_, object, 0)) {
-    ComponentKey point_cache_key(&object->id, NodeType::POINT_CACHE);
-    add_relation(
-        eval_key, point_cache_key, "Particle Point Cache", RELATION_FLAG_FLUSH_USER_EDIT_ONLY);
-  }
-  /* Particle systems. */
-  for (ParticleSystem &psys : object->particlesystem) {
-    ParticleSettings *part = psys.part;
-    /* Build particle settings relations.
-     * NOTE: The call itself ensures settings are only build once. */
-    build_particle_settings(part);
-    /* This particle system. */
-    OperationKey psys_key(
-        &object->id, NodeType::PARTICLE_SYSTEM, OperationCode::PARTICLE_SYSTEM_EVAL, psys.name);
-    /* Update particle system when settings changes. */
-    OperationKey particle_settings_key(
-        &part->id, NodeType::PARTICLE_SETTINGS, OperationCode::PARTICLE_SETTINGS_EVAL);
-    add_relation(particle_settings_key, eval_init_key, "Particle Settings Change");
-    add_relation(eval_init_key, psys_key, "Init -> PSys");
-    add_relation(psys_key, eval_done_key, "PSys -> Done");
-    /* TODO(sergey): Currently particle update is just a placeholder,
-     * hook it to the ubereval node so particle system is getting updated
-     * on playback. */
-    add_relation(psys_key, obdata_ubereval_key, "PSys -> UberEval");
-    /* Collisions. */
-    if (part->type != PART_HAIR) {
-      add_particle_collision_relations(
-          psys_key, object, part->collision_group, "Particle Collision");
-    }
-    else if ((psys.flag & PSYS_HAIR_DYNAMICS) && psys.clmd != nullptr &&
-             psys.clmd->coll_parms != nullptr)
-    {
-      add_particle_collision_relations(
-          psys_key, object, psys.clmd->coll_parms->group, "Hair Collision");
-    }
-    /* Effectors. */
-    add_particle_forcefield_relations(psys_key,
-                                      object,
-                                      &psys,
-                                      part->effector_weights,
-                                      part->type == PART_HAIR,
-                                      "Particle Field");
-    /* Boids. */
-    if (part->boids != nullptr) {
-      for (BoidState &state : part->boids->states) {
-        for (BoidRule &rule : state.rules) {
-          Object *ruleob = nullptr;
-          if (rule.type == eBoidRuleType_Avoid) {
-            ruleob = (reinterpret_cast<BoidRuleGoalAvoid *>(&rule))->ob;
-          }
-          else if (rule.type == eBoidRuleType_FollowLeader) {
-            ruleob = (reinterpret_cast<BoidRuleFollowLeader *>(&rule))->ob;
-          }
-          if (ruleob != nullptr) {
-            ComponentKey ruleob_key(&ruleob->id, NodeType::TRANSFORM);
-            add_relation(ruleob_key, psys_key, "Boid Rule");
-          }
-        }
-      }
-    }
-    /* Keyed particle targets. */
-    if (ELEM(part->phystype, PART_PHYS_KEYED, PART_PHYS_BOIDS)) {
-      for (ParticleTarget &particle_target : psys.targets) {
-        if (ELEM(particle_target.ob, nullptr, object)) {
-          continue;
-        }
-        /* Make sure target object is pulled into the graph. */
-        build_object(particle_target.ob);
-        /* Use geometry component, since that's where particles are
-         * actually evaluated. */
-        ComponentKey target_key(&particle_target.ob->id, NodeType::GEOMETRY);
-        add_relation(target_key, psys_key, "Keyed Target");
-      }
-    }
-    /* Visualization. */
-    switch (part->ren_as) {
-      case PART_DRAW_OB:
-        if (part->instance_object != nullptr) {
-          /* Make sure object's relations are all built. */
-          build_object(part->instance_object);
-          /* Build relation for the particle visualization. */
-          build_particle_system_visualization_object(object, &psys, part->instance_object);
-        }
-        break;
-      case PART_DRAW_GR:
-        if (part->instance_collection != nullptr) {
-          build_collection(nullptr, part->instance_collection);
-          for (CollectionObject &go : part->instance_collection->gobject) {
-            build_particle_system_visualization_object(object, &psys, go.ob);
-          }
-        }
-        break;
-      default:
-        break;
-    }
-  }
-  /* Particle depends on the object transform, so that channel is to be ready
-   * first. */
-  add_depends_on_transform_relation(&object->id, obdata_ubereval_key, "Particle Eval");
-}
-
-void DepsgraphRelationBuilder::build_particle_settings(ParticleSettings *part)
-{
-  if (built_map_.check_is_built_and_tag(part)) {
-    return;
-  }
-
-  const BuilderStack::ScopedEntry stack_entry = stack_.trace(part->id);
-
-  /* Animation data relations. */
-  build_animdata(&part->id);
-  build_parameters(&part->id);
-  OperationKey particle_settings_init_key(
-      &part->id, NodeType::PARTICLE_SETTINGS, OperationCode::PARTICLE_SETTINGS_INIT);
-  OperationKey particle_settings_eval_key(
-      &part->id, NodeType::PARTICLE_SETTINGS, OperationCode::PARTICLE_SETTINGS_EVAL);
-  OperationKey particle_settings_reset_key(
-      &part->id, NodeType::PARTICLE_SETTINGS, OperationCode::PARTICLE_SETTINGS_RESET);
-  add_relation(
-      particle_settings_init_key, particle_settings_eval_key, "Particle Settings Init Order");
-  add_relation(particle_settings_reset_key, particle_settings_eval_key, "Particle Settings Reset");
-  /* Texture slots. */
-  for (MTex *mtex : part->mtex) {
-    if (mtex == nullptr || mtex->tex == nullptr) {
-      continue;
-    }
-    build_texture(mtex->tex);
-    ComponentKey texture_key(&mtex->tex->id, NodeType::GENERIC_DATABLOCK);
-    add_relation(texture_key,
-                 particle_settings_reset_key,
-                 "Particle Texture -> Particle Reset",
-                 RELATION_FLAG_FLUSH_USER_EDIT_ONLY);
-    add_relation(texture_key, particle_settings_eval_key, "Particle Texture -> Particle Eval");
-    /* TODO(sergey): Consider moving texture space handling to its own
-     * function. */
-    if (mtex->texco == TEXCO_OBJECT && mtex->object != nullptr) {
-      ComponentKey object_key(&mtex->object->id, NodeType::TRANSFORM);
-      add_relation(object_key, particle_settings_eval_key, "Particle Texture Space");
-    }
-  }
-  if (check_id_has_anim_component(&part->id)) {
-    ComponentKey animation_key(&part->id, NodeType::ANIMATION);
-    add_relation(animation_key, particle_settings_eval_key, "Particle Settings Animation");
-  }
-}
-
-void DepsgraphRelationBuilder::build_particle_system_visualization_object(Object *object,
-                                                                          ParticleSystem *psys,
-                                                                          Object *draw_object)
-{
-  OperationKey psys_key(
-      &object->id, NodeType::PARTICLE_SYSTEM, OperationCode::PARTICLE_SYSTEM_EVAL, psys->name);
-  OperationKey obdata_ubereval_key(&object->id, NodeType::GEOMETRY, OperationCode::GEOMETRY_EVAL);
-  ComponentKey dup_ob_key(&draw_object->id, NodeType::TRANSFORM);
-  add_relation(dup_ob_key, psys_key, "Particle Object Visualization");
-  if (draw_object->type == OB_MBALL) {
-    ComponentKey dup_geometry_key(&draw_object->id, NodeType::GEOMETRY);
-    add_relation(obdata_ubereval_key, dup_geometry_key, "Particle MBall Visualization");
   }
 }
 
@@ -3202,13 +2147,6 @@ void DepsgraphRelationBuilder::build_nodetree(bNodeTree *ntree)
     build_idproperties(socket->properties);
   }
 
-  if (check_id_has_anim_component(&ntree->id)) {
-    ComponentKey animation_key(&ntree->id, NodeType::ANIMATION);
-    add_relation(animation_key, ntree_output_key, "NTree Shading Parameters");
-    if (ntree->type == NTREE_GEOMETRY) {
-      add_relation(animation_key, ntree_geo_preprocess_key, "NTree Animation -> Preprocess");
-    }
-  }
 }
 
 /* Recursively build graph for material */
@@ -3292,10 +2230,6 @@ void DepsgraphRelationBuilder::build_texture(Tex *texture)
     }
   }
 
-  if (check_id_has_anim_component(&texture->id)) {
-    ComponentKey animation_key(&texture->id, NodeType::ANIMATION);
-    add_relation(animation_key, texture_key, "Datablock Animation");
-  }
 
   if (BKE_image_user_id_has_animation(&texture->id)) {
     ComponentKey image_animation_key(&texture->id, NodeType::IMAGE_ANIMATION);
@@ -3329,16 +2263,6 @@ void DepsgraphRelationBuilder::build_cachefile(CacheFile *cache_file)
   /* Animation. */
   build_animdata(&cache_file->id);
   build_parameters(&cache_file->id);
-  if (check_id_has_anim_component(&cache_file->id)) {
-    ComponentKey animation_key(&cache_file->id, NodeType::ANIMATION);
-    ComponentKey datablock_key(&cache_file->id, NodeType::CACHE);
-    add_relation(animation_key, datablock_key, "Datablock Animation");
-  }
-  if (check_id_has_driver_component(&cache_file->id)) {
-    ComponentKey animation_key(&cache_file->id, NodeType::PARAMETERS);
-    ComponentKey datablock_key(&cache_file->id, NodeType::CACHE);
-    add_relation(animation_key, datablock_key, "Drivers -> Cache Eval");
-  }
 
   /* Cache file updates */
   if (cache_file->is_sequence) {
@@ -3843,25 +2767,6 @@ void DepsgraphRelationBuilder::build_copy_on_write_relations(IDNode *id_node)
     }
   }
 
-#if 0
-  /* NOTE: Relation is disabled since #AnimationBackup() is disabled.
-   * See comment in #AnimationBackup:init_from_id(). */
-
-  /* Copy-on-eval of write will iterate over f-curves to store current values corresponding
-   * to their RNA path. This means that action must be copied prior to the ID's copy-on-evaluation,
-   * otherwise depsgraph might try to access freed data. */
-  AnimData *animation_data = BKE_animdata_from_id(id_orig);
-  if (animation_data != nullptr) {
-    if (animation_data->action != nullptr) {
-      OperationKey action_copy_on_write_key(
-          &animation_data->action->id, NodeType::COPY_ON_EVAL, OperationCode::COPY_ON_EVAL);
-      add_relation(action_copy_on_write_key,
-                   copy_on_write_key,
-                   "Eval Order",
-                   RELATION_FLAG_GODMODE | RELATION_FLAG_NO_FLUSH);
-    }
-  }
-#endif
 }
 
 /* **** ID traversal callbacks functions **** */

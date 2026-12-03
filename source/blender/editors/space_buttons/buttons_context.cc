@@ -269,12 +269,6 @@ static bool buttons_context_path_data(ButsContextPath *path, int type)
   if (RNA_struct_is_a(ptr->type, RNA_Curves) && ELEM(type, -1, OB_CURVES)) {
     return true;
   }
-  if (RNA_struct_is_a(ptr->type, RNA_PointCloud) && ELEM(type, -1, OB_POINTCLOUD)) {
-    return true;
-  }
-  if (RNA_struct_is_a(ptr->type, RNA_Volume) && ELEM(type, -1, OB_VOLUME)) {
-    return true;
-  }
   /* try to get an object in the path, no pinning supported here */
   if (buttons_context_path_object(path)) {
     Object *ob = static_cast<Object *>(path->ptr[path->len - 1].data);
@@ -910,14 +904,6 @@ int /*eContextResult*/ buttons_context(const bContext *C,
     set_pointer_type(path, result, RNA_Curves);
     return CTX_RESULT_OK;
   }
-  if (CTX_data_equals(member, "pointcloud")) {
-    set_pointer_type(path, result, RNA_PointCloud);
-    return CTX_RESULT_OK;
-  }
-  if (CTX_data_equals(member, "volume")) {
-    set_pointer_type(path, result, RNA_Volume);
-    return CTX_RESULT_OK;
-  }
   if (CTX_data_equals(member, "material")) {
     set_pointer_type(path, result, RNA_Material);
     return CTX_RESULT_OK;
@@ -1000,16 +986,7 @@ int /*eContextResult*/ buttons_context(const bContext *C,
     ButsContextTexture *ct = static_cast<ButsContextTexture *>(sbuts->texuser);
     PointerRNA *ptr;
 
-    /* Particles slots are used in both old and new textures handling. */
-    if ((ptr = get_pointer_type(path, RNA_ParticleSystem))) {
-      ParticleSettings *part = (static_cast<ParticleSystem *>(ptr->data))->part;
-
-      if (part) {
-        CTX_data_pointer_set(
-            result, &part->id, RNA_ParticleSettingsTextureSlot, part->mtex[int(part->texact)]);
-      }
-    }
-    else if (ct) {
+    if (ct) {
       return CTX_RESULT_MEMBER_NOT_FOUND; /* new shading system */
     }
     else if ((ptr = get_pointer_type(path, RNA_FreestyleLineStyle))) {
@@ -1032,31 +1009,6 @@ int /*eContextResult*/ buttons_context(const bContext *C,
   }
   if (CTX_data_equals(member, "pose_bone")) {
     set_pointer_type(path, result, RNA_PoseBone);
-    return CTX_RESULT_OK;
-  }
-  if (CTX_data_equals(member, "particle_system")) {
-    set_pointer_type(path, result, RNA_ParticleSystem);
-    return CTX_RESULT_OK;
-  }
-  if (CTX_data_equals(member, "particle_settings")) {
-    /* only available when pinned */
-    PointerRNA *ptr = get_pointer_type(path, RNA_ParticleSettings);
-
-    if (ptr && *ptr) {
-      CTX_data_pointer_set_ptr(result, ptr);
-      return CTX_RESULT_OK;
-    }
-
-    /* get settings from active particle system instead */
-    ptr = get_pointer_type(path, RNA_ParticleSystem);
-
-    if (ptr && *ptr) {
-      ParticleSettings *part = (static_cast<ParticleSystem *>(ptr->data))->part;
-      CTX_data_pointer_set(result, ptr->owner_id, RNA_ParticleSettings, part);
-      return CTX_RESULT_OK;
-    }
-
-    set_pointer_type(path, result, RNA_ParticleSettings);
     return CTX_RESULT_OK;
   }
   if (CTX_data_equals(member, "cloth")) {
@@ -1231,14 +1183,6 @@ ID *buttons_context_id_path(const bContext *C)
 
   for (int i = path->len - 1; i >= 0; i--) {
     PointerRNA *ptr = &path->ptr[i];
-
-    /* Pin particle settings instead of system, since only settings are an ID-block. */
-    if (sbuts->mainb == BCONTEXT_PARTICLE && sbuts->flag & SB_PIN_CONTEXT) {
-      if (ptr->type == RNA_ParticleSystem && *ptr) {
-        ParticleSystem *psys = static_cast<ParticleSystem *>(ptr->data);
-        return &psys->part->id;
-      }
-    }
 
     /* There is no valid image ID panel, Image Empty objects need this workaround. */
     if (sbuts->mainb == BCONTEXT_DATA && sbuts->flag & SB_PIN_CONTEXT) {

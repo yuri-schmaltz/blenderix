@@ -159,7 +159,6 @@ class DepsgraphRelationBuilder : public DepsgraphBuilder {
   virtual void build_object_data_lightprobe(Object *object);
   virtual void build_object_data_speaker(Object *object);
   virtual void build_object_parent(Object *object);
-  virtual void build_object_pointcache(Object *object);
   virtual void build_object_instance_collection(Object *object);
 
   virtual void build_object_shading(Object *object);
@@ -173,74 +172,11 @@ class DepsgraphRelationBuilder : public DepsgraphBuilder {
                                  ListBaseT<bConstraint> *constraints,
                                  RootPChanMap *root_map);
   virtual void build_animdata(ID *id);
-  virtual void build_animdata_curves(ID *id);
-  virtual void build_animdata_fcurve_target(ID *id,
-                                            PointerRNA id_ptr,
-                                            ComponentKey &adt_key,
-                                            OperationNode *operation_from,
-                                            FCurve *fcu);
-  virtual void build_animdata_action_targets(ID *id,
-                                             int32_t slot_handle,
-                                             ComponentKey &adt_key,
-                                             OperationNode *operation_from,
-                                             bAction *action);
-  virtual void build_animdata_nlastrip_targets(ID *id,
-                                               ComponentKey &adt_key,
-                                               OperationNode *operation_from,
-                                               ListBaseT<NlaStrip> *strips);
-  virtual void build_animdata_drivers(ID *id);
-  virtual void build_animdata_force(ID *id);
   virtual void build_animation_images(ID *id);
-  virtual void build_action(bAction *action);
-  virtual void build_driver(ID *id, FCurve *fcurve);
-  virtual void build_driver_data(ID *id, FCurve *fcurve);
-  virtual void build_driver_variables(ID *id, FCurve *fcurve);
-
-  virtual void build_driver_scene_camera_variable(const OperationKey &driver_key,
-                                                  const RNAPathKey &self_key,
-                                                  Scene *scene,
-                                                  const char *rna_path);
-  virtual void build_driver_rna_path_variable(const OperationKey &driver_key,
-                                              const RNAPathKey &self_key,
-                                              ID *target_id,
-                                              const PointerRNA &target_prop,
-                                              const char *rna_path);
-
-  /* Build operations of a property value from which is read by a driver target.
-   *
-   * The driver target points to a data-block (or a sub-data-block like View Layer).
-   * This data-block is presented in the interface as a "Prop" and its resolved RNA pointer is
-   * passed here as `target_prop`.
-   *
-   * The tricky part (and a bit confusing naming) is that the driver target accesses a property of
-   * the `target_prop` to get its value. The property which is read to give an actual target value
-   * is denoted by its RNA path relative to the `target_prop`. In the interface it is called "Path"
-   * and here it is called `rna_path_from_target_prop`. */
-  virtual void build_driver_id_property(const PointerRNA &target_prop,
-                                        const char *rna_path_from_target_prop);
 
   virtual void build_parameters(ID *id);
   virtual void build_dimensions(Object *object);
   virtual void build_world(World *world);
-  virtual void build_rigidbody(Scene *scene);
-  virtual void build_particle_systems(Object *object);
-  virtual void build_particle_settings(ParticleSettings *part);
-  virtual void build_particle_system_visualization_object(Object *object,
-                                                          ParticleSystem *psys,
-                                                          Object *draw_object);
-  virtual void build_ik_pose(Object *object,
-                             bPoseChannel *pchan,
-                             bConstraint *con,
-                             RootPChanMap *root_map);
-  virtual void build_splineik_pose(Object *object,
-                                   bPoseChannel *pchan,
-                                   bConstraint *con,
-                                   RootPChanMap *root_map);
-  virtual void build_inter_ik_chains(Object *object,
-                                     const OperationKey &solver_key,
-                                     const bPoseChannel *rootchan,
-                                     const RootPChanMap *root_map);
-  virtual void build_rig(Object *object);
   virtual void build_shapekeys(Key *key);
   virtual void build_armature(bArmature *armature);
   virtual void build_armature_bones(ListBaseT<Bone> *bones);
@@ -283,8 +219,6 @@ class DepsgraphRelationBuilder : public DepsgraphBuilder {
 
   virtual void build_copy_on_write_relations();
   virtual void build_copy_on_write_relations(IDNode *id_node);
-  virtual void build_driver_relations();
-  virtual void build_driver_relations(IDNode *id_node);
   virtual void build_scene_audio_cache_invalidation_relations();
 
   template<typename KeyType> OperationNode *find_operation_node(const KeyType &key);

@@ -40,7 +40,6 @@
 #include "DNA_node_types.h"
 #include "DNA_object_types.h"
 #include "DNA_particle_types.h"
-#include "DNA_rigidbody_types.h"
 #include "DNA_scene_types.h"
 #include "DNA_sequence_types.h"
 #include "DNA_sound_types.h"
@@ -50,8 +49,6 @@
 #include "DNA_world_types.h"
 
 #include "BKE_action.hh"
-#include "BKE_anim_data.hh"
-#include "BKE_animsys.hh"
 #include "BKE_armature.hh"
 #include "BKE_bake_geometry_nodes_modifier.hh"
 #include "BKE_cachefile.hh"
@@ -74,13 +71,11 @@
 #include "BKE_mesh.hh"
 #include "BKE_modifier.hh"
 #include "BKE_movieclip.hh"
-#include "BKE_nla.hh"
 #include "BKE_node.hh"
 #include "BKE_node_runtime.hh"
 #include "BKE_object.hh"
 #include "BKE_particle.h"
 #include "BKE_pointcache.h"
-#include "BKE_rigidbody.h"
 #include "BKE_scene.hh"
 #include "BKE_sound.hh"
 #include "BKE_volume.hh"
@@ -99,7 +94,6 @@
 
 #include "intern/builder/deg_builder.h"
 #include "intern/builder/deg_builder_key.h"
-#include "intern/builder/deg_builder_relations_drivers.h"
 #include "intern/builder/deg_builder_rna.h"
 #include "intern/depsgraph.hh"
 #include "intern/depsgraph_light_linking.hh"
@@ -565,9 +559,6 @@ void DepsgraphNodeBuilder::build_id(ID *id, const bool force_be_visible)
 
   const ID_Type id_type = id->id_type();
   switch (id_type) {
-    case ID_AC:
-      build_action(id_cast<bAction *>(id));
-      break;
     case ID_AR:
       build_armature(id_cast<bArmature *>(id));
       break;
@@ -648,9 +639,6 @@ void DepsgraphNodeBuilder::build_id(ID *id, const bool force_be_visible)
       break;
     case ID_SCE:
       build_scene_parameters(id_cast<Scene *>(id));
-      break;
-    case ID_PA:
-      build_particle_settings(id_cast<ParticleSettings *>(id));
       break;
     case ID_VF:
       build_vfont((VFont *)id);
@@ -827,17 +815,6 @@ void DepsgraphNodeBuilder::build_object(int base_index,
    * on object's level animation, for example in case of rebuilding
    * pose for proxy. */
   build_animdata(&object->id);
-  /* Particle systems. */
-  if (object->particlesystem.first() != nullptr) {
-    build_particle_systems(object, is_visible);
-  }
-  /* Force field Texture. */
-  if ((object->pd != nullptr) && (object->pd->forcefield == PFIELD_TEXTURE) &&
-      (object->pd->tex != nullptr))
-  {
-    build_texture(object->pd->tex);
-  }
-
   /* Object instancing. */
   if (object->instance_collection != nullptr) {
     build_object_instance_collection(object, is_visible);
@@ -1000,9 +977,6 @@ void DepsgraphNodeBuilder::build_object_data(Object *object)
     case OB_GREASE_PENCIL:
       build_object_data_grease_pencil(object);
       break;
-    case OB_ARMATURE:
-      build_rig(object);
-      break;
     case OB_LAMP:
       build_object_data_light(object);
       break;
@@ -1141,11 +1115,6 @@ void DepsgraphNodeBuilder::build_object_constraints(Object *object)
                      });
 }
 
-void DepsgraphNodeBuilder::build_object_pointcache(Object * /*object*/)
-{
-  return;
-}
-
 void DepsgraphNodeBuilder::build_object_light_linking(Object *object)
 {
   UNUSED_VARS(object);
@@ -1227,53 +1196,6 @@ void DepsgraphNodeBuilder::build_animdata(ID *id)
 
   /* Special handling for animated images/sequences. */
   build_animation_images(id);
-  /* Regular animation. */
-  AnimData *adt = BKE_animdata_from_id(id);
-  if (adt == nullptr) {
-    return;
-  }
-  if (adt->action != nullptr) {
-    build_action(adt->action);
-  }
-  /* Make sure ID node exists. */
-  (void)add_id_node(id);
-  ID *id_cow = get_cow_id(id);
-  if (adt->action != nullptr || !adt->nla_tracks.is_empty()) {
-    OperationNode *operation_node;
-    /* Explicit entry operation. */
-    operation_node = add_operation_node(id, NodeType::ANIMATION, OperationCode::ANIMATION_ENTRY);
-    operation_node->set_as_entry();
-    /* All the evaluation nodes. */
-    add_operation_node(
-        id,
-        NodeType::ANIMATION,
-        OperationCode::ANIMATION_EVAL,
-        [id_cow](blender::Depsgraph *depsgraph) { BKE_animsys_eval_animdata(depsgraph, id_cow); });
-    /* Explicit exit operation. */
-    operation_node = add_operation_node(id, NodeType::ANIMATION, OperationCode::ANIMATION_EXIT);
-    operation_node->set_as_exit();
-  }
-  /* NLA strips contain actions. */
-  for (NlaTrack &nlt : adt->nla_tracks) {
-    if (!BKE_nlatrack_is_enabled(*adt, nlt)) {
-      continue;
-    }
-    build_animdata_nlastrip_targets(&nlt.strips);
-  }
-  /* Drivers. */
-  build_animdata_drivers(id, adt);
-}
-
-void DepsgraphNodeBuilder::build_animdata_nlastrip_targets(ListBaseT<NlaStrip> *strips)
-{
-  for (NlaStrip &strip : *strips) {
-    if (strip.act != nullptr) {
-      build_action(strip.act);
-    }
-    else if (strip.strips.first() != nullptr) {
-      build_animdata_nlastrip_targets(&strip.strips);
-    }
-  }
 }
 
 void DepsgraphNodeBuilder::build_animation_images(ID *id)
@@ -1297,161 +1219,6 @@ void DepsgraphNodeBuilder::build_animation_images(ID *id)
                        [id_cow](blender::Depsgraph *depsgraph) {
                          BKE_image_user_id_eval_animation(depsgraph, id_cow);
                        });
-  }
-}
-
-void DepsgraphNodeBuilder::build_action(bAction *action)
-{
-  if (built_map_.check_is_built_and_tag(action)) {
-    return;
-  }
-
-  /* To make it possible to use animation data as a variable for drivers: */
-  build_parameters(&action->id);
-
-  build_idproperties(action->id.properties);
-  build_idproperties(action->id.system_properties);
-
-  for (TimeMarker &marker : action->markers) {
-    build_idproperties(marker.prop);
-  }
-
-  add_operation_node(&action->id, NodeType::ANIMATION, OperationCode::ANIMATION_EVAL);
-}
-
-void DepsgraphNodeBuilder::build_animdata_drivers(ID *id, AnimData *adt)
-{
-  bool needs_unshare = false;
-
-  /* Drivers. */
-
-  for (const auto [driver_index, fcu] : adt->drivers.enumerate()) {
-    build_driver(id, &fcu, driver_index);
-    needs_unshare = needs_unshare || data_path_maybe_shared(*id, fcu.rna_path());
-  }
-
-  if (!needs_unshare) {
-    return;
-  }
-
-  ID *id_cow = get_cow_id(id);
-  ensure_operation_node(id,
-                        NodeType::PARAMETERS,
-                        OperationCode::DRIVER_UNSHARE,
-                        [id_cow](blender::Depsgraph *depsgraph) {
-                          BKE_animsys_eval_driver_unshare(depsgraph, id_cow);
-                        });
-}
-
-void DepsgraphNodeBuilder::build_driver(ID *id, FCurve *fcurve, int driver_index)
-{
-  /* Create data node for this driver */
-  ID *id_cow = get_cow_id(id);
-
-  /* TODO(sergey): ideally we could pass the copy-on-eval of fcu, but since it
-   * has not yet been allocated at this point we can't. As a workaround
-   * the animation systems allocates an array so we can do a fast lookup
-   * with the driver index. */
-  ensure_operation_node(
-      id,
-      NodeType::PARAMETERS,
-      OperationCode::DRIVER,
-      [id_cow, driver_index, fcurve](blender::Depsgraph *depsgraph) {
-        BKE_animsys_eval_driver(depsgraph, id_cow, driver_index, fcurve);
-      },
-      fcurve->rna_path().c_str(),
-      fcurve->array_index);
-  build_driver_variables(id, fcurve);
-}
-
-void DepsgraphNodeBuilder::build_driver_variables(ID *id, FCurve *fcurve)
-{
-  PointerRNA id_ptr = RNA_id_pointer_create(id);
-
-  build_driver_id_property(id_ptr, fcurve->rna_path().c_str());
-
-  DriverTargetContext driver_target_context;
-  driver_target_context.scene = graph_->scene;
-  driver_target_context.view_layer = graph_->view_layer;
-
-  for (DriverVar &dvar : fcurve->driver->variables) {
-    DRIVER_TARGETS_USED_LOOPER_BEGIN (&dvar) {
-      PointerRNA target_prop;
-      if (!driver_get_target_property(&driver_target_context, &dvar, dtar, &target_prop)) {
-        continue;
-      }
-
-      /* Property is always expected to be resolved to a non-null RNA property, which is always
-       * relative to some ID. */
-      BLI_assert(target_prop.owner_id);
-
-      ID *target_id = target_prop.owner_id;
-
-      build_id(target_id);
-      build_driver_id_property(target_prop, dtar->rna_path);
-
-      /* For rna_path based variables: */
-      if ((dtar->flag & DTAR_FLAG_STRUCT_REF) == 0) {
-        /* Handle all other cameras used by the scene timeline if applicable. */
-        if (const char *camera_path = get_rna_path_relative_to_scene_camera(
-                scene_, target_prop, dtar->rna_path))
-        {
-          build_driver_scene_camera_variable(scene_, camera_path);
-        }
-      }
-    }
-    DRIVER_TARGETS_LOOPER_END;
-  }
-}
-
-void DepsgraphNodeBuilder::build_driver_scene_camera_variable(Scene *scene,
-                                                              const char *camera_path)
-{
-  /* This skips scene->camera, which was already handled by the caller. */
-  for (TimeMarker &marker : scene->markers) {
-    if (!ELEM(marker.camera, nullptr, scene->camera)) {
-      PointerRNA camera_ptr = RNA_id_pointer_create(&marker.camera->id);
-      build_driver_id_property(camera_ptr, camera_path);
-    }
-  }
-}
-
-void DepsgraphNodeBuilder::build_driver_id_property(const PointerRNA &target_prop,
-                                                    const char *rna_path_from_target_prop)
-{
-  if (rna_path_from_target_prop == nullptr || rna_path_from_target_prop[0] == '\0') {
-    return;
-  }
-
-  PointerRNA ptr;
-  PropertyRNA *prop;
-  int index;
-  if (!RNA_path_resolve_full(&target_prop, rna_path_from_target_prop, &ptr, &prop, &index)) {
-    return;
-  }
-  if (prop == nullptr) {
-    return;
-  }
-  if (!rna_prop_affects_parameters_node(&ptr, prop)) {
-    return;
-  }
-  if (ptr.owner_id) {
-    build_id(ptr.owner_id);
-  }
-  const char *prop_identifier = RNA_property_identifier(prop);
-  /* Custom properties of bones are placed in their components to improve granularity. */
-  if (RNA_struct_is_a(ptr.type, RNA_PoseBone)) {
-    const bPoseChannel *pchan = static_cast<const bPoseChannel *>(ptr.data);
-    ensure_operation_node(ptr.owner_id,
-                          NodeType::BONE,
-                          pchan->name,
-                          OperationCode::ID_PROPERTY,
-                          nullptr,
-                          prop_identifier);
-  }
-  else {
-    ensure_operation_node(
-        ptr.owner_id, NodeType::PARAMETERS, OperationCode::ID_PROPERTY, nullptr, prop_identifier);
   }
 }
 
@@ -1512,191 +1279,6 @@ void DepsgraphNodeBuilder::build_world(World *world)
 }
 
 /* Rigidbody Simulation - Scene Level */
-void DepsgraphNodeBuilder::build_rigidbody(Scene *scene)
-{
-  RigidBodyWorld *rbw = scene->rigidbody_world;
-  Scene *scene_cow = get_cow_datablock(scene);
-
-  /**
-   * Rigidbody Simulation Nodes
-   * ==========================
-   *
-   * There are 3 nodes related to Rigidbody Simulation:
-   * 1) "Initialize/Rebuild World" - this is called sparingly, only when the
-   *    simulation needs to be rebuilt (mainly after file reload, or moving
-   *    back to start frame)
-   * 2) "Do Simulation" - perform a simulation step - interleaved between the
-   *    evaluation steps for clusters of objects (i.e. between those affected
-   *    and/or not affected by the sim for instance).
-   *
-   * 3) "Pull Results" - grab the specific transforms applied for a specific
-   *    object - performed as part of object's transform-stack building.
-   */
-
-  /* Create nodes --------------------------------------------------------- */
-
-  /* XXX: is this the right component, or do we want to use another one
-   * instead? */
-
-  /* Init/rebuild operation. */
-  add_operation_node(&scene->id,
-                     NodeType::TRANSFORM,
-                     OperationCode::RIGIDBODY_REBUILD,
-                     [scene_cow](blender::Depsgraph *depsgraph) {
-                       BKE_rigidbody_rebuild_sim(depsgraph, scene_cow);
-                     });
-  /* Do-sim operation. */
-  OperationNode *sim_node = add_operation_node(&scene->id,
-                                               NodeType::TRANSFORM,
-                                               OperationCode::RIGIDBODY_SIM,
-                                               [scene_cow](blender::Depsgraph *depsgraph) {
-                                                 BKE_rigidbody_eval_simulation(depsgraph,
-                                                                               scene_cow);
-                                               });
-  sim_node->set_as_entry();
-  sim_node->set_as_exit();
-  sim_node->owner->entry_operation = sim_node;
-  /* Objects - simulation participants. */
-  if (rbw->group != nullptr) {
-    build_collection(nullptr, rbw->group);
-    FOREACH_COLLECTION_OBJECT_RECURSIVE_BEGIN (rbw->group, object) {
-      if (object->type != OB_MESH) {
-        continue;
-      }
-      if (object->rigidbody_object == nullptr) {
-        continue;
-      }
-
-      if (object->rigidbody_object->type == RBO_TYPE_PASSIVE) {
-        continue;
-      }
-
-      /* Create operation for flushing results. */
-      /* Object's transform component - where the rigidbody operation
-       * lives. */
-      Object *object_cow = get_cow_datablock(object);
-      add_operation_node(&object->id,
-                         NodeType::TRANSFORM,
-                         OperationCode::RIGIDBODY_TRANSFORM_COPY,
-                         [scene_cow, object_cow](blender::Depsgraph *depsgraph) {
-                           BKE_rigidbody_object_sync_transforms(depsgraph, scene_cow, object_cow);
-                         });
-    }
-    FOREACH_COLLECTION_OBJECT_RECURSIVE_END;
-  }
-  /* Constraints. */
-  if (rbw->constraints != nullptr) {
-    FOREACH_COLLECTION_OBJECT_RECURSIVE_BEGIN (rbw->constraints, object) {
-      RigidBodyCon *rbc = object->rigidbody_constraint;
-      if (rbc == nullptr || rbc->ob1 == nullptr || rbc->ob2 == nullptr) {
-        /* When either ob1 or ob2 is nullptr, the constraint doesn't work. */
-        continue;
-      }
-      /* Make sure indirectly linked objects are fully built. */
-      build_object(-1, object, DEG_ID_LINKED_INDIRECTLY, false);
-      build_object(-1, rbc->ob1, DEG_ID_LINKED_INDIRECTLY, false);
-      build_object(-1, rbc->ob2, DEG_ID_LINKED_INDIRECTLY, false);
-    }
-    FOREACH_COLLECTION_OBJECT_RECURSIVE_END;
-  }
-}
-
-void DepsgraphNodeBuilder::build_particle_systems(Object *object, bool is_object_visible)
-{
-  /* Particle Systems Nodes
-   * ======================
-   *
-   * There are two types of nodes associated with representing
-   * particle systems:
-   *  1) Component (EVAL_PARTICLES) - This is the particle-system
-   *     evaluation context for an object. It acts as the container
-   *     for all the nodes associated with a particular set of particle
-   *     systems.
-   *  2) Particle System Evaluation Operation - This operation node acts as a
-   *     black-box evaluation step for one particle system referenced by
-   *     the particle systems stack. All dependencies link to this operation. */
-  /* Component for all particle systems. */
-  ComponentNode *psys_comp = add_component_node(&object->id, NodeType::PARTICLE_SYSTEM);
-
-  Object *ob_cow = get_cow_datablock(object);
-  OperationNode *op_node;
-  op_node = add_operation_node(
-      psys_comp, OperationCode::PARTICLE_SYSTEM_INIT, [ob_cow](blender::Depsgraph *depsgraph) {
-        BKE_particle_system_eval_init(depsgraph, ob_cow);
-      });
-  op_node->set_as_entry();
-  /* Build all particle systems. */
-  for (ParticleSystem &psys : object->particlesystem) {
-    ParticleSettings *part = psys.part;
-    /* Build particle settings operations.
-     *
-     * NOTE: The call itself ensures settings are only build once. */
-    build_particle_settings(part);
-    /* Particle system evaluation. */
-    add_operation_node(psys_comp, OperationCode::PARTICLE_SYSTEM_EVAL, nullptr, psys.name);
-    /* Keyed particle targets. */
-    if (ELEM(part->phystype, PART_PHYS_KEYED, PART_PHYS_BOIDS)) {
-      for (ParticleTarget &particle_target : psys.targets) {
-        if (ELEM(particle_target.ob, nullptr, object)) {
-          continue;
-        }
-        build_object(-1, particle_target.ob, DEG_ID_LINKED_INDIRECTLY, is_object_visible);
-      }
-    }
-    /* Visualization of particle system. */
-    switch (part->ren_as) {
-      case PART_DRAW_OB:
-        if (part->instance_object != nullptr) {
-          build_object(-1, part->instance_object, DEG_ID_LINKED_INDIRECTLY, is_object_visible);
-        }
-        break;
-      case PART_DRAW_GR:
-        if (part->instance_collection != nullptr) {
-          build_collection(nullptr, part->instance_collection);
-        }
-        break;
-      default:
-        break;
-    }
-  }
-  op_node = add_operation_node(psys_comp, OperationCode::PARTICLE_SYSTEM_DONE);
-  op_node->set_as_exit();
-}
-
-void DepsgraphNodeBuilder::build_particle_settings(ParticleSettings *particle_settings)
-{
-  if (built_map_.check_is_built_and_tag(particle_settings)) {
-    return;
-  }
-  /* Make sure we've got proper copied ID pointer. */
-  add_id_node(&particle_settings->id);
-  ParticleSettings *particle_settings_cow = get_cow_datablock(particle_settings);
-  /* Animation data. */
-  build_animdata(&particle_settings->id);
-  build_parameters(&particle_settings->id);
-  /* Parameters change. */
-  OperationNode *op_node;
-  op_node = add_operation_node(
-      &particle_settings->id, NodeType::PARTICLE_SETTINGS, OperationCode::PARTICLE_SETTINGS_INIT);
-  op_node->set_as_entry();
-  add_operation_node(&particle_settings->id,
-                     NodeType::PARTICLE_SETTINGS,
-                     OperationCode::PARTICLE_SETTINGS_RESET,
-                     [particle_settings_cow](blender::Depsgraph *depsgraph) {
-                       BKE_particle_settings_eval_reset(depsgraph, particle_settings_cow);
-                     });
-  op_node = add_operation_node(
-      &particle_settings->id, NodeType::PARTICLE_SETTINGS, OperationCode::PARTICLE_SETTINGS_EVAL);
-  op_node->set_as_exit();
-  /* Texture slots. */
-  for (MTex *mtex : particle_settings->mtex) {
-    if (mtex == nullptr || mtex->tex == nullptr) {
-      continue;
-    }
-    build_texture(mtex->tex);
-  }
-}
-
 void DepsgraphNodeBuilder::build_shapekeys(Key *key)
 {
   if (built_map_.check_is_built_and_tag(key)) {
@@ -1772,7 +1354,6 @@ void DepsgraphNodeBuilder::build_object_data_geometry(Object *object)
   /* Materials. */
   build_materials(object->mat, object->totcol);
   /* Point caches. */
-  build_object_pointcache(object);
   /* Geometry. */
   build_object_data_geometry_datablock(object->data);
   build_dimensions(object);

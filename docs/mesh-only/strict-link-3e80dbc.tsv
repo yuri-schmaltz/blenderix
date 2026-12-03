@@ -1,0 +1,1473 @@
+objeto	simbolo	alvos
+MOD_array.cc.o	blender::BKE_anim_path_get_length(blender::CurveCache const*)	bin/blender,bin/tests/blender_test
+MOD_displace.cc.o	blender::BKE_texture_dependsOnTime(blender::Tex const*)	bin/blender,bin/tests/blender_test
+MOD_displace.cc.o	blender::BKE_texture_fetch_images_for_pool(blender::Tex*, blender::ImagePool*)	bin/blender,bin/tests/blender_test
+MOD_displace.cc.o	blender::BKE_texture_get_value_ex(blender::Tex*, float const*, blender::TexResult*, blender::ImagePool*, bool)	bin/blender,bin/tests/blender_test
+MOD_hook.cc.o	blender::BKE_pose_channel_find_name(blender::bPose const*, char const*)	bin/blender,bin/tests/blender_test
+MOD_subsurf.cc.o	blender::RE_engines_is_registered(char const*)	bin/blender,bin/tests/blender_test
+MOD_warp.cc.o	blender::BKE_texture_dependsOnTime(blender::Tex const*)	bin/blender,bin/tests/blender_test
+MOD_warp.cc.o	blender::BKE_texture_get_value(blender::Tex*, float const*, blender::TexResult*, bool)	bin/blender,bin/tests/blender_test
+MOD_wave.cc.o	blender::BKE_texture_get_value(blender::Tex*, float const*, blender::TexResult*, bool)	bin/blender,bin/tests/blender_test
+MOD_weightvg_util.cc.o	blender::BKE_texture_get_value(blender::Tex*, float const*, blender::TexResult*, bool)	bin/blender,bin/tests/blender_test
+MOD_weightvgedit.cc.o	blender::BKE_texture_dependsOnTime(blender::Tex const*)	bin/blender,bin/tests/blender_test
+MOD_weightvgmix.cc.o	blender::BKE_texture_dependsOnTime(blender::Tex const*)	bin/blender,bin/tests/blender_test
+MOD_weightvgproximity.cc.o	blender::BKE_texture_dependsOnTime(blender::Tex const*)	bin/blender,bin/tests/blender_test
+abstract_hierarchy_iterator.cc.o	blender::BKE_animdata_id_is_animated(blender::ID const*)	bin/tests/blender_test
+abstract_hierarchy_iterator.cc.o	blender::psys_check_enabled(blender::Object*, blender::ParticleSystem*, bool)	bin/tests/blender_test
+area.cc.o	blender::ED_image_buttons_contexts(blender::bContext const*)	bin/blender,bin/tests/blender_test
+area.cc.o	blender::ed::asset::shelf::header_region_size()	bin/blender,bin/tests/blender_test
+area.cc.o	blender::ed::asset::shelf::region_prefsizey()	bin/blender,bin/tests/blender_test
+asset_edit.cc.o	blender::AS_asset_full_path_explode_from_weak_ref(blender::AssetWeakReference const*, char*, char**, char**, char**)	bin/blender,bin/tests/blender_test
+asset_edit.cc.o	blender::asset_system::online_essentials_cache_directory_path()	bin/blender,bin/tests/blender_test
+asset_weak_reference.cc.o	blender::asset_system::AssetLibrary::library_type() const	bin/blender,bin/tests/blender_test
+asset_weak_reference.cc.o	blender::asset_system::AssetLibrary::name() const	bin/blender,bin/tests/blender_test
+attribute.cc.o	blender::BKE_curves_attribute_required(blender::Curves const*, blender::StringRef)	bin/blender,bin/tests/blender_test
+attribute.cc.o	blender::BKE_grease_pencil_drawing_attribute_required(blender::GreasePencilDrawing const*, blender::StringRef)	bin/blender,bin/tests/blender_test
+attribute.cc.o	blender::BKE_pointcloud_attribute_required(blender::PointCloud const*, blender::StringRef)	bin/blender,bin/tests/blender_test
+attribute.cc.o	blender::GreasePencil::attributes_for_write()	bin/blender,bin/tests/blender_test
+attribute.cc.o	blender::PointCloud::attributes_for_write()	bin/blender,bin/tests/blender_test
+attribute.cc.o	blender::bke::CurvesGeometry::attributes() const	bin/blender,bin/tests/blender_test
+attribute.cc.o	blender::bke::CurvesGeometry::attributes_for_write()	bin/blender,bin/tests/blender_test
+attribute.cc.o	blender::bke::greasepencil::Drawing::strokes_for_write()	bin/blender,bin/tests/blender_test
+attribute_access.cc.o	blender::GreasePencil::attributes() const	bin/blender,bin/tests/blender_test
+attribute_access.cc.o	blender::PointCloud::attributes() const	bin/blender,bin/tests/blender_test
+attribute_access.cc.o	blender::bke::CurvesGeometry::attributes() const	bin/blender,bin/tests/blender_test
+attribute_legacy_convert.cc.o	blender::GreasePencil::layers() const	bin/blender,bin/tests/blender_test
+attribute_legacy_convert.cc.o	blender::bke::CurvesGeometry::update_curve_types()	bin/blender,bin/tests/blender_test
+bake_geometry_nodes_modifier.cc.o	blender::NodesModifierData::find_bake(int) const	bin/blender,bin/tests/blender_test
+bake_geometry_nodes_modifier_pack.cc.o	blender::nodes_modifier_packed_bake_free(blender::NodesModifierPackedBake*)	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::BKE_grease_pencil_new_nomain()	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::GreasePencil::add_layers_with_empty_drawings_for_eval(int)	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::GreasePencil::attributes() const	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::GreasePencil::attributes_for_write()	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::GreasePencil::get_eval_drawing(blender::bke::greasepencil::Layer const&)	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::GreasePencil::get_eval_drawing(blender::bke::greasepencil::Layer const&) const	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::GreasePencil::layers() const	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::GreasePencil::layers_for_write()	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::PointCloud::attributes() const	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::PointCloud::attributes_for_write()	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::CurvesGeometry::CurvesGeometry()	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::CurvesGeometry::CurvesGeometry(blender::bke::CurvesGeometry&&)	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::CurvesGeometry::attributes() const	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::CurvesGeometry::attributes_for_write()	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::CurvesGeometry::offsets() const	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::CurvesGeometry::operator=(blender::bke::CurvesGeometry&&)	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::CurvesGeometry::update_curve_types()	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::CurvesGeometry::~CurvesGeometry()	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::curves_new_nomain(blender::bke::CurvesGeometry)	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::greasepencil::Drawing::strokes() const	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::greasepencil::Drawing::strokes_for_write()	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::greasepencil::Layer::local_transform() const	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::greasepencil::Layer::set_local_transform(blender::MatBase<float, 4, 4, 16> const&)	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::greasepencil::TreeNode::set_name(blender::StringRef)	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::bke::pointcloud_new_no_attributes(blender::PointCloudType, int)	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::nodes::Bundle::add(blender::nodes::BundleKey, blender::nodes::BundleItemValue&&)	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::nodes::Bundle::copy() const	bin/blender,bin/tests/blender_test
+bake_items_serialize.cc.o	blender::nodes::Bundle::create()	bin/blender,bin/tests/blender_test
+bpy.cc.o	blender::rna_enum_keyframe_paste_merge_items	bin/blender,bin/tests/blender_test
+bpy.cc.o	blender::rna_enum_keyframe_paste_offset_items	bin/blender,bin/tests/blender_test
+bpy.cc.o	blender::rna_enum_keyframe_paste_offset_value_items	bin/blender,bin/tests/blender_test
+bpy.cc.o	clip_context_dir	bin/blender,bin/tests/blender_test
+bpy.cc.o	image_context_dir	bin/blender,bin/tests/blender_test
+bpy.cc.o	node_context_dir	bin/blender,bin/tests/blender_test
+bpy.cc.o	sequencer_context_dir	bin/blender,bin/tests/blender_test
+bpy.cc.o	text_context_dir	bin/blender,bin/tests/blender_test
+bpy_driver.cc.o	blender::driver_get_variable_value(blender::AnimationEvalContext const*, blender::ChannelDriver*, blender::DriverVar*)	bin/blender,bin/tests/blender_test
+bpy_geometry_set.cc.o	blender::BKE_pointcloud_new_nomain(blender::PointCloudType, int)	bin/blender,bin/tests/blender_test
+bpy_geometry_set.cc.o	blender::PointCloud::attributes_for_write()	bin/blender,bin/tests/blender_test
+bpy_geometry_set.cc.o	blender::PointCloud::positions_for_write()	bin/blender,bin/tests/blender_test
+bpy_inline_shader_nodes.cc.o	blender::nodes::inline_shader_node_tree(blender::bNodeTree const&, blender::bNodeTree&, blender::nodes::InlineShaderNodeTreeParams&)	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::ANIM_add_driver(blender::ReportList*, blender::ID*, char const*, int, short, blender::eDriver_Types)	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::ANIM_remove_driver(blender::ID*, char const*, int)	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::BKE_animsys_eval_context_construct(blender::Depsgraph*, float)	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::BKE_fcurve_bezt_binarysearch_index(blender::BezTriple const*, float, int, bool*)	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::BKE_fcurve_delete_key(blender::FCurve*, int)	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::BKE_fcurve_find(blender::ListBaseT<blender::FCurve>*, char const*, int)	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::BKE_fcurve_handles_recalc(blender::FCurve&)	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::BKE_fcurve_is_protected(blender::FCurve const&)	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::animrig::CombinedKeyingResult::generate_reports(blender::ReportList*, blender::eReportType)	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::animrig::CombinedKeyingResult::get_count(blender::animrig::SingleKeyingResult) const	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::animrig::delete_keyframe(blender::Main*, blender::ReportList*, blender::ID*, blender::RNAPath const&, float)	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::animrig::generate_single_keying_result_report(blender::animrig::SingleKeyingResult, blender::ReportList*)	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::animrig::insert_keyframe_direct(blender::PointerRNA&, blender::PropertyRNA&, blender::FCurve&, float, blender::eBezTriple_KeyframeType, blender::eInsertKeyFlags)	bin/blender,bin/tests/blender_test
+bpy_rna_anim.cc.o	blender::animrig::insert_keyframes(blender::Main*, blender::PointerRNA*, std::optional<blender::StringRefNull>, blender::Span<blender::RNAPath>, std::optional<float>, blender::AnimationEvalContext const&, blender::eBezTriple_KeyframeType, blender::eInsertKeyFlags)	bin/blender,bin/tests/blender_test
+bpy_rna_driver.cc.o	blender::driver_get_variable_property(blender::AnimationEvalContext const*, blender::ChannelDriver*, blender::DriverVar*, blender::DriverTarget*, blender::PointerRNA*, blender::PropertyRNA**, int*)	bin/blender,bin/tests/blender_test
+buttons_context.cc.o	blender::BKE_pose_channel_find_name(blender::bPose const*, char const*)	bin/blender,bin/tests/blender_test
+buttons_texture.cc.o	blender::ED_node_set_active(blender::Main*, blender::SpaceNode*, blender::bNodeTree*, blender::bNode*, bool*)	bin/blender,bin/tests/blender_test
+bvhutils.cc.o	blender::PointCloud::positions() const	bin/blender,bin/tests/blender_test
+camera.cc.o	blender::BKE_pose_channel_find_name(blender::bPose const*, char const*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BIK_clear_data(blender::bPose*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_animdata_drivers_remove_for_rna_struct(blender::ID&, blender::StructRNA&, void*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_animsys_eval_context_construct(blender::Depsgraph*, float)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_armature_mat_bone_to_pose(blender::bke::PChanBoneT<blender::bPoseChannel const, blender::Bone const>, float const (*) [4], float (*) [4])	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_armature_mat_pose_to_bone(blender::bke::PChanBoneT<blender::bPoseChannel const, blender::Bone const>, float const (*) [4], float (*) [4])	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_driver_target_matrix_to_rot_channels(float (*) [4], int, int, int, bool, float*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_pchan_apply_mat4(blender::bPoseChannel*, float const (*) [4], bool)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_pchan_bbone_deform_clamp_segment_index(blender::Bone const&, float, int*, float*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_pchan_bbone_deform_segment_index(blender::bke::PChanBoneT<blender::bPoseChannel const, blender::Bone const>, float const*, int*, float*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_pchan_calc_mat(blender::bke::PChanBoneT<blender::bPoseChannel, blender::Bone>)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_pose_channel_ensure(blender::bPose*, char const*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_pose_channel_find_name(blender::bPose const*, char const*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_pose_free_data(blender::bPose*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_tracking_camera_get_reconstructed_interpolate(blender::MovieTracking*, blender::MovieTrackingObject*, float, float (*) [4])	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_tracking_get_camera_object_matrix(blender::Object const*, float (*) [4])	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_tracking_marker_get_subframe_position(blender::MovieTrackingTrack*, float, float*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_tracking_object_find_track_with_name(blender::MovieTrackingObject*, char const*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_tracking_object_get_camera(blender::MovieTracking const*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_tracking_object_get_named(blender::MovieTracking*, char const*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_tracking_undistort_v2(blender::MovieTracking*, int, int, float const*, float*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::BKE_where_on_path(blender::Object const*, float, float*, float*, float*, float*, float*)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::bPoseChannel::bone_get(blender::Object&)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::distfactor_to_bone(blender::VecBase<float, 3> const&, blender::VecBase<float, 3> const&, blender::VecBase<float, 3> const&, float, float, float)	bin/blender,bin/tests/blender_test
+constraint.cc.o	blender::what_does_obaction(blender::Object*, blender::Object*, blender::bPose*, blender::bAction*, int, char const*, blender::AnimationEvalContext const*)	bin/blender,bin/tests/blender_test
+crazyspace.cc.o	blender::GreasePencil::get_drawing_at(blender::bke::greasepencil::Layer const&, int) const	bin/blender,bin/tests/blender_test
+crazyspace.cc.o	blender::GreasePencil::get_eval_drawing(blender::bke::greasepencil::Layer const&) const	bin/blender,bin/tests/blender_test
+crazyspace.cc.o	blender::GreasePencil::layers() const	bin/blender,bin/tests/blender_test
+crazyspace.cc.o	blender::bke::CurvesEditHints::positions() const	bin/blender,bin/tests/blender_test
+crazyspace.cc.o	blender::bke::CurvesGeometry::handle_positions_left() const	bin/blender,bin/tests/blender_test
+crazyspace.cc.o	blender::bke::CurvesGeometry::handle_positions_right() const	bin/blender,bin/tests/blender_test
+crazyspace.cc.o	blender::bke::CurvesGeometry::positions() const	bin/blender,bin/tests/blender_test
+crazyspace.cc.o	blender::bke::GreasePencilDrawingEditHints::handle_positions_left() const	bin/blender,bin/tests/blender_test
+crazyspace.cc.o	blender::bke::GreasePencilDrawingEditHints::handle_positions_right() const	bin/blender,bin/tests/blender_test
+crazyspace.cc.o	blender::bke::GreasePencilDrawingEditHints::positions() const	bin/blender,bin/tests/blender_test
+crazyspace.cc.o	blender::bke::greasepencil::Drawing::strokes() const	bin/blender,bin/tests/blender_test
+creator_args.cc.o	blender::RE_NewSceneRender(blender::Scene const*)	bin/blender
+creator_args.cc.o	blender::RE_RenderAnim(blender::Render*, blender::Main*, blender::Scene*, blender::ViewLayer*, blender::Object*, int, int, int)	bin/blender
+creator_args.cc.o	blender::RE_SetReports(blender::Render*, blender::ReportList*)	bin/blender
+creator_args.cc.o	blender::RE_disable_save_output_allowed(bool, blender::Scene&, blender::ReportList*)	bin/blender
+creator_args.cc.o	blender::RE_is_rendering_allowed(blender::Main const&, blender::Scene*, blender::ViewLayer*, blender::Object*, blender::ReportList*)	bin/blender
+deform.cc.o	blender::BKE_grease_pencil_vgroup_name_update(blender::Object*, char const*, char const*)	bin/blender,bin/tests/blender_test
+deform.cc.o	blender::bke::greasepencil::validate_drawing_vertex_groups(blender::GreasePencil&)	bin/blender,bin/tests/blender_test
+deg_builder.cc.o	blender::BKE_pose_channel_find_name(blender::bPose const*, char const*)	bin/blender,bin/tests/blender_test
+deg_builder.cc.o	blender::bPoseChannel::bone_get(blender::bArmature const&) const	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_animsys_eval_animdata(blender::Depsgraph*, blender::ID*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_animsys_eval_driver(blender::Depsgraph*, blender::ID*, int, blender::FCurve*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_animsys_eval_driver_unshare(blender::Depsgraph*, blender::ID*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_curve_eval_geometry(blender::Depsgraph*, blender::Curve*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_grease_pencil_eval_geometry(blender::Depsgraph*, blender::GreasePencil*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_grease_pencil_modifiers_foreach_ID_link(blender::Object*, void (*)(void*, blender::Object*, blender::ID**, blender::LibraryForeachIDCallbackFlag), void*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_lattice_eval_geometry(blender::Depsgraph*, blender::Lattice*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_light_eval(blender::Depsgraph*, blender::Light*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_mask_eval_animation(blender::Depsgraph*, blender::Mask*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_mask_eval_update(blender::Depsgraph*, blender::Mask*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_material_eval(blender::Depsgraph*, blender::Material*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_nlatrack_is_enabled(blender::AnimData const&, blender::NlaTrack const&)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_particle_settings_eval_reset(blender::Depsgraph*, blender::ParticleSettings*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_particle_system_eval_init(blender::Depsgraph*, blender::Object*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_rigidbody_eval_simulation(blender::Depsgraph*, blender::Scene*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_rigidbody_object_sync_transforms(blender::Depsgraph*, blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_rigidbody_rebuild_sim(blender::Depsgraph*, blender::Scene*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_volume_eval_geometry(blender::Depsgraph*, blender::Volume*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::BKE_world_eval(blender::Depsgraph*, blender::World*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::FCurve::rna_path() const	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::GreasePencil::layers() const	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::bArmature::collections_span()	bin/blender,bin/tests/blender_test
+deg_builder_nodes.cc.o	blender::driver_get_target_property(blender::DriverTargetContext const*, blender::DriverVar*, blender::DriverTarget*, blender::PointerRNA*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_armature_ik_solver_find_root(blender::bPoseChannel*, blender::bKinematicConstraint*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_armature_splineik_solver_find_root(blender::bPoseChannel*, blender::bSplineIKConstraint*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_bone_done(blender::Depsgraph*, blender::Object*, int)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_channels_hash_ensure(blender::bPose*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_constraints_evaluate(blender::Depsgraph*, blender::Scene*, blender::Object*, int)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_ensure_bone_indices(blender::Object const&)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_eval_bbone_segments(blender::Depsgraph*, blender::Object*, int)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_eval_bone(blender::Depsgraph*, blender::Scene*, blender::Object*, int)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_eval_cleanup(blender::Depsgraph*, blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_eval_done(blender::Depsgraph*, blender::Object*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_eval_init(blender::Depsgraph*, blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_eval_init_ik(blender::Depsgraph*, blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_iktree_evaluate(blender::Depsgraph*, blender::Scene*, blender::Object*, int)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_rebuild(blender::Main*, blender::Object*, blender::bArmature*, bool)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_splineik_evaluate(blender::Depsgraph*, blender::Scene*, blender::Object*, int)	bin/blender,bin/tests/blender_test
+deg_builder_nodes_rig.cc.o	blender::BKE_pose_update_constraint_flags(blender::Object&)	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::BKE_driver_expression_depends_on_time(blender::ChannelDriver*)	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::BKE_grease_pencil_modifiers_foreach_ID_link(blender::Object*, void (*)(void*, blender::Object*, blender::ID**, blender::LibraryForeachIDCallbackFlag), void*)	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::BKE_mask_is_animated(blender::Mask&)	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::BKE_mball_basis_find(blender::Main const&, blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::BKE_nlatrack_is_enabled(blender::AnimData const&, blender::NlaTrack const&)	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::BKE_pose_channel_find_name(blender::bPose const*, char const*)	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::FCurve::rna_path() const	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::GreasePencil::layers() const	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::animrig::Action::is_empty() const	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::animrig::Action::layers()	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::animrig::Action::slot_for_handle(int)	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::animrig::Channelbag::fcurves()	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::animrig::Layer::strips()	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::animrig::StripKeyframeData& blender::animrig::Strip::data<blender::animrig::StripKeyframeData>(blender::animrig::Action&)	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::animrig::StripKeyframeData::channelbag_for_slot(blender::animrig::Slot const&)	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::bArmature::collections_span()	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::bke::greasepencil::Layer::parent_bone_name() const	bin/blender,bin/tests/blender_test
+deg_builder_relations.cc.o	blender::driver_get_target_property(blender::DriverTargetContext const*, blender::DriverVar*, blender::DriverTarget*, blender::PointerRNA*)	bin/blender,bin/tests/blender_test
+deg_builder_relations_drivers.cc.o	blender::FCurve::rna_path() const	bin/blender,bin/tests/blender_test
+deg_builder_relations_rig.cc.o	blender::BKE_armature_ik_solver_find_root(blender::bPoseChannel*, blender::bKinematicConstraint*)	bin/blender,bin/tests/blender_test
+deg_builder_relations_rig.cc.o	blender::BKE_armature_splineik_solver_find_root(blender::bPoseChannel*, blender::bSplineIKConstraint*)	bin/blender,bin/tests/blender_test
+deg_builder_relations_rig.cc.o	blender::BKE_pchan_bbone_handles_get(blender::bke::PChanBoneT<blender::bPoseChannel const, blender::Bone const>, blender::bPoseChannel**, blender::bPoseChannel**)	bin/blender,bin/tests/blender_test
+deg_builder_relations_rig.cc.o	blender::bPoseChannel::bone_get(blender::Object&)	bin/blender,bin/tests/blender_test
+deg_eval_copy_on_write.cc.o	blender::BKE_pose_pchan_index_rebuild(blender::bPose*)	bin/blender,bin/tests/blender_test
+deg_eval_runtime_backup_object.cc.o	blender::BKE_light_linking_ensure(blender::Object*)	bin/blender,bin/tests/blender_test
+deg_eval_runtime_backup_object.cc.o	blender::BKE_pose_channel_runtime_free(blender::bPoseChannel_Runtime*)	bin/blender,bin/tests/blender_test
+deg_eval_runtime_backup_object.cc.o	blender::BKE_pose_channel_runtime_reset(blender::bPoseChannel_Runtime*)	bin/blender,bin/tests/blender_test
+deg_eval_runtime_backup_sound.cc.o	blender::BKE_sound_runtime_state_get_and_clear(blender::bSound const*, std::shared_ptr<void>*, std::shared_ptr<void>*, blender::Vector<float, 4l, blender::GuardedAllocator>**)	bin/blender,bin/tests/blender_test
+deg_eval_runtime_backup_sound.cc.o	blender::BKE_sound_runtime_state_set(blender::bSound const*, std::shared_ptr<void>, std::shared_ptr<void>, blender::Vector<float, 4l, blender::GuardedAllocator>*)	bin/blender,bin/tests/blender_test
+deg_eval_runtime_backup_volume.cc.o	blender::BKE_volume_grids_backup_restore(blender::Volume*, blender::VolumeGridVector*, char const*)	bin/blender,bin/tests/blender_test
+deg_node_component.cc.o	blender::BKE_pose_channel_find_name(blender::bPose const*, char const*)	bin/blender,bin/tests/blender_test
+depsgraph_light_linking.cc.o	blender::BKE_light_linking_collection_get(blender::Object const*, blender::LightLinkingType)	bin/blender,bin/tests/blender_test
+depsgraph_light_linking.cc.o	blender::BKE_light_linking_ensure(blender::Object*)	bin/blender,bin/tests/blender_test
+depsgraph_light_linking.cc.o	blender::BKE_light_linking_free_if_empty(blender::Object*)	bin/blender,bin/tests/blender_test
+depsgraph_physics.cc.o	blender::BKE_collision_relations_create(blender::Depsgraph*, blender::Collection*, unsigned int)	bin/blender,bin/tests/blender_test
+depsgraph_physics.cc.o	blender::BKE_collision_relations_free(blender::ListBaseT<blender::CollisionRelation>*)	bin/blender,bin/tests/blender_test
+depsgraph_physics.cc.o	blender::BKE_effector_relations_create(blender::Depsgraph*, blender::Scene const*, blender::ViewLayer*, blender::Collection*)	bin/blender,bin/tests/blender_test
+depsgraph_physics.cc.o	blender::BKE_effector_relations_free(blender::ListBaseT<blender::EffectorRelation>*)	bin/blender,bin/tests/blender_test
+depsgraph_query.cc.o	blender::BKE_pose_channel_find_name(blender::bPose const*, char const*)	bin/blender,bin/tests/blender_test
+draw_manager.cc.o	blender::BKE_curve_texspace_ensure(blender::Curve*)	bin/blender,bin/tests/blender_test
+draw_manager.cc.o	blender::BKE_volume_min_max(blender::Volume const*)	bin/blender,bin/tests/blender_test
+draw_pbvh.cc.o	blender::BKE_paint_is_grid_face_hidden(blender::bits::BoundedBitSpan, int, int, int)	bin/blender,bin/tests/blender_test
+ed_util_ops.cc.o	blender::ED_preview_id_render_is_supported(blender::ID const*, char const**)	bin/blender,bin/tests/blender_test
+ed_util_ops.cc.o	blender::ED_preview_kill_jobs(blender::wmWindowManager*, blender::Main*)	bin/blender,bin/tests/blender_test
+ed_viewer_path.cc.o	blender::ed::space_node::compute_context_for_edittree_node(blender::SpaceNode const&, blender::bke::ComputeContextCache&, blender::bNode const&)	bin/blender,bin/tests/blender_test
+editmesh_add.cc.o	blender::ed::sculpt_paint::face_set::find_next_available_id(blender::Mesh const&)	bin/blender,bin/tests/blender_test
+editmesh_fit_edge_loops_to_annotation.cc.o	blender::ED_annotation_data_get_active(blender::bContext const*)	bin/blender,bin/tests/blender_test
+editmesh_knife_project.cc.o	blender::BKE_nurbList_free(blender::ListBaseT<blender::Nurb>*)	bin/blender,bin/tests/blender_test
+editmesh_tools.cc.o	blender::BKE_id_material_array_p(blender::ID*)	bin/blender,bin/tests/blender_test
+editmesh_tools.cc.o	blender::BKE_id_material_clear(blender::Main*, blender::ID*)	bin/blender,bin/tests/blender_test
+editmesh_tools.cc.o	blender::BKE_id_material_len_p(blender::ID*)	bin/blender,bin/tests/blender_test
+editmesh_tools.cc.o	blender::BKE_id_material_resize(blender::Main*, blender::ID*, short, bool)	bin/blender,bin/tests/blender_test
+eyedropper_bone.cc.o	blender::ED_armature_pick_ebone(blender::bContext*, int const*, bool, blender::Base**)	bin/blender,bin/tests/blender_test
+eyedropper_bone.cc.o	blender::ED_armature_pick_pchan(blender::bContext*, int const*, bool, blender::Base**)	bin/blender,bin/tests/blender_test
+eyedropper_bone.cc.o	blender::bPoseChannel::bone_get(blender::Object&)	bin/blender,bin/tests/blender_test
+eyedropper_color.cc.o	blender::ED_space_image_color_sample(blender::SpaceImage*, blender::ARegion*, int const*, float*, bool*)	bin/blender,bin/tests/blender_test
+eyedropper_color.cc.o	blender::ED_space_node_color_sample(blender::Main*, blender::SpaceNode*, blender::ARegion*, int const*, float*)	bin/blender,bin/tests/blender_test
+eyedropper_depth.cc.o	blender::animrig::is_keying_flag(blender::Scene const*, blender::eKeying_Flag)	bin/blender,bin/tests/blender_test
+fbx_import.cc.o	blender::BKE_light_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+fbx_import_material.cc.o	blender::BKE_material_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+fbx_import_mesh.cc.o	blender::BKE_object_material_assign(blender::Main*, blender::Object*, blender::Material*, short, int)	bin/blender,bin/tests/blender_test
+fbx_import_mesh.cc.o	blender::BKE_object_material_assign_single_obdata(blender::Main*, blender::Object*, blender::Material*, short)	bin/blender,bin/tests/blender_test
+file_draw.cc.o	blender::asset_system::AssetRepresentation::ensure_previewable(blender::bContext const&, blender::ReportList*)	bin/blender,bin/tests/blender_test
+file_draw.cc.o	blender::asset_system::AssetRepresentation::get_preview() const	bin/blender,bin/tests/blender_test
+file_draw.cc.o	blender::asset_system::AssetRepresentation::is_local_id() const	bin/blender,bin/tests/blender_test
+file_draw.cc.o	blender::asset_system::AssetRepresentation::needs_download() const	bin/blender,bin/tests/blender_test
+file_draw.cc.o	blender::asset_system::AssetRepresentation::remote_file_status() const	bin/blender,bin/tests/blender_test
+file_draw.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::failure_message(blender::StringRef)	bin/blender,bin/tests/blender_test
+file_draw.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::status(blender::StringRef)	bin/blender,bin/tests/blender_test
+file_draw.cc.o	blender::ed::asset::asset_preview_or_icon(blender::asset_system::AssetRepresentation const&)	bin/blender,bin/tests/blender_test
+file_draw.cc.o	blender::ed::asset::asset_tooltip(blender::asset_system::AssetRepresentation const&, blender::ui::TooltipData&, bool)	bin/blender,bin/tests/blender_test
+file_draw.cc.o	blender::ed::asset::operator_asset_reference_props_set(blender::asset_system::AssetRepresentation const&, blender::PointerRNA&)	bin/blender,bin/tests/blender_test
+filelist.cc.o	blender::asset_system::AssetLibrary::remove_asset(blender::asset_system::AssetRepresentation&)	bin/blender,bin/tests/blender_test
+filelist.cc.o	blender::asset_system::AssetRepresentation::ensure_previewable(blender::bContext const&, blender::ReportList*)	bin/blender,bin/tests/blender_test
+filelist.cc.o	blender::asset_system::AssetRepresentation::full_library_path[abi:cxx11]() const	bin/blender,bin/tests/blender_test
+filelist.cc.o	blender::asset_system::AssetRepresentation::full_path[abi:cxx11]() const	bin/blender,bin/tests/blender_test
+filelist.cc.o	blender::asset_system::AssetRepresentation::get_name() const	bin/blender,bin/tests/blender_test
+filelist.cc.o	blender::asset_system::AssetRepresentation::get_preview() const	bin/blender,bin/tests/blender_test
+filelist.cc.o	blender::asset_system::AssetRepresentation::is_online_only() const	bin/blender,bin/tests/blender_test
+filelist.cc.o	blender::asset_system::AssetRepresentation::online_asset_mark_downloaded()	bin/blender,bin/tests/blender_test
+filelist.cc.o	blender::asset_system::AssetRepresentation::remote_file_status() const	bin/blender,bin/tests/blender_test
+filelist.cc.o	blender::asset_system::contains_assets_from_remote_url(blender::asset_system::AssetLibrary const&, blender::StringRef)	bin/blender,bin/tests/blender_test
+filelist.cc.o	blender::ed::asset_browser::file_create_asset_catalog_filter_settings()	bin/blender,bin/tests/blender_test
+filelist.cc.o	blender::ed::asset_browser::file_delete_asset_catalog_filter_settings(blender::ed::asset_browser::AssetCatalogFilterSettings**)	bin/blender,bin/tests/blender_test
+filelist.cc.o	blender::ed::asset_browser::file_set_asset_catalog_filter_settings(blender::ed::asset_browser::AssetCatalogFilterSettings*, blender::eFileSel_Params_AssetCatalogVisibility, blender::bUUID const&)	bin/blender,bin/tests/blender_test
+filelist_filter.cc.o	blender::asset_system::AssetRepresentation::get_metadata() const	bin/blender,bin/tests/blender_test
+filelist_filter.cc.o	blender::asset_system::AssetRepresentation::is_online_only() const	bin/blender,bin/tests/blender_test
+filelist_filter.cc.o	blender::asset_system::skip_experimental_asset_catalog(blender::UUID const&)	bin/blender,bin/tests/blender_test
+filelist_filter.cc.o	blender::ed::asset_browser::file_ensure_updated_catalog_filter_data(blender::ed::asset_browser::AssetCatalogFilterSettings*, blender::asset_system::AssetLibrary const*)	bin/blender,bin/tests/blender_test
+filelist_filter.cc.o	blender::ed::asset_browser::file_is_asset_visible_in_catalog_filter_settings(blender::ed::asset_browser::AssetCatalogFilterSettings const*, blender::AssetMetaData const*)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_all.cc.o	blender::AS_asset_library_load(blender::Main const*, blender::AssetLibraryReference const&)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_all.cc.o	blender::asset_system::AssetLibrary::foreach_loaded(blender::FunctionRef<void (blender::asset_system::AssetLibrary&)>, bool)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_all.cc.o	blender::asset_system::AssetLibrary::root_path() const	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_all.cc.o	blender::asset_system::RemoteLibraryDefinitionRef::RemoteLibraryDefinitionRef(blender::bUserAssetLibrary const&)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_all.cc.o	blender::asset_system::foreach_registered_user_remote_library(blender::FunctionRef<void (blender::bUserAssetLibrary&)>)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_all.cc.o	blender::asset_system::online_essentials_cache_directory_path()	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_all.cc.o	blender::asset_system::online_essentials_url()	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_current_file.cc.o	blender::asset_system::AssetLibrary::add_local_id_asset(blender::ID&)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_essentials.cc.o	blender::AS_asset_library_load(blender::Main const*, blender::AssetLibraryReference const&)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_essentials.cc.o	blender::asset_system::online_essentials_cache_directory_path()	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_essentials.cc.o	blender::asset_system::online_essentials_library_reference()	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_essentials.cc.o	blender::asset_system::online_essentials_url()	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_on_disk.cc.o	blender::AS_asset_library_load(blender::Main const*, blender::AssetLibraryReference const&)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_on_disk.cc.o	blender::asset_system::current_file_library_reference()	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::AssetLibrary::load_or_reload_catalogs()	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::AssetLibrary::name() const	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::AssetRepresentation::library_relative_identifier() const	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::AssetRepresentation::online_info_set(blender::asset_system::OnlineAssetInfo)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::AssetRepresentation::remote_file_status_set(blender::asset_system::RemoteAssetFileStatus)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::OnlineAssetInfo::asset_file() const	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::RemoteLibraryDefinitionRef::RemoteLibraryDefinitionRef(blender::bUserAssetLibrary const&)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::handle_timeout(blender::StringRef)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::last_new_pages_time(blender::StringRef)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::loading_start_time(blender::StringRef)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::metafiles_in_place(blender::StringRef)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::status(blender::StringRef)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::remote_library_request_download(blender::asset_system::RemoteLibraryDefinitionRef const&)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::asset_system::remote_library_top_meta_file_path[abi:cxx11](blender::asset_system::RemoteLibraryDefinitionRef const&)	bin/blender,bin/tests/blender_test
+filelist_readjob_asset_library_remote.cc.o	blender::ed::asset::index::read_remote_listing(blender::StringRefNull, blender::StringRefNull, blender::ReportList&, blender::FunctionRef<bool (blender::ed::asset::index::RemoteListingAssetEntry&)>, blender::FunctionRef<bool ()>, std::optional<std::chrono::time_point<std::filesystem::__file_clock, std::chrono::duration<long, std::ratio<1l, 1000000000l> > > >)	bin/blender,bin/tests/blender_test
+filelist_readjob_common.cc.o	blender::AS_asset_library_load(blender::Main const*, blender::AssetLibraryReference const&)	bin/blender,bin/tests/blender_test
+filelist_readjob_common.cc.o	blender::asset_system::AssetLibrary::add_external_on_disk_asset(blender::StringRef, blender::StringRef, int, std::unique_ptr<blender::AssetMetaData, std::default_delete<blender::AssetMetaData> >)	bin/blender,bin/tests/blender_test
+filelist_readjob_common.cc.o	blender::asset_system::AssetLibrary::add_external_online_asset(blender::StringRef, blender::StringRef, int, std::unique_ptr<blender::AssetMetaData, std::default_delete<blender::AssetMetaData> >, blender::asset_system::OnlineAssetInfo)	bin/blender,bin/tests/blender_test
+filelist_sort.cc.o	blender::asset_system::AssetCatalogPath::c_str() const	bin/blender,bin/tests/blender_test
+filelist_sort.cc.o	blender::asset_system::AssetCatalogService::find_catalog(blender::UUID) const	bin/blender,bin/tests/blender_test
+filelist_sort.cc.o	blender::asset_system::AssetLibrary::catalog_service() const	bin/blender,bin/tests/blender_test
+filelist_sort.cc.o	blender::asset_system::AssetLibrary::name() const	bin/blender,bin/tests/blender_test
+filelist_sort.cc.o	blender::asset_system::AssetRepresentation::get_metadata() const	bin/blender,bin/tests/blender_test
+filelist_sort.cc.o	blender::asset_system::AssetRepresentation::owner_asset_library() const	bin/blender,bin/tests/blender_test
+filesel.cc.o	blender::asset_system::AssetRepresentation::get_import_method() const	bin/blender,bin/tests/blender_test
+filesel.cc.o	blender::asset_system::AssetRepresentation::may_override_import_method() const	bin/blender,bin/tests/blender_test
+filesel.cc.o	blender::asset_system::AssetRepresentation::owner_asset_library() const	bin/blender,bin/tests/blender_test
+filesel.cc.o	blender::asset_system::essentials_directory_path()	bin/blender,bin/tests/blender_test
+filesel.cc.o	blender::asset_system::online_essentials_cache_directory_path()	bin/blender,bin/tests/blender_test
+fmodifier.cc.o	blender::BKE_fcurve_handles_recalc(blender::FCurve&)	bin/blender,bin/tests/blender_test
+fmodifier.cc.o	blender::BKE_fmodifier_ensure_flag(blender::ListBaseT<blender::FModifier>*)	bin/blender,bin/tests/blender_test
+fmodifier.cc.o	blender::BKE_fmodifier_name_set(blender::FModifier*, char const*)	bin/blender,bin/tests/blender_test
+fmodifier.cc.o	blender::evaluate_fcurve_unmodified(blender::FCurve const*, float)	bin/blender,bin/tests/blender_test
+fmodifier.cc.o	blender::fcurve_samplingcb_evalcurve(blender::FCurve*, void*, float)	bin/blender,bin/tests/blender_test
+fmodifier.cc.o	blender::fcurve_store_samples(blender::FCurve*, void*, int, int, float (*)(blender::FCurve*, void*, float))	bin/blender,bin/tests/blender_test
+freestyle.cc.o	blender::BKE_linestyle_new(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+geometry_compare.cc.o	blender::GreasePencil::attributes() const	bin/blender,bin/tests/blender_test
+geometry_compare.cc.o	blender::GreasePencil::get_drawing_at(blender::bke::greasepencil::Layer const&, int) const	bin/blender,bin/tests/blender_test
+geometry_compare.cc.o	blender::GreasePencil::layers() const	bin/blender,bin/tests/blender_test
+geometry_compare.cc.o	blender::bke::CurvesGeometry::attributes() const	bin/blender,bin/tests/blender_test
+geometry_compare.cc.o	blender::bke::CurvesGeometry::offsets() const	bin/blender,bin/tests/blender_test
+geometry_compare.cc.o	blender::bke::greasepencil::Drawing::strokes() const	bin/blender,bin/tests/blender_test
+geometry_compare.cc.o	blender::bke::greasepencil::Layer::frame_at(int) const	bin/blender,bin/tests/blender_test
+geometry_compare.cc.o	blender::bke::greasepencil::Layer::frames() const	bin/blender,bin/tests/blender_test
+geometry_compare.cc.o	blender::bke::greasepencil::Layer::sorted_keys() const	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::BKE_curves_copy_for_eval(blender::Curves const*)	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::CurvesGeometry::adapt_domain(blender::GVArray const&, blender::bke::AttrDomain, blender::bke::AttrDomain) const	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::CurvesGeometry::attributes() const	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::CurvesGeometry::count_memory(blender::memory_counter::MemoryCounter&) const	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::CurvesGeometry::curve_types() const	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::CurvesGeometry::cyclic() const	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::CurvesGeometry::ensure_evaluated_lengths() const	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::CurvesGeometry::evaluated_normals() const	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::CurvesGeometry::evaluated_points_by_curve() const	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::CurvesGeometry::normal_mode() const	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::CurvesGeometry::positions() const	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::CurvesGeometry::resolution() const	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::curves::get_attribute_accessor_functions()	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::curves::poly::calculate_normals_minimum(blender::Span<blender::VecBase<float, 3> >, bool, blender::MutableSpan<blender::VecBase<float, 3> >)	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::curves::poly::calculate_normals_z_up(blender::Span<blender::VecBase<float, 3> >, blender::MutableSpan<blender::VecBase<float, 3> >)	bin/blender,bin/tests/blender_test
+geometry_component_curves.cc.o	blender::bke::curves::poly::calculate_tangents(blender::Span<blender::VecBase<float, 3> >, bool, blender::MutableSpan<blender::VecBase<float, 3> >)	bin/blender,bin/tests/blender_test
+geometry_component_edit_data.cc.o	blender::GreasePencil::get_drawing_at(blender::bke::greasepencil::Layer const&, int) const	bin/blender,bin/tests/blender_test
+geometry_component_edit_data.cc.o	blender::GreasePencil::get_eval_drawing(blender::bke::greasepencil::Layer const&) const	bin/blender,bin/tests/blender_test
+geometry_component_edit_data.cc.o	blender::GreasePencil::layers() const	bin/blender,bin/tests/blender_test
+geometry_component_edit_data.cc.o	blender::bke::CurvesEditHints::positions() const	bin/blender,bin/tests/blender_test
+geometry_component_edit_data.cc.o	blender::bke::CurvesGeometry::attributes() const	bin/blender,bin/tests/blender_test
+geometry_component_edit_data.cc.o	blender::bke::greasepencil::Drawing::strokes() const	bin/blender,bin/tests/blender_test
+geometry_component_grease_pencil.cc.o	blender::BKE_grease_pencil_copy_for_eval(blender::GreasePencil const*)	bin/blender,bin/tests/blender_test
+geometry_component_grease_pencil.cc.o	blender::bke::greasepencil::get_attribute_accessor_functions()	bin/blender,bin/tests/blender_test
+geometry_component_pointcloud.cc.o	blender::BKE_pointcloud_copy_for_eval(blender::PointCloud const*)	bin/blender,bin/tests/blender_test
+geometry_component_pointcloud.cc.o	blender::PointCloud::count_memory(blender::memory_counter::MemoryCounter&) const	bin/blender,bin/tests/blender_test
+geometry_component_pointcloud.cc.o	blender::bke::pointcloud_attribute_accessor_functions()	bin/blender,bin/tests/blender_test
+geometry_component_volume.cc.o	blender::BKE_volume_copy_for_eval(blender::Volume const*)	bin/blender,bin/tests/blender_test
+geometry_component_volume.cc.o	blender::BKE_volume_count_memory(blender::Volume const&, blender::memory_counter::MemoryCounter&)	bin/blender,bin/tests/blender_test
+geometry_fields.cc.o	blender::GreasePencil::attributes() const	bin/blender,bin/tests/blender_test
+geometry_fields.cc.o	blender::GreasePencil::get_eval_drawing(blender::bke::greasepencil::Layer const&)	bin/blender,bin/tests/blender_test
+geometry_fields.cc.o	blender::GreasePencil::get_eval_drawing(blender::bke::greasepencil::Layer const&) const	bin/blender,bin/tests/blender_test
+geometry_fields.cc.o	blender::GreasePencil::layers() const	bin/blender,bin/tests/blender_test
+geometry_fields.cc.o	blender::GreasePencil::layers_for_write()	bin/blender,bin/tests/blender_test
+geometry_fields.cc.o	blender::PointCloud::attributes() const	bin/blender,bin/tests/blender_test
+geometry_fields.cc.o	blender::bke::CurvesGeometry::attributes() const	bin/blender,bin/tests/blender_test
+geometry_fields.cc.o	blender::bke::CurvesGeometry::attributes_for_write()	bin/blender,bin/tests/blender_test
+geometry_fields.cc.o	blender::bke::greasepencil::Drawing::strokes() const	bin/blender,bin/tests/blender_test
+geometry_fields.cc.o	blender::bke::greasepencil::Drawing::strokes_for_write()	bin/blender,bin/tests/blender_test
+geometry_set.cc.o	blender::BKE_volume_min_max(blender::Volume const*)	bin/blender,bin/tests/blender_test
+geometry_set.cc.o	blender::BKE_volume_num_grids(blender::Volume const*)	bin/blender,bin/tests/blender_test
+geometry_set.cc.o	blender::GreasePencil::bounds_min_max_eval(bool) const	bin/blender,bin/tests/blender_test
+geometry_set.cc.o	blender::GreasePencil::get_eval_drawing(blender::bke::greasepencil::Layer const&) const	bin/blender,bin/tests/blender_test
+geometry_set.cc.o	blender::GreasePencil::layers() const	bin/blender,bin/tests/blender_test
+geometry_set.cc.o	blender::PointCloud::bounds_min_max(bool) const	bin/blender,bin/tests/blender_test
+geometry_set.cc.o	blender::bke::CurvesGeometry::attributes() const	bin/blender,bin/tests/blender_test
+geometry_set.cc.o	blender::bke::CurvesGeometry::bounds_min_max(bool) const	bin/blender,bin/tests/blender_test
+geometry_set.cc.o	blender::bke::greasepencil::Drawing::strokes() const	bin/blender,bin/tests/blender_test
+geometry_set.cc.o	blender::nodes::Bundle::copy() const	bin/blender,bin/tests/blender_test
+geometry_set.cc.o	blender::nodes::Bundle::create()	bin/blender,bin/tests/blender_test
+geometry_set.cc.o	blender::nodes::Bundle::merge(blender::nodes::Bundle const&)	bin/blender,bin/tests/blender_test
+gpu_material.cc.o	blender::nodes::inline_shader_node_tree(blender::bNodeTree const&, blender::bNodeTree&, blender::nodes::InlineShaderNodeTreeParams&)	bin/blender,bin/tests/blender_test
+gpu_material.cc.o	blender::ntreeGPUMaterialNodes(blender::bNodeTree*, blender::GPUMaterial*)	bin/blender,bin/tests/blender_test
+image.cc.o	blender::RE_AcquireResultImage(blender::Render*, blender::RenderResult*, int)	bin/blender,bin/tests/blender_test
+image.cc.o	blender::RE_AcquireResultRead(blender::Render*)	bin/blender,bin/tests/blender_test
+image.cc.o	blender::RE_ClearResult(blender::Render*)	bin/blender,bin/tests/blender_test
+image.cc.o	blender::RE_FreeRenderResult(blender::RenderResult*)	bin/blender,bin/tests/blender_test
+image.cc.o	blender::RE_GetSceneRender(blender::Scene const*)	bin/blender,bin/tests/blender_test
+image.cc.o	blender::RE_GetStats(blender::Render*)	bin/blender,bin/tests/blender_test
+image.cc.o	blender::RE_HasCombinedLayer(blender::RenderResult const*)	bin/blender,bin/tests/blender_test
+image.cc.o	blender::RE_MultilayerConvert(blender::ExrReadHandle*, char const*, bool, int, int)	bin/blender,bin/tests/blender_test
+image.cc.o	blender::RE_ReferenceRenderResult(blender::RenderResult*)	bin/blender,bin/tests/blender_test
+image.cc.o	blender::RE_ReleaseResult(blender::Render*)	bin/blender,bin/tests/blender_test
+image.cc.o	blender::RE_ReleaseResultImage(blender::Render*)	bin/blender,bin/tests/blender_test
+image.cc.o	blender::RE_RenderResult_is_stereo(blender::RenderResult const*)	bin/blender,bin/tests/blender_test
+image.cc.o	blender::RE_SwapResult(blender::Render*, blender::RenderResult**)	bin/blender,bin/tests/blender_test
+image_save.cc.o	blender::RE_HasFloatPixels(blender::RenderResult const*)	bin/blender,bin/tests/blender_test
+image_save.cc.o	blender::RE_RenderPassIsColor(blender::RenderPass const*)	bin/blender,bin/tests/blender_test
+image_save.cc.o	blender::RE_ResultIsMultiView(blender::RenderResult*)	bin/blender,bin/tests/blender_test
+image_save.cc.o	blender::RE_render_result_rect_to_ibuf(blender::RenderResult*, blender::ImageFormatData const*, float, int)	bin/blender,bin/tests/blender_test
+info_stats.cc.o	blender::BKE_curve_editNurbs_get(blender::Curve*)	bin/blender,bin/tests/blender_test
+info_stats.cc.o	blender::BKE_pose_is_bonecoll_visible(blender::bArmature const*, blender::bPoseChannel const*)	bin/blender,bin/tests/blender_test
+info_stats.cc.o	blender::BKE_sculpt_get_grid_num_faces(blender::Object const&)	bin/blender,bin/tests/blender_test
+info_stats.cc.o	blender::BKE_sculpt_get_grid_num_verts(blender::Object const&)	bin/blender,bin/tests/blender_test
+info_stats.cc.o	blender::GreasePencil::drawings() const	bin/blender,bin/tests/blender_test
+info_stats.cc.o	blender::GreasePencil::layers() const	bin/blender,bin/tests/blender_test
+info_stats.cc.o	blender::PointCloud::attributes() const	bin/blender,bin/tests/blender_test
+info_stats.cc.o	blender::bke::CurvesGeometry::attributes() const	bin/blender,bin/tests/blender_test
+info_stats.cc.o	blender::bke::greasepencil::Drawing::strokes() const	bin/blender,bin/tests/blender_test
+info_stats.cc.o	blender::bke::greasepencil::Layer::frames() const	bin/blender,bin/tests/blender_test
+interface_anim.cc.o	blender::BKE_animsys_eval_context_construct_at(blender::AnimationEvalContext const*, float)	bin/blender,bin/tests/blender_test
+interface_anim.cc.o	blender::BKE_driver_invalidate_expression(blender::ChannelDriver*, bool, bool)	bin/blender,bin/tests/blender_test
+interface_anim.cc.o	blender::BKE_fcurve_is_empty(blender::FCurve const*)	bin/blender,bin/tests/blender_test
+interface_anim.cc.o	blender::BKE_nla_tweakedit_remap(blender::AnimData*, float, blender::eNlaTime_ConvertModes)	bin/blender,bin/tests/blender_test
+interface_anim.cc.o	blender::animrig::fcurve_frame_has_keyframe(blender::FCurve const*, float)	bin/blender,bin/tests/blender_test
+interface_anim.cc.o	blender::fcurve_is_changed(blender::PointerRNA, blender::PropertyRNA*, blender::FCurve*, blender::AnimationEvalContext const*)	bin/blender,bin/tests/blender_test
+interface_anim.cc.o	blender::verify_driver_fcurve(blender::ID*, char const*, int, blender::eDriverFCurveCreationMode)	bin/blender,bin/tests/blender_test
+interface_context_menu.cc.o	blender::ANIM_driver_can_paste()	bin/blender,bin/tests/blender_test
+interface_context_menu.cc.o	blender::asset_system::AssetRepresentation::is_online_only() const	bin/blender,bin/tests/blender_test
+interface_context_menu.cc.o	blender::ed::asset::can_mark_single_from_context(blender::bContext const*)	bin/blender,bin/tests/blender_test
+interface_context_menu.cc.o	blender::ed::asset::operator_asset_reference_props_is_set(blender::PointerRNA&)	bin/blender,bin/tests/blender_test
+interface_draw.cc.o	blender::BKE_tracking_sample_pattern(int, int, blender::ImBuf const*, blender::MovieTrackingTrack const*, blender::MovieTrackingMarker const*, bool, bool, int, int, float*)	bin/blender,bin/tests/blender_test
+interface_handlers.cc.o	blender::BKE_animsys_eval_context_construct(blender::Depsgraph*, float)	bin/blender,bin/tests/blender_test
+interface_handlers.cc.o	blender::BKE_brush_color_set(blender::Paint*, blender::Brush*, blender::VecBase<float, 3> const&)	bin/blender,bin/tests/blender_test
+interface_handlers.cc.o	blender::BKE_brush_tag_unsaved_changes(blender::Brush*)	bin/blender,bin/tests/blender_test
+interface_handlers.cc.o	blender::BKE_palette_color_remove(blender::Palette*, blender::PaletteColor*)	bin/blender,bin/tests/blender_test
+interface_handlers.cc.o	blender::BKE_tracking_marker_ensure(blender::MovieTrackingTrack*, int)	bin/blender,bin/tests/blender_test
+interface_handlers.cc.o	blender::bke::paint::invalidate_cursor_overlay(blender::Scene&, blender::CurveMapping*)	bin/blender,bin/tests/blender_test
+interface_icons.cc.o	blender::ED_preview_icon_job(blender::bContext const*, blender::PreviewImage*, blender::ID*, blender::eIconSizes, bool)	bin/blender,bin/tests/blender_test
+interface_icons.cc.o	blender::ED_preview_icon_render(blender::bContext const*, blender::Scene*, blender::PreviewImage*, blender::ID*, blender::eIconSizes)	bin/blender,bin/tests/blender_test
+interface_icons.cc.o	blender::ED_preview_id_render_is_supported(blender::ID const*, char const**)	bin/blender,bin/tests/blender_test
+interface_icons.cc.o	blender::ED_preview_use_image_size(blender::PreviewImage const*, blender::eIconSizes)	bin/blender,bin/tests/blender_test
+interface_icons.cc.o	blender::draw_keyframe_shape(float, float, float, bool, blender::eBezTriple_KeyframeType, blender::eKeyframeShapeDrawOpts, float, blender::KeyframeShaderBindings const*, short, short)	bin/blender,bin/tests/blender_test
+interface_icons.cc.o	blender::ed::space_node::node_draw_nodesocket(blender::rctf const*, float const*, float const*, float, int, float)	bin/blender,bin/tests/blender_test
+interface_icons.cc.o	blender::ed::space_node::std_node_socket_colors_get(int, float*)	bin/blender,bin/tests/blender_test
+interface_ops.cc.o	blender::ANIM_copy_as_driver(blender::ID*, char const*, char const*)	bin/blender,bin/tests/blender_test
+interface_ops.cc.o	blender::BKE_animdata_ensure_id(blender::ID*)	bin/blender,bin/tests/blender_test
+interface_ops.cc.o	blender::BKE_fcurve_copy(blender::FCurve const*)	bin/blender,bin/tests/blender_test
+interface_ops.cc.o	blender::BKE_fcurve_find(blender::ListBaseT<blender::FCurve>*, char const*, int)	bin/blender,bin/tests/blender_test
+interface_ops.cc.o	blender::BKE_fcurve_find_by_rna(blender::PointerRNA*, blender::PropertyRNA*, int, blender::AnimData**, blender::bAction**, bool*, bool*)	bin/blender,bin/tests/blender_test
+interface_ops.cc.o	blender::BKE_fcurve_free(blender::FCurve*)	bin/blender,bin/tests/blender_test
+interface_ops.cc.o	blender::BKE_object_material_assign(blender::Main*, blender::Object*, blender::Material*, short, int)	bin/blender,bin/tests/blender_test
+interface_ops.cc.o	blender::BKE_pose_ensure_bone_indices(blender::Object const&)	bin/blender,bin/tests/blender_test
+interface_ops.cc.o	blender::ED_imapaint_bucket_fill(blender::bContext*, float const*, blender::wmOperator*, int const*)	bin/blender,bin/tests/blender_test
+interface_ops.cc.o	blender::FCurve::rna_path_set(blender::StringRef)	bin/blender,bin/tests/blender_test
+interface_ops.cc.o	blender::bPoseChannel::bone_get(blender::Object&)	bin/blender,bin/tests/blender_test
+interface_ops.cc.o	blender::nodes::socket_type_supports_attributes(blender::eNodeSocketDatatype)	bin/blender,bin/tests/blender_test
+interface_region_tooltip.cc.o	blender::BKE_vfont_is_builtin(blender::VFont const*)	bin/blender,bin/tests/blender_test
+interface_region_tooltip.cc.o	blender::asset_system::essentials_directory_path()	bin/blender,bin/tests/blender_test
+interface_template_node_inputs.cc.o	typeinfo for blender::nodes::SocketDeclaration	bin/blender,bin/tests/blender_test
+interface_widgets.cc.o	blender::ed::space_node::node_draw_nodesocket(blender::rctf const*, float const*, float const*, float, int, float)	bin/blender,bin/tests/blender_test
+interface_widgets.cc.o	blender::ed::space_node::node_socket_draw(blender::bNodeSocket*, blender::rcti const*, float const*, float)	bin/blender,bin/tests/blender_test
+key.cc.o	blender::BKE_animdata_fix_paths(blender::ID&, blender::StringRef, blender::StringRef, blender::StringRef, bool, blender::Main&)	bin/blender,bin/tests/blender_test
+key.cc.o	blender::outside_lattice(blender::Lattice*)	bin/blender,bin/tests/blender_test
+layer.cc.o	blender::BKE_animdata_fix_paths(blender::ID&, blender::StringRef, blender::StringRef, blender::StringRef, bool, blender::Main&)	bin/blender,bin/tests/blender_test
+layer.cc.o	blender::RE_engine_update_render_passes(blender::RenderEngine*, blender::Scene*, blender::ViewLayer*, void (*)(void*, blender::Scene*, blender::ViewLayer*, char const*, int, char const*, blender::eNodeSocketDatatype), void*)	bin/blender,bin/tests/blender_test
+lib_id.cc.o	blender::BKE_animdata_copy_in_lib(blender::Main*, std::optional<blender::Library*>, blender::AnimData*, int)	bin/blender,bin/tests/blender_test
+lib_id.cc.o	blender::BKE_pose_rebuild(blender::Main*, blender::Object*, blender::bArmature*, bool)	bin/blender,bin/tests/blender_test
+lib_id.cc.o	blender::bke::animdata::action_slots_user_cache_invalidate(blender::Main&)	bin/blender,bin/tests/blender_test
+lib_override.cc.o	blender::BKE_animadata_fcurve_find_by_rna_path(blender::AnimData*, char const*, int, blender::bAction**, bool*)	bin/blender,bin/tests/blender_test
+lib_override.cc.o	blender::BKE_animdata_liboverride_post_process(blender::ID*)	bin/blender,bin/tests/blender_test
+lib_override.cc.o	blender::BKE_pose_clear_pointers(blender::bPose*)	bin/blender,bin/tests/blender_test
+lib_override.cc.o	blender::BKE_pose_ensure(blender::Main*, blender::Object*, blender::bArmature*, bool)	bin/blender,bin/tests/blender_test
+lib_override.cc.o	blender::bArmature::collections_span()	bin/blender,bin/tests/blender_test
+lib_query.cc.o	blender::BKE_animdata_foreach_id(blender::AnimData*, blender::LibraryForeachIDData*)	bin/blender,bin/tests/blender_test
+lib_remap.cc.o	blender::BKE_curve_type_test(blender::Object*, bool)	bin/blender,bin/tests/blender_test
+lib_remap.cc.o	blender::BKE_mball_is_basis(blender::Object const*)	bin/blender,bin/tests/blender_test
+lib_remap.cc.o	blender::BKE_mball_is_basis_for(blender::Object const*, blender::Object const*)	bin/blender,bin/tests/blender_test
+lib_remap.cc.o	blender::BKE_pose_clear_pointers(blender::bPose*)	bin/blender,bin/tests/blender_test
+mesh_convert.cc.o	blender::BKE_curve_add(blender::Main*, char const*, blender::ObjectType)	bin/blender,bin/tests/blender_test
+mesh_convert.cc.o	blender::BKE_id_materials_copy(blender::Main*, blender::ID*, blender::ID*)	bin/blender,bin/tests/blender_test
+mesh_convert.cc.o	blender::BKE_pointcloud_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+mesh_convert.cc.o	blender::PointCloud::attributes() const	bin/blender,bin/tests/blender_test
+mesh_convert.cc.o	blender::PointCloud::attributes_for_write()	bin/blender,bin/tests/blender_test
+mesh_convert.cc.o	blender::bke::curve_to_wire_mesh(blender::bke::CurvesGeometry const&, blender::bke::AttributeFilter const&)	bin/blender,bin/tests/blender_test
+mesh_data_update.cc.o	blender::BKE_sculptsession_update_after_eval(blender::Depsgraph*, blender::Object*)	bin/blender,bin/tests/blender_test
+multires.cc.o	blender::BKE_paint_grid_paint_mask(blender::GridPaintMask const*, unsigned int, unsigned int, unsigned int)	bin/blender,bin/tests/blender_test
+node.cc.o	blender::BKE_animdata_fix_paths_remove(blender::ID*, char const*)	bin/blender,bin/tests/blender_test
+node.cc.o	blender::bke::node_supports_active_flag(blender::bNode const&, int)	bin/blender,bin/tests/blender_test
+node.cc.o	blender::node_add_socket_from_template(blender::bNodeTree*, blender::bNode*, blender::bke::bNodeSocketTemplate*, blender::eNodeSocketInOut)	bin/blender,bin/tests/blender_test
+node.cc.o	blender::node_verify_sockets(blender::Main*, blender::bNodeTree*, blender::bNode*, bool)	bin/blender,bin/tests/blender_test
+node.cc.o	blender::nodes::build_node_declaration(blender::bke::bNodeType const&, blender::nodes::NodeDeclaration&, blender::bNodeTree const*, blender::bNode const*)	bin/blender,bin/tests/blender_test
+node.cc.o	blender::nodes::update_node_declaration_and_sockets(blender::bNodeTree&, blender::bNode&, blender::Main*)	bin/blender,bin/tests/blender_test
+node.cc.o	blender::ntreeShaderEndExecTree(blender::bNodeTreeExec*)	bin/blender,bin/tests/blender_test
+node.cc.o	blender::ntreeTexEndExecTree(blender::bNodeTreeExec*)	bin/blender,bin/tests/blender_test
+node.cc.o	blender::register_nodes()	bin/blender,bin/tests/blender_test
+node_runtime.cc.o	blender::nodes::ensure_geometry_nodes_lazy_function_graph(blender::bNodeTree const&)	bin/blender,bin/tests/blender_test
+node_runtime.cc.o	blender::nodes::socket_usage_inference::infer_all_sockets_usage(blender::bNodeTree const&)	bin/blender,bin/tests/blender_test
+node_socket_value.cc.o	blender::nodes::Bundle::copy() const	bin/blender,bin/tests/blender_test
+node_socket_value.cc.o	blender::nodes::Bundle::count_memory(blender::memory_counter::MemoryCounter&) const	bin/blender,bin/tests/blender_test
+node_socket_value.cc.o	blender::nodes::Bundle::ensure_owns_direct_data()	bin/blender,bin/tests/blender_test
+node_socket_value.cc.o	blender::nodes::Bundle::owns_direct_data() const	bin/blender,bin/tests/blender_test
+node_tree_interface.cc.o	blender::nodes::socket_type_supports_default_input_type(blender::bke::bNodeSocketType const&, blender::NodeDefaultInputType)	bin/blender,bin/tests/blender_test
+node_tree_interface.cc.o	blender::nodes::socket_type_supports_fields(blender::eNodeSocketDatatype)	bin/blender,bin/tests/blender_test
+node_tree_interface.cc.o	blender::nodes::socket_type_supports_grids(blender::eNodeSocketDatatype)	bin/blender,bin/tests/blender_test
+node_tree_interface.cc.o	typeinfo for blender::nodes::SocketDeclaration	bin/blender,bin/tests/blender_test
+node_tree_interface.cc.o	typeinfo for blender::nodes::decl::Menu	bin/blender,bin/tests/blender_test
+node_tree_reference_lifetimes.cc.o	blender::nodes::socket_type_supports_fields(blender::eNodeSocketDatatype)	bin/blender,bin/tests/blender_test
+node_tree_structure_type_inferencing.cc.o	blender::nodes::default_input_type_is_field(blender::NodeDefaultInputType)	bin/blender,bin/tests/blender_test
+node_tree_structure_type_inferencing.cc.o	blender::nodes::socket_type_supports_fields(blender::eNodeSocketDatatype)	bin/blender,bin/tests/blender_test
+node_tree_structure_type_inferencing.cc.o	blender::nodes::socket_type_supports_grids(blender::eNodeSocketDatatype)	bin/blender,bin/tests/blender_test
+node_tree_update.cc.o	blender::MOD_nodes_update_interface(blender::Main&, blender::Object*, blender::NodesModifierData*)	bin/blender,bin/tests/blender_test
+node_tree_update.cc.o	blender::nodes::create_geometry_nodes_rna_for_modifier(blender::bNodeTree const&)	bin/blender,bin/tests/blender_test
+node_tree_update.cc.o	blender::nodes::gather_eval_dependencies_with_cache(blender::bNodeTree const&)	bin/blender,bin/tests/blender_test
+node_tree_update.cc.o	blender::nodes::gizmos::is_builtin_gizmo_node(blender::bNode const&)	bin/blender,bin/tests/blender_test
+node_tree_update.cc.o	blender::nodes::gizmos::update_tree_gizmo_propagation(blender::bNodeTree&)	bin/blender,bin/tests/blender_test
+node_tree_update.cc.o	blender::nodes::node_can_sync_cache_clear(blender::Main&)	bin/blender,bin/tests/blender_test
+node_tree_update.cc.o	blender::nodes::update_node_declaration_and_sockets(blender::bNodeTree&, blender::bNode&, blender::Main*)	bin/blender,bin/tests/blender_test
+node_tree_update.cc.o	blender::ntreeTexCheckCyclics(blender::bNodeTree*)	bin/blender,bin/tests/blender_test
+node_tree_update.cc.o	typeinfo for blender::nodes::SocketDeclaration	bin/blender,bin/tests/blender_test
+node_tree_update.cc.o	typeinfo for blender::nodes::decl::Menu	bin/blender,bin/tests/blender_test
+obj_export_nurbs.cc.o	blender::bke::CurvesGeometry::cyclic() const	bin/blender,bin/tests/blender_test
+obj_export_nurbs.cc.o	blender::bke::CurvesGeometry::nurbs_knots_modes() const	bin/blender,bin/tests/blender_test
+obj_export_nurbs.cc.o	blender::bke::CurvesGeometry::nurbs_orders() const	bin/blender,bin/tests/blender_test
+obj_export_nurbs.cc.o	blender::bke::CurvesGeometry::positions() const	bin/blender,bin/tests/blender_test
+obj_export_nurbs.cc.o	blender::bke::curves::nurbs::calculate_knots(int, blender::KnotsMode, signed char, bool, blender::MutableSpan<float>)	bin/blender,bin/tests/blender_test
+obj_export_nurbs.cc.o	blender::bke::curves::nurbs::calculate_multiplicity_sequence(blender::Span<float>)	bin/blender,bin/tests/blender_test
+obj_export_nurbs.cc.o	blender::bke::knots_mode_from_legacy(short)	bin/blender,bin/tests/blender_test
+obj_import_mesh.cc.o	blender::BKE_material_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+obj_import_mesh.cc.o	blender::BKE_object_material_assign_single_obdata(blender::Main*, blender::Object*, blender::Material*, short)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_animdata_drivers_remove_for_rna_struct(blender::ID&, blender::StructRNA&, void*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_animdata_id_is_animated(blender::ID const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_animsys_eval_context_construct(blender::Depsgraph*, float)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_animsys_evaluate_animdata(blender::ID*, blender::AnimData*, blender::AnimationEvalContext const*, blender::eAnimData_Recalc, bool)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_armature_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_armature_min_max(blender::Object const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_curve_add(blender::Main*, char const*, blender::ObjectType)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_curve_bevelList_free(blender::ListBaseT<blender::BevList>*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_curve_minmax(blender::Curve const*, bool)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_curve_new_from_object(blender::Object*, blender::Depsgraph*, bool)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_curve_nurbs_get(blender::Curve*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_curve_texspace_ensure(blender::Curve*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_curve_type_test(blender::Object*, bool)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_curves_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_grease_pencil_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_lattice_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_lattice_minmax(blender::Lattice const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_lattice_transform(blender::Lattice*, float const (*) [4], bool)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_light_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_lightprobe_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_mball_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_nurbList_free(blender::ListBaseT<blender::Nurb>*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_nurbList_index_get_co(blender::ListBaseT<blender::Nurb>*, int, float*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_nurbList_verts_count_without_handles(blender::ListBaseT<blender::Nurb> const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_particlesystem_id_loop(blender::ParticleSystem*, void (*)(blender::ParticleSystem*, blender::ID**, void*, blender::LibraryForeachIDCallbackFlag), void*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_pointcloud_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_pose_channel_find_name(blender::bPose const*, char const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_pose_channels_hash_ensure(blender::bPose*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_pose_check_uids_unique_and_report(blender::bPose const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_pose_copy_data_ex(blender::bPose**, blender::bPose const*, int, bool)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_pose_free_ex(blender::bPose*, bool)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_pose_rebuild(blender::Main*, blender::Object*, blender::bArmature*, bool)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_pose_tag_recalc(blender::Main*, blender::bPose*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_pose_update_constraint_flags(blender::Object&)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_pose_where_is(blender::Depsgraph*, blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_ptcache_copy_list(blender::ListBaseT<blender::PointCache>*, blender::ListBaseT<blender::PointCache> const*, int)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_ptcache_id_from_particles(blender::PTCacheID*, blender::Object*, blender::ParticleSystem*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_ptcache_ids_from_object(blender::ListBaseT<blender::PTCacheID>*, blender::Object*, blender::Scene*, int)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_ptcache_path(blender::PTCacheID*, char*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_speaker_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_volume_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_volume_min_max(blender::Volume const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::BKE_where_on_path(blender::Object const*, float, float*, float*, float*, float*, float*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::FCurve::rna_path() const	bin/blender,bin/tests/blender_test
+object.cc.o	blender::GreasePencil::bounds_min_max_eval(bool) const	bin/blender,bin/tests/blender_test
+object.cc.o	blender::GreasePencil::get_drawing_at(blender::bke::greasepencil::Layer const&, int)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::GreasePencil::layers() const	bin/blender,bin/tests/blender_test
+object.cc.o	blender::PointCloud::bounds_min_max(bool) const	bin/blender,bin/tests/blender_test
+object.cc.o	blender::PointCloud::positions() const	bin/blender,bin/tests/blender_test
+object.cc.o	blender::SculptSession::SculptSession()	bin/blender,bin/tests/blender_test
+object.cc.o	blender::animrig::fcurves_for_assigned_action(blender::AnimData*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::bPoseChannel::bone_get(blender::Object const&) const	bin/blender,bin/tests/blender_test
+object.cc.o	blender::bke::CurvesGeometry::bounds_min_max(bool) const	bin/blender,bin/tests/blender_test
+object.cc.o	blender::bke::CurvesGeometry::evaluated_positions() const	bin/blender,bin/tests/blender_test
+object.cc.o	blender::bke::greasepencil::Drawing::strokes() const	bin/blender,bin/tests/blender_test
+object.cc.o	blender::bke::greasepencil::Layer::to_world_space(blender::Object const&) const	bin/blender,bin/tests/blender_test
+object.cc.o	blender::bke::greasepencil::TreeNode::parent_group() const	bin/blender,bin/tests/blender_test
+object.cc.o	blender::object_copy_particle_system(blender::Main*, blender::Scene const*, blender::Object*, blender::ParticleSystem const*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::psys_copy_particles(blender::ParticleSystem*, blender::ParticleSystem*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::psys_free(blender::Object*, blender::ParticleSystem*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::psys_free_path_cache(blender::ParticleSystem*, blender::PTCacheEdit*)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::sbCopy(blender::SoftBody*, int)	bin/blender,bin/tests/blender_test
+object.cc.o	blender::sbFree(blender::Object*)	bin/blender,bin/tests/blender_test
+object_add.cc.o	blender::BKE_id_material_len_p(blender::ID*)	bin/blender,bin/tests/blender_test
+object_deform.cc.o	blender::BKE_pose_channel_find_name(blender::bPose const*, char const*)	bin/blender,bin/tests/blender_test
+object_deform.cc.o	blender::BKE_pose_ensure_bone_indices(blender::Object const&)	bin/blender,bin/tests/blender_test
+object_deform.cc.o	blender::bPoseChannel::bone_get(blender::bArmature&)	bin/blender,bin/tests/blender_test
+object_deform.cc.o	blender::bke::greasepencil::clear_vertex_groups(blender::GreasePencil&)	bin/blender,bin/tests/blender_test
+object_deform.cc.o	blender::bke::greasepencil::validate_drawing_vertex_groups(blender::GreasePencil&)	bin/blender,bin/tests/blender_test
+object_dupli.cc.o	blender::BKE_vfont_to_curve_ex(blender::Object*, blender::Curve const&, blender::eEditFontMode, blender::ListBaseT<blender::Nurb>*, char32_t const**, int*, bool*, blender::CharTrans**, float*)	bin/blender,bin/tests/blender_test
+object_dupli.cc.o	blender::nodes::eval_log::NodesEvalLog::find_viewer_node_log_for_path(blender::ViewerPath const&)	bin/blender,bin/tests/blender_test
+object_dupli.cc.o	blender::nodes::eval_log::ViewerNodeLog::main_geometry() const	bin/blender,bin/tests/blender_test
+object_dupli.cc.o	blender::psys_check_enabled(blender::Object*, blender::ParticleSystem*, bool)	bin/blender,bin/tests/blender_test
+object_dupli.cc.o	blender::psys_find_group_weights(blender::ParticleSettings*)	bin/blender,bin/tests/blender_test
+object_dupli.cc.o	blender::psys_get_child_size(blender::ParticleSystem*, blender::ChildParticle*, float, float*)	bin/blender,bin/tests/blender_test
+object_dupli.cc.o	blender::psys_get_dupli_path_transform(blender::ParticleSimulationData*, blender::ParticleData*, blender::ChildParticle*, blender::ParticleCacheKey*, float (*) [4], float*)	bin/blender,bin/tests/blender_test
+object_dupli.cc.o	blender::psys_get_dupli_texture(blender::ParticleSystem*, blender::ParticleSettings*, blender::ParticleSystemModifierData*, blender::ParticleData*, blender::ChildParticle*, float*, float*)	bin/blender,bin/tests/blender_test
+object_dupli.cc.o	blender::psys_get_modifier(blender::Object*, blender::ParticleSystem*)	bin/blender,bin/tests/blender_test
+object_dupli.cc.o	blender::psys_get_particle_state(blender::ParticleSimulationData*, int, blender::ParticleKey*, bool)	bin/blender,bin/tests/blender_test
+object_dupli.cc.o	blender::psys_sim_data_free(blender::ParticleSimulationData*)	bin/blender,bin/tests/blender_test
+object_dupli.cc.o	blender::psys_sim_data_init(blender::ParticleSimulationData*)	bin/blender,bin/tests/blender_test
+object_modifier.cc.o	blender::BKE_animdata_drivers_remove_for_rna_struct(blender::ID&, blender::StructRNA&, void*)	bin/blender,bin/tests/blender_test
+object_modifier.cc.o	blender::BKE_sculpt_mask_layers_ensure(blender::Depsgraph*, blender::Main*, blender::Object*, blender::MultiresModifierData*)	bin/blender,bin/tests/blender_test
+object_modifier.cc.o	blender::ED_mesh_deform_bind_callback(blender::Object*, blender::MeshDeformModifierData*, blender::Mesh*, float*, int, float (*) [4])	bin/blender,bin/tests/blender_test
+object_multires_modifier.cc.o	blender::BKE_sculpt_mask_layers_ensure(blender::Depsgraph*, blender::Main*, blender::Object*, blender::MultiresModifierData*)	bin/blender,bin/tests/blender_test
+object_multires_modifier.cc.o	blender::ed::sculpt_paint::undo::push_multires_mesh_begin(blender::bContext*, char const*)	bin/blender,bin/tests/blender_test
+object_multires_modifier.cc.o	blender::ed::sculpt_paint::undo::push_multires_mesh_end(blender::bContext*, char const*)	bin/blender,bin/tests/blender_test
+object_relations.cc.o	blender::BKE_light_linking_copy_blocker_collection(blender::Main*, blender::Object&, blender::Object const&)	bin/blender,bin/tests/blender_test
+object_relations.cc.o	blender::BKE_light_linking_copy_receiver_collection(blender::Main*, blender::Object&, blender::Object const&)	bin/blender,bin/tests/blender_test
+object_relations.cc.o	blender::BKE_object_material_assign(blender::Main*, blender::Object*, blender::Material*, short, int)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_curve_batch_cache_dirty_tag(blender::Curve*, int)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_curves_batch_cache_dirty_tag(blender::Curves*, int)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_curves_data_update(blender::Depsgraph*, blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_grease_pencil_batch_cache_dirty_tag(blender::GreasePencil*, int)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_lattice_batch_cache_dirty_tag(blender::Lattice*, int)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_lattice_modifiers_calc(blender::Depsgraph*, blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_mball_data_update(blender::Depsgraph*, blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_object_eval_grease_pencil(blender::Depsgraph*, blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_particle_batch_cache_dirty_tag(blender::ParticleSystem*, int)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_pointcloud_batch_cache_dirty_tag(blender::PointCloud*, int)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_pointcloud_data_update(blender::Depsgraph*, blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_pose_where_is(blender::Depsgraph*, blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_volume_batch_cache_dirty_tag(blender::Volume*, int)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::BKE_volume_data_update(blender::Depsgraph*, blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::particle_system_update(blender::Depsgraph*, blender::Scene*, blender::Object*, blender::ParticleSystem*, bool)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::psys_check_enabled(blender::Object*, blender::ParticleSystem*, bool)	bin/blender,bin/tests/blender_test
+object_update.cc.o	blender::psys_free(blender::Object*, blender::ParticleSystem*)	bin/blender,bin/tests/blender_test
+object_vgroup.cc.o	blender::BKE_lattice_active_point_get(blender::Lattice*)	bin/blender,bin/tests/blender_test
+object_vgroup.cc.o	blender::BKE_lattice_index_from_uvw(blender::Lattice const*, int, int, int)	bin/blender,bin/tests/blender_test
+object_vgroup.cc.o	blender::ED_grease_pencil_edit_selection_domain_get(blender::ToolSettings const*)	bin/blender,bin/tests/blender_test
+object_vgroup.cc.o	blender::GreasePencil::get_active_layer()	bin/blender,bin/tests/blender_test
+object_vgroup.cc.o	blender::GreasePencil::get_editable_drawing_at(blender::bke::greasepencil::Layer const&, int)	bin/blender,bin/tests/blender_test
+object_vgroup.cc.o	blender::bke::CurvesGeometry::deform_verts() const	bin/blender,bin/tests/blender_test
+object_vgroup.cc.o	blender::bke::CurvesGeometry::deform_verts_for_write()	bin/blender,bin/tests/blender_test
+object_vgroup.cc.o	blender::bke::greasepencil::Drawing::strokes_for_write()	bin/blender,bin/tests/blender_test
+object_vgroup.cc.o	blender::ed::curves::ensure_selection_attribute(blender::bke::CurvesGeometry&, blender::bke::AttrDomain, blender::bke::AttrType, blender::StringRef)	bin/blender,bin/tests/blender_test
+object_vgroup.cc.o	blender::ed::greasepencil::retrieve_editable_drawings(blender::Scene const&, blender::GreasePencil&)	bin/blender,bin/tests/blender_test
+object_visual_geometry_to_objects.cc.o	blender::BKE_id_material_array_p(blender::ID*)	bin/blender,bin/tests/blender_test
+object_visual_geometry_to_objects.cc.o	blender::BKE_id_material_len_p(blender::ID*)	bin/blender,bin/tests/blender_test
+object_visual_geometry_to_objects.cc.o	blender::BKE_id_material_used_eval(blender::ID const&)	bin/blender,bin/tests/blender_test
+object_visual_geometry_to_objects.cc.o	blender::BKE_object_material_get_eval(blender::Object const&, blender::ID const&, short)	bin/blender,bin/tests/blender_test
+outliner_dragdrop.cc.o	blender::BKE_object_material_assign(blender::Main*, blender::Object*, blender::Material*, short, int)	bin/blender,bin/tests/blender_test
+outliner_draw.cc.o	blender::ANIM_armature_bonecoll_name_set(blender::Main&, blender::bArmature*, blender::BoneCollection*, char const*)	bin/blender,bin/tests/blender_test
+outliner_draw.cc.o	blender::ED_armature_bone_rename(blender::Main*, blender::bArmature*, char const*, char const*)	bin/blender,bin/tests/blender_test
+outliner_draw.cc.o	blender::ED_armature_ebone_is_child_recursive(blender::EditBone*, blender::EditBone*)	bin/blender,bin/tests/blender_test
+outliner_draw.cc.o	blender::animrig::pose_bone_descendent_iterator(blender::Object&, blender::bPoseChannel&, blender::FunctionRef<void (blender::bPoseChannel&)>)	bin/blender,bin/tests/blender_test
+outliner_draw.cc.o	blender::bPoseChannel::bone_get(blender::Object&)	bin/blender,bin/tests/blender_test
+outliner_draw.cc.o	blender::psys_get_current(blender::Object*)	bin/blender,bin/tests/blender_test
+outliner_edit.cc.o	blender::ANIM_add_driver(blender::ReportList*, blender::ID*, char const*, int, short, blender::eDriver_Types)	bin/blender,bin/tests/blender_test
+outliner_edit.cc.o	blender::ANIM_remove_driver(blender::ID*, char const*, int)	bin/blender,bin/tests/blender_test
+outliner_edit.cc.o	blender::BKE_keyingset_add(blender::ListBaseT<blender::KeyingSet>*, char const*, char const*, blender::eKS_Settings, blender::eInsertKeyFlags)	bin/blender,bin/tests/blender_test
+outliner_edit.cc.o	blender::BKE_keyingset_add_path(blender::KeyingSet*, blender::ID*, char const*, char const*, int, blender::eKSP_Settings, blender::eKSP_Grouping)	bin/blender,bin/tests/blender_test
+outliner_edit.cc.o	blender::BKE_keyingset_find_path(blender::KeyingSet*, blender::ID*, char const*, char const*, int, int)	bin/blender,bin/tests/blender_test
+outliner_edit.cc.o	blender::BKE_keyingset_free_path(blender::KeyingSet*, blender::KS_Path*)	bin/blender,bin/tests/blender_test
+outliner_select.cc.o	blender::ANIM_armature_bonecoll_active_set(blender::bArmature*, blender::BoneCollection*)	bin/blender,bin/tests/blender_test
+outliner_select.cc.o	blender::ANIM_bonecoll_is_visible_editbone(blender::bArmature const*, blender::EditBone const*)	bin/blender,bin/tests/blender_test
+outliner_select.cc.o	blender::ED_armature_ebone_is_child_recursive(blender::EditBone*, blender::EditBone*)	bin/blender,bin/tests/blender_test
+outliner_select.cc.o	blender::ED_armature_ebone_select_set(blender::EditBone*, bool)	bin/blender,bin/tests/blender_test
+outliner_select.cc.o	blender::ED_armature_edit_deselect_all_multi_ex(blender::Span<blender::Base*>)	bin/blender,bin/tests/blender_test
+outliner_select.cc.o	blender::bPoseChannel::bone_get(blender::Object&)	bin/blender,bin/tests/blender_test
+outliner_select.cc.o	blender::psys_get_current(blender::Object*)	bin/blender,bin/tests/blender_test
+outliner_sync.cc.o	blender::ANIM_bonecoll_is_visible_editbone(blender::bArmature const*, blender::EditBone const*)	bin/blender,bin/tests/blender_test
+outliner_sync.cc.o	blender::BKE_pose_ensure_bone_indices(blender::Object const&)	bin/blender,bin/tests/blender_test
+outliner_sync.cc.o	blender::ED_armature_ebone_select_set(blender::EditBone*, bool)	bin/blender,bin/tests/blender_test
+outliner_sync.cc.o	blender::bPoseChannel::bone_get(blender::bArmature const&) const	bin/blender,bin/tests/blender_test
+outliner_tools.cc.o	blender::BKE_animdata_set_action(blender::ReportList*, blender::ID*, blender::bAction*)	bin/blender,bin/tests/blender_test
+outliner_tools.cc.o	blender::BKE_fcurves_free(blender::ListBaseT<blender::FCurve>*)	bin/blender,bin/tests/blender_test
+packedFile.cc.o	blender::BKE_sound_load(blender::Main*, blender::bSound*)	bin/blender,bin/tests/blender_test
+packedFile.cc.o	blender::BKE_vfont_is_builtin(blender::VFont const*)	bin/blender,bin/tests/blender_test
+packedFile.cc.o	blender::BKE_volume_unload(blender::Volume*)	bin/blender,bin/tests/blender_test
+packedFile.cc.o	blender::asset_system::essentials_directory_path()	bin/blender,bin/tests/blender_test
+pbvh.cc.o	blender::BKE_paint_is_grid_face_hidden(blender::bits::BoundedBitSpan, int, int, int)	bin/blender,bin/tests/blender_test
+pose_backup.cc.o	blender::BKE_pose_channel_find_name(blender::bPose const*, char const*)	bin/blender,bin/tests/blender_test
+pose_backup.cc.o	blender::animrig::get_best_pose_slot_for_id(blender::ID const&, blender::animrig::Action&)	bin/blender,bin/tests/blender_test
+pose_backup.cc.o	blender::bke::BKE_action_find_fcurves_with_bones(blender::bAction*, int, blender::FunctionRef<void (blender::FCurve*, char const*)>)	bin/blender,bin/tests/blender_test
+pose_backup.cc.o	blender::bke::BKE_pose_channel_find_selected_names[abi:cxx11](blender::Object const*)	bin/blender,bin/tests/blender_test
+preferences.cc.o	blender::AS_asset_library_resolve_path[abi:cxx11](blender::StringRef)	bin/blender,bin/tests/blender_test
+readfile.cc.o	blender::bke::nla::foreach_strip_adt(blender::AnimData const&, blender::FunctionRef<bool (blender::NlaStrip*)>)	bin/blender,bin/tests/blender_test
+rna_ID_gen.cc.o	blender::BKE_animdata_ensure_id(blender::ID*)	bin/blender,bin/tests/blender_test
+rna_ID_gen.cc.o	blender::BKE_id_material_append(blender::Main*, blender::ID*, blender::Material*)	bin/blender,bin/tests/blender_test
+rna_ID_gen.cc.o	blender::BKE_id_material_assign(blender::Main*, blender::ID*, blender::Material*, short)	bin/blender,bin/tests/blender_test
+rna_ID_gen.cc.o	blender::BKE_id_material_clear(blender::Main*, blender::ID*)	bin/blender,bin/tests/blender_test
+rna_ID_gen.cc.o	blender::BKE_id_material_len_p(blender::ID*)	bin/blender,bin/tests/blender_test
+rna_ID_gen.cc.o	blender::BKE_id_material_pop(blender::Main*, blender::ID*, int)	bin/blender,bin/tests/blender_test
+rna_ID_gen.cc.o	blender::BKE_vfont_is_builtin(blender::VFont const*)	bin/blender,bin/tests/blender_test
+rna_ID_gen.cc.o	blender::ed::asset::clear_id(blender::ID*)	bin/blender,bin/tests/blender_test
+rna_ID_gen.cc.o	blender::ed::asset::copy_to_id(blender::AssetMetaData const*, blender::ID*)	bin/blender,bin/tests/blender_test
+rna_ID_gen.cc.o	blender::ed::asset::generate_preview(blender::bContext const*, blender::ID*)	bin/blender,bin/tests/blender_test
+rna_ID_gen.cc.o	blender::ed::asset::mark_id(blender::ID*)	bin/blender,bin/tests/blender_test
+rna_access.cc.o	blender::BKE_fcurve_find_by_rna(blender::PointerRNA*, blender::PropertyRNA*, int, blender::AnimData**, blender::bAction**, bool*, bool*)	bin/blender,bin/tests/blender_test
+rna_access_compare_override.cc.o	blender::BKE_pose_ensure(blender::Main*, blender::Object*, blender::bArmature*, bool)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::ANIM_animdata_filter(blender::bAnimContext*, blender::ListBaseT<blender::bAnimListElem>*, blender::eAnimFilter_Flags, void*, blender::eAnimCont_Types)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::ANIM_animdata_freelist(blender::ListBaseT<blender::bAnimListElem>*)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::ANIM_animdata_get_context(blender::bContext const*, blender::bAnimContext*)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::BKE_action_flip_with_pose(blender::bAction*, blender::Span<blender::Object*>)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::BKE_fcurve_copy(blender::FCurve const*)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::BKE_free_time_marker(blender::TimeMarker&, bool)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::FCurve::rna_path() const	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::FCurve::rna_path_parsed() const	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::FCurve::rna_path_set(blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::get_frame_range() const	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::get_frame_range_of_keys(bool) const	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::is_empty() const	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::layer_add(std::optional<blender::StringRefNull>)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::layer_remove(blender::animrig::Layer&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::layers()	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::slot_active_get()	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::slot_active_set(int)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::slot_add_for_id_type(blender::ID_Type)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::slot_display_name_define(blender::animrig::Slot&, blender::StringRefNull)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::slot_display_name_set(blender::Main&, blender::animrig::Slot&, blender::StringRefNull)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::slot_for_handle(int)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::slot_identifier_define(blender::animrig::Slot&, blender::StringRefNull)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::slot_identifier_propagate(blender::Main&, blender::animrig::Slot const&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::slot_idtype_define(blender::animrig::Slot&, blender::ID_Type)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::slot_remove(blender::animrig::Slot&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Action::slots()	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Channelbag::channel_group_create(blender::StringRefNull)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Channelbag::channel_group_remove(blender::bActionGroup&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Channelbag::channel_groups()	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Channelbag::fcurve_append(blender::FCurve&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Channelbag::fcurve_create_unique(blender::Main*, blender::animrig::FCurveDescriptor const&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Channelbag::fcurve_ensure(blender::Main*, blender::animrig::FCurveDescriptor const&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Channelbag::fcurve_find(blender::animrig::FCurveDescriptor const&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Channelbag::fcurve_remove(blender::FCurve&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Channelbag::fcurves()	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Channelbag::fcurves_clear()	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Layer::strip(long)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Layer::strip_add(blender::animrig::Action&, blender::animrig::Strip::Type)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Layer::strip_remove(blender::animrig::Action&, blender::animrig::Strip&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Layer::strips()	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Layer::strips() const	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Slot::identifier_without_prefix() const	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Slot::idtype_string[abi:cxx11]() const	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::Slot::users(blender::Main&) const	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::StripKeyframeData const& blender::animrig::Strip::data<blender::animrig::StripKeyframeData>(blender::animrig::Action const&) const	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::StripKeyframeData& blender::animrig::Strip::data<blender::animrig::StripKeyframeData>(blender::animrig::Action&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::StripKeyframeData::channelbag_for_slot(blender::animrig::Slot const&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::StripKeyframeData::channelbag_for_slot_add(blender::animrig::Slot const&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::StripKeyframeData::channelbag_for_slot_ensure(blender::animrig::Slot const&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::StripKeyframeData::channelbag_remove(blender::animrig::Channelbag&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::StripKeyframeData::channelbags()	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::StripKeyframeData::find_channelbag_index(blender::animrig::Channelbag const&) const	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::StripKeyframeData::keyframe_insert(blender::Main*, blender::animrig::Slot const&, blender::animrig::FCurveDescriptor const&, blender::VecBase<float, 2>, blender::animrig::KeyframeSettings const&, blender::eInsertKeyFlags, std::optional<blender::VecBase<float, 2> >)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::action_deselect_keys(blender::animrig::Action&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::action_fcurve_ensure(blender::Main*, blender::bAction&, blender::ID&, blender::animrig::FCurveDescriptor const&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::duplicate_slot(blender::animrig::Action&, blender::animrig::Slot const&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::get_action(blender::ID&)	bin/blender,bin/tests/blender_test
+rna_action_gen.cc.o	blender::animrig::get_keyframe_settings(bool)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::ANIM_id_update(blender::Main*, blender::ID*)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_animdata_fix_paths(blender::ID&, blender::StringRef, blender::StringRef, blender::StringRef, bool, blender::Main&)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_fcurve_copy(blender::FCurve const*)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_fcurve_find(blender::ListBaseT<blender::FCurve>*, char const*, int)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_fcurve_free(blender::FCurve*)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_keyingset_add_path(blender::KeyingSet*, blender::ID*, char const*, char const*, int, blender::eKSP_Settings, blender::eKSP_Grouping)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_keyingset_free_path(blender::KeyingSet*, blender::KS_Path*)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_nla_tweakedit_remap(blender::AnimData*, float, blender::eNlaTime_ConvertModes)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_nla_tweakmode_enter(blender::OwnedAnimData)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_nla_tweakmode_exit(blender::OwnedAnimData)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_nlatrack_copy(blender::Main*, blender::NlaTrack*, bool, int)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_nlatrack_find_active(blender::ListBaseT<blender::NlaTrack>*)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_nlatrack_new_after(blender::ListBaseT<blender::NlaTrack>*, blender::NlaTrack*, bool)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_nlatrack_new_tail(blender::ListBaseT<blender::NlaTrack>*, bool)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_nlatrack_remove_and_free(blender::ListBaseT<blender::NlaTrack>*, blender::NlaTrack*, bool)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::BKE_nlatrack_set_active(blender::ListBaseT<blender::NlaTrack>*, blender::NlaTrack*)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::animrig::Action::slot_for_handle(int)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::animrig::Action::slots()	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::animrig::Slot::is_suitable_for(blender::ID const&) const	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::animrig::Slot::users_invalidate(blender::Main&)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::animrig::assign_tmpaction(blender::bAction*, blender::OwnedAnimData)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::animrig::generic_assign_action_slot(blender::animrig::Slot*, blender::ID&, blender::bAction*&, int&, char*)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::animrig::generic_assign_action_slot_handle(int, blender::ID&, blender::bAction*&, int&, char*)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::animrig::keyingset_info_find_name(char const*)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::animrig::keyingset_info_register(blender::KeyingSetInfo*)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::animrig::keyingset_info_unregister(blender::Main*, blender::KeyingSetInfo*)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::animrig::legacy::channel_groups_for_assigned_slot(blender::AnimData*)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::animrig::validate_keyingset(blender::bContext*, blender::Vector<blender::PointerRNA, 4l, blender::GuardedAllocator>*, blender::KeyingSet*)	bin/blender,bin/tests/blender_test
+rna_animation_gen.cc.o	blender::verify_driver_fcurve(blender::ID*, char const*, int, blender::eDriverFCurveCreationMode)	bin/blender,bin/tests/blender_test
+rna_annotations_gen.cc.o	blender::BKE_animdata_fix_paths(blender::ID&, blender::StringRef, blender::StringRef, blender::StringRef, bool, blender::Main&)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_active_index_set(blender::bArmature*, int)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_active_name_set(blender::bArmature*, char const*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_active_set(blender::bArmature*, blender::BoneCollection*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_assign(blender::BoneCollection*, blender::Bone*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_assign_editbone(blender::BoneCollection*, blender::EditBone*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_insert_copy_after(blender::bArmature*, blender::bArmature const*, blender::BoneCollection const*, blender::BoneCollection const*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_is_editable(blender::bArmature const*, blender::BoneCollection const*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_is_expanded_set(blender::BoneCollection*, bool)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_is_visible_effectively(blender::bArmature const*, blender::BoneCollection const*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_is_visible_set(blender::bArmature*, blender::BoneCollection*, bool)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_move_to_index(blender::bArmature*, int, int)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_name_set(blender::Main&, blender::bArmature*, blender::BoneCollection*, char const*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_new(blender::bArmature*, char const*, int)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_remove(blender::bArmature*, blender::BoneCollection*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_solo_set(blender::bArmature*, blender::BoneCollection*, bool)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_unassign(blender::BoneCollection*, blender::Bone*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_unassign_all(blender::Bone*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ANIM_armature_bonecoll_unassign_editbone(blender::BoneCollection*, blender::EditBone*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::BKE_armature_find_bone_name(blender::bArmature*, char const*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::BKE_bone_parent_transform_apply(blender::BoneParentTransform const*, float const (*) [4], float (*) [4])	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::BKE_bone_parent_transform_calc_from_matrices(int, int, float const (*) [4], float const (*) [4], float const (*) [4], blender::BoneParentTransform*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::BKE_bone_parent_transform_invert(blender::BoneParentTransform*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::BKE_pchan_rebuild_bbone_handles(blender::bPose*, blender::bke::PChanBoneT<blender::bPoseChannel, blender::Bone>)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::BKE_pose_channel_find_name(blender::bPose const*, char const*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ED_armature_bone_rename(blender::Main*, blender::bArmature*, char const*, char const*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ED_armature_ebone_add(blender::bArmature*, char const*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ED_armature_ebone_from_mat4(blender::EditBone*, float const (*) [4])	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ED_armature_ebone_remove(blender::bArmature*, blender::EditBone*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ED_armature_ebone_roll_to_vector(blender::EditBone const*, float const*, bool)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ED_armature_ebone_to_mat4(blender::EditBone*, float (*) [4])	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ED_armature_ebone_transform_mirror_update(blender::bArmature*, blender::EditBone*, bool)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::ED_armature_transform(blender::bArmature*, float const (*) [4], bool)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::animrig::armature_bonecoll_child_number_find(blender::bArmature const*, blender::BoneCollection const*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::animrig::armature_bonecoll_child_number_set(blender::bArmature*, blender::BoneCollection*, int)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::animrig::armature_bonecoll_find_index(blender::bArmature const*, blender::BoneCollection const*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::animrig::armature_bonecoll_find_parent_index(blender::bArmature const*, int)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::animrig::armature_bonecoll_is_descendant_of(blender::bArmature const*, int, int)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::animrig::armature_bonecoll_move_to_parent(blender::bArmature*, int, int, int, int)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::bPoseChannel::bone_get(blender::Object&)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::distfactor_to_bone(blender::VecBase<float, 3> const&, blender::VecBase<float, 3> const&, blender::VecBase<float, 3> const&, float, float, float)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::mat3_to_vec_roll(float const (*) [3], float*, float*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::mat3_vec_to_roll(float const (*) [3], float const*, float*)	bin/blender,bin/tests/blender_test
+rna_armature_gen.cc.o	blender::vec_roll_to_mat3(float const*, float, float (*) [3])	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::AssetLibrary::is_read_only() const	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::AssetLibrary::library_type() const	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::AssetLibrary::refresh_catalog_simplename(blender::AssetMetaData*)	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::AssetRepresentation::full_library_path[abi:cxx11]() const	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::AssetRepresentation::full_path[abi:cxx11]() const	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::AssetRepresentation::get_id_type() const	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::AssetRepresentation::get_metadata() const	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::AssetRepresentation::get_name() const	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::AssetRepresentation::is_local_id() const	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::AssetRepresentation::is_online_only() const	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::AssetRepresentation::local_id() const	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::AssetRepresentation::owner_asset_library() const	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::online_essentials_cache_directory_path()	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::asset_system::online_essentials_url()	bin/blender,bin/tests/blender_test
+rna_asset_gen.cc.o	blender::ed::asset::library_reference_to_rna_enum_itemf(bool, bool, bool, bool)	bin/blender,bin/tests/blender_test
+rna_attribute_gen.cc.o	blender::GreasePencil::drawings()	bin/blender,bin/tests/blender_test
+rna_attribute_gen.cc.o	blender::PointCloud::tag_positions_changed()	bin/blender,bin/tests/blender_test
+rna_attribute_gen.cc.o	blender::PointCloud::tag_radii_changed()	bin/blender,bin/tests/blender_test
+rna_attribute_gen.cc.o	blender::bke::CurvesGeometry::tag_topology_changed()	bin/blender,bin/tests/blender_test
+rna_attribute_gen.cc.o	blender::bke::greasepencil::Drawing::tag_topology_changed()	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::BKE_brush_color_sync_legacy(blender::Brush*)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::BKE_brush_scale_size(int*, float, float)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::BKE_brush_scale_unprojected_size(float*, int, int)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::BKE_brush_tag_unsaved_changes(blender::Brush*)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::BKE_grease_pencil_brush_material_set(blender::Brush*, blender::Material*)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_accumulate(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_auto_smooth(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_auto_smooth_pressure(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_color(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_dyntopo(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_gravity(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_hardness(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_hardness_pressure(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_height(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_inverted_direction(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_jitter(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_normal_radius(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_normal_weight(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_persistence(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_pinch_factor(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_plane_depth(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_plane_height(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_plane_offset(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_rake_factor(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_random_texture_angle(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_sculpt_plane(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_secondary_cursor_color(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_size_pressure(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_smooth_stroke(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_space_attenuation(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_strength_pressure(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_tilt(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_tip_roundness(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::brush::supports_topology_rake(blender::Brush const&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::paint::invalidate_overlay_all(blender::Scene&)	bin/blender,bin/tests/blender_test
+rna_brush_gen.cc.o	blender::bke::paint::invalidate_overlay_tex(blender::Scene&, blender::Tex const*)	bin/blender,bin/tests/blender_test
+rna_camera_gen.cc.o	blender::RE_engine_create(blender::RenderEngineType*)	bin/blender,bin/tests/blender_test
+rna_camera_gen.cc.o	blender::RE_engine_free(blender::RenderEngine*)	bin/blender,bin/tests/blender_test
+rna_color_gen.cc.o	blender::BKE_linestyle_modifier_list_color_ramps(blender::FreestyleLineStyle*, blender::ListBaseT<blender::LinkData>*)	bin/blender,bin/tests/blender_test
+rna_color_gen.cc.o	blender::BKE_linestyle_path_to_color_ramp[abi:cxx11](blender::FreestyleLineStyle*, blender::ColorBand const*)	bin/blender,bin/tests/blender_test
+rna_constraint_gen.cc.o	blender::BKE_animdata_fix_paths(blender::ID&, blender::StringRef, blender::StringRef, blender::StringRef, bool, blender::Main&)	bin/blender,bin/tests/blender_test
+rna_constraint_gen.cc.o	blender::animrig::Action::slot(long)	bin/blender,bin/tests/blender_test
+rna_constraint_gen.cc.o	blender::animrig::Action::slots()	bin/blender,bin/tests/blender_test
+rna_constraint_gen.cc.o	blender::animrig::Slot::is_suitable_for(blender::ID const&) const	bin/blender,bin/tests/blender_test
+rna_constraint_gen.cc.o	blender::animrig::generic_assign_action(blender::ID&, blender::bAction*, blender::bAction*&, int&, char*)	bin/blender,bin/tests/blender_test
+rna_constraint_gen.cc.o	blender::animrig::generic_assign_action_slot(blender::animrig::Slot*, blender::ID&, blender::bAction*&, int&, char*)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_curve_batch_cache_dirty_tag(blender::Curve*, int)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_curve_dimension_update(blender::Curve*)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_curve_material_index_validate(blender::Curve*)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_curve_nurbs_get(blender::Curve*)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_curve_texspace_calc(blender::Curve*)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_curve_texspace_ensure(blender::Curve*)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_curve_transform(blender::Curve*, float const (*) [4], bool, bool)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_nurbList_free(blender::ListBaseT<blender::Nurb>*)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_nurb_bezierPoints_add(blender::Nurb*, int)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_nurb_calc_length(blender::Nurb const*, int)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_nurb_free(blender::Nurb*)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_nurb_handles_calc(blender::Nurb*)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_nurb_knot_calc_u(blender::Nurb*)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_nurb_knot_calc_v(blender::Nurb*)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_nurb_order_clamp_u(blender::Nurb*)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_nurb_order_clamp_v(blender::Nurb*)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_nurb_points_add(blender::Nurb*, int)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_nurb_type_convert(blender::Nurb*, blender::eNurbType, bool, char const**)	bin/blender,bin/tests/blender_test
+rna_curve_gen.cc.o	blender::BKE_nurb_valid_message(int, short, short, short, bool, int, blender::MutableSpan<char>)	bin/blender,bin/tests/blender_test
+rna_curves_gen.cc.o	blender::bke::CurvesGeometry::attributes() const	bin/blender,bin/tests/blender_test
+rna_curves_gen.cc.o	blender::bke::CurvesGeometry::attributes_for_write()	bin/blender,bin/tests/blender_test
+rna_curves_gen.cc.o	blender::bke::CurvesGeometry::fill_curve_types(blender::index_mask::IndexMask const&, blender::CurveType)	bin/blender,bin/tests/blender_test
+rna_curves_gen.cc.o	blender::bke::CurvesGeometry::offsets_for_write()	bin/blender,bin/tests/blender_test
+rna_curves_gen.cc.o	blender::bke::CurvesGeometry::positions() const	bin/blender,bin/tests/blender_test
+rna_curves_gen.cc.o	blender::bke::CurvesGeometry::positions_for_write()	bin/blender,bin/tests/blender_test
+rna_curves_gen.cc.o	blender::bke::CurvesGeometry::remove_curves(blender::index_mask::IndexMask const&, blender::bke::AttributeFilter const&)	bin/blender,bin/tests/blender_test
+rna_curves_gen.cc.o	blender::bke::CurvesGeometry::tag_topology_changed()	bin/blender,bin/tests/blender_test
+rna_curves_gen.cc.o	blender::ed::curves::add_curves(blender::bke::CurvesGeometry&, blender::Span<int>)	bin/blender,bin/tests/blender_test
+rna_curves_gen.cc.o	blender::ed::curves::point_normals_array_create(blender::Curves const*)	bin/blender,bin/tests/blender_test
+rna_curves_gen.cc.o	blender::ed::curves::reorder_curves(blender::bke::CurvesGeometry&, blender::Span<int>)	bin/blender,bin/tests/blender_test
+rna_curves_gen.cc.o	blender::ed::curves::resize_curves(blender::bke::CurvesGeometry&, blender::index_mask::IndexMask const&, blender::Span<int>)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::BKE_driver_has_simple_expression(blender::ChannelDriver*)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::BKE_driver_invalidate_expression(blender::ChannelDriver*, bool, bool)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::BKE_fcurve_bezt_binarysearch_index(blender::BezTriple const*, float, int, bool*)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::BKE_fcurve_calc_range(blender::FCurve const*, float*, float*, bool)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::BKE_fcurve_deduplicate_keys(blender::FCurve*)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::BKE_fcurve_delete_key(blender::FCurve*, int)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::BKE_fcurve_delete_keys_all(blender::FCurve&)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::BKE_fcurve_handles_recalc(blender::FCurve&)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::BKE_fcurve_is_empty(blender::FCurve const*)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::BKE_fmodifier_name_set(blender::FModifier*, char const*)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::ED_keyframes_add(blender::FCurve*, int)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::FCurve::rna_path() const	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::FCurve::rna_path_set(blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::animrig::Action::layers()	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::animrig::Channelbag::fcurve_assign_to_channel_group(blender::FCurve&, blender::bActionGroup&)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::animrig::Channelbag::fcurves()	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::animrig::Channelbag::fcurves() const	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::animrig::Layer::strips()	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::animrig::StripKeyframeData& blender::animrig::Strip::data<blender::animrig::StripKeyframeData>(blender::animrig::Action&)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::animrig::StripKeyframeData::channelbags()	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::animrig::bake_fcurve(blender::FCurve*, blender::VecBase<int, 2>, float, blender::animrig::BakeCurveRemove)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::animrig::get_keyframe_settings(bool)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::animrig::insert_vert_fcurve(blender::FCurve*, blender::VecBase<float, 2>, blender::animrig::KeyframeSettings const&, blender::eInsertKeyFlags)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::driver_add_new_variable(blender::ChannelDriver*)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::driver_change_variable_type(blender::DriverVar*, blender::eDriverVar_Types)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::driver_free_variable_ex(blender::ChannelDriver*, blender::DriverVar*)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::driver_variable_name_validate(blender::DriverVar*)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::driver_variable_unique_name(blender::DriverVar*)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::evaluate_fcurve(blender::FCurve const*, float)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::fcurve_samples_to_keyframes(blender::FCurve*, int, int)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::fcurve_samplingcb_evalcurve(blender::FCurve*, void*, float)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::fcurve_store_samples(blender::FCurve*, void*, int, int, float (*)(blender::FCurve*, void*, float))	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::sort_time_fcurve(blender::FCurve&)	bin/blender,bin/tests/blender_test
+rna_fcurve_gen.cc.o	blender::update_autoflags_fcurve(blender::FCurve*, blender::bContext*, blender::ReportList*, blender::PointerRNA*)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::add_layer(blender::StringRef, bool)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::add_layer(blender::bke::greasepencil::LayerGroup&, blender::StringRef, bool)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::add_layer_group(blender::bke::greasepencil::LayerGroup&, blender::StringRef, bool)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::attributes() const	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::attributes_for_write()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::autolock_inactive_layers()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::find_node_by_name(blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::get_active_group()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::get_active_layer()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::get_drawing_at(blender::bke::greasepencil::Layer const&, int)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::get_drawing_at(blender::bke::greasepencil::Layer const&, int) const	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::get_layer_index(blender::bke::greasepencil::Layer const&) const	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::insert_duplicate_frame(blender::bke::greasepencil::Layer&, int, int, bool)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::insert_frame(blender::bke::greasepencil::Layer&, int, int, blender::eBezTriple_KeyframeType)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::layer_groups() const	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::layer_groups_for_write()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::layers() const	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::layers_for_write()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::move_node_bottom(blender::bke::greasepencil::TreeNode&)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::move_node_down(blender::bke::greasepencil::TreeNode&, int)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::move_node_into(blender::bke::greasepencil::TreeNode&, blender::bke::greasepencil::LayerGroup&)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::move_node_top(blender::bke::greasepencil::TreeNode&)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::move_node_up(blender::bke::greasepencil::TreeNode&, int)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::remove_frames(blender::bke::greasepencil::Layer&, blender::Span<int>)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::remove_group(blender::bke::greasepencil::LayerGroup&, bool)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::remove_layer(blender::bke::greasepencil::Layer&)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::rename_node(blender::Main&, blender::bke::greasepencil::TreeNode&, blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::set_active_layer(blender::bke::greasepencil::Layer*)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::GreasePencil::set_active_node(blender::bke::greasepencil::TreeNode*)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::CurvesGeometry::curve_types_for_write()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::CurvesGeometry::deform_verts_for_write()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::CurvesGeometry::offsets_for_write()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::CurvesGeometry::update_curve_types()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::Drawing::Drawing()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::Drawing::operator=(blender::bke::greasepencil::Drawing const&)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::Drawing::operator=(blender::bke::greasepencil::Drawing&&)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::Drawing::strokes_for_write()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::Drawing::tag_positions_changed()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::Drawing::tag_topology_changed()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::Drawing::~Drawing()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::Layer::frame_at(int)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::Layer::frames() const	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::Layer::local_transform() const	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::Layer::parent_bone_name() const	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::Layer::parent_inverse() const	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::Layer::sorted_keys() const	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::LayerGroup::num_direct_nodes() const	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::LayerGroup::set_expanded(bool)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::LayerMask::LayerMask(blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::LayerMask::~LayerMask()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::TreeNode::as_group()	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::bke::greasepencil::ensure_vertex_group(blender::StringRef, blender::ListBaseT<blender::bDeformGroup>&)	bin/blender,bin/tests/blender_test
+rna_grease_pencil_gen.cc.o	blender::ed::greasepencil::grease_pencil_layer_parent_set(blender::bke::greasepencil::Layer&, blender::Object*, blender::StringRefNull, bool)	bin/blender,bin/tests/blender_test
+rna_lattice_gen.cc.o	blender::BKE_lattice_batch_cache_dirty_tag(blender::Lattice*, int)	bin/blender,bin/tests/blender_test
+rna_lattice_gen.cc.o	blender::BKE_lattice_index_to_uvw(blender::Lattice const*, int, int*, int*, int*)	bin/blender,bin/tests/blender_test
+rna_lattice_gen.cc.o	blender::BKE_lattice_params_copy(blender::Lattice*, blender::Lattice const*)	bin/blender,bin/tests/blender_test
+rna_lattice_gen.cc.o	blender::BKE_lattice_resize(blender::Lattice*, int, int, int, blender::Object*)	bin/blender,bin/tests/blender_test
+rna_lattice_gen.cc.o	blender::BKE_lattice_transform(blender::Lattice*, float const (*) [4], bool)	bin/blender,bin/tests/blender_test
+rna_lattice_gen.cc.o	blender::outside_lattice(blender::Lattice*)	bin/blender,bin/tests/blender_test
+rna_layer_gen.cc.o	blender::RE_engine_create(blender::RenderEngineType*)	bin/blender,bin/tests/blender_test
+rna_layer_gen.cc.o	blender::RE_engine_free(blender::RenderEngine*)	bin/blender,bin/tests/blender_test
+rna_light_gen.cc.o	blender::BKE_light_area(blender::Light const&, blender::MatBase<float, 4, 4, 16> const&)	bin/blender,bin/tests/blender_test
+rna_linestyle_gen.cc.o	blender::BKE_linestyle_alpha_modifier_add(blender::FreestyleLineStyle*, char const*, blender::eLineStyleModifier_Type)	bin/blender,bin/tests/blender_test
+rna_linestyle_gen.cc.o	blender::BKE_linestyle_alpha_modifier_remove(blender::FreestyleLineStyle*, blender::LineStyleModifier*)	bin/blender,bin/tests/blender_test
+rna_linestyle_gen.cc.o	blender::BKE_linestyle_color_modifier_add(blender::FreestyleLineStyle*, char const*, blender::eLineStyleModifier_Type)	bin/blender,bin/tests/blender_test
+rna_linestyle_gen.cc.o	blender::BKE_linestyle_color_modifier_remove(blender::FreestyleLineStyle*, blender::LineStyleModifier*)	bin/blender,bin/tests/blender_test
+rna_linestyle_gen.cc.o	blender::BKE_linestyle_default_shader(blender::bContext const*, blender::FreestyleLineStyle*)	bin/blender,bin/tests/blender_test
+rna_linestyle_gen.cc.o	blender::BKE_linestyle_geometry_modifier_add(blender::FreestyleLineStyle*, char const*, blender::eLineStyleModifier_Type)	bin/blender,bin/tests/blender_test
+rna_linestyle_gen.cc.o	blender::BKE_linestyle_geometry_modifier_remove(blender::FreestyleLineStyle*, blender::LineStyleModifier*)	bin/blender,bin/tests/blender_test
+rna_linestyle_gen.cc.o	blender::BKE_linestyle_thickness_modifier_add(blender::FreestyleLineStyle*, char const*, blender::eLineStyleModifier_Type)	bin/blender,bin/tests/blender_test
+rna_linestyle_gen.cc.o	blender::BKE_linestyle_thickness_modifier_remove(blender::FreestyleLineStyle*, blender::LineStyleModifier*)	bin/blender,bin/tests/blender_test
+rna_linestyle_gen.cc.o	blender::give_current_linestyle_texture(blender::FreestyleLineStyle*)	bin/blender,bin/tests/blender_test
+rna_linestyle_gen.cc.o	blender::set_current_linestyle_texture(blender::FreestyleLineStyle*, blender::Tex*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_action_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_armature_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_brush_init_gpencil_settings(blender::Brush*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_curve_add(blender::Main*, char const*, blender::ObjectType)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_curves_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_gpencil_material_attr_init(blender::Material*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_grease_pencil_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_lattice_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_light_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_lightprobe_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_lightprobe_type_set(blender::LightProbe*, blender::eLightProbeType)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_linestyle_new(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_mask_new(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_material_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_mball_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_palette_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_particlesettings_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_pointcloud_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_sound_new_file(blender::Main*, char const*, short)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_sound_new_file_exists(blender::Main*, char const*, short)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_speaker_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_texture_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_texture_type_set(blender::Tex*, blender::eTex_Type)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_vfont_load(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_vfont_load_exists(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_volume_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::BKE_world_add(blender::Main*, char const*)	bin/blender,bin/tests/blender_test
+rna_main_gen.cc.o	blender::nodes::node_tree_shader_default(blender::bContext const*, blender::Main*, blender::ID*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_calc_handle_point(blender::MaskSpline*, blender::MaskSplinePoint*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_calc_handle_point_auto(blender::MaskSpline*, blender::MaskSplinePoint*, bool)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_coord_from_movieclip(blender::MovieClip*, blender::MovieClipUser*, float*, float const*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_layer_active(blender::Mask*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_layer_active_set(blender::Mask*, blender::MaskLayer*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_layer_free_list(blender::ListBaseT<blender::MaskLayer>*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_layer_new(blender::Mask*, char const*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_layer_remove(blender::Mask*, blender::MaskLayer*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_layer_rename(blender::Main&, blender::Mask*, blender::MaskLayer*, char const*, char const*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_layer_shape_changed_add(blender::MaskLayer*, int, bool, bool)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_layer_shape_changed_remove(blender::MaskLayer*, int, int)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_layer_shape_spline_to_index(blender::MaskLayer*, blender::MaskSpline*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_parent_init(blender::MaskParent*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_point_select_set_handle(blender::MaskSplinePoint*, blender::eMaskWhichHandle, bool)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_spline_add(blender::MaskLayer*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_mask_spline_remove(blender::MaskLayer*, blender::MaskSpline*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_tracking_marker_get(blender::MovieTrackingTrack*, int)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_tracking_object_find_plane_track_with_name(blender::MovieTrackingObject*, char const*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_tracking_object_find_track_with_name(blender::MovieTrackingObject*, char const*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_tracking_object_get_named(blender::MovieTracking*, char const*)	bin/blender,bin/tests/blender_test
+rna_mask_gen.cc.o	blender::BKE_tracking_plane_marker_get(blender::MovieTrackingPlaneTrack*, int)	bin/blender,bin/tests/blender_test
+rna_material_gen.cc.o	blender::BKE_texpaint_slot_material_find_node(blender::Material*, short)	bin/blender,bin/tests/blender_test
+rna_material_gen.cc.o	blender::BKE_texture_mtex_add_id(blender::ID*, int)	bin/blender,bin/tests/blender_test
+rna_material_gen.cc.o	blender::ED_space_image_sync(blender::Main*, blender::Image*, bool)	bin/blender,bin/tests/blender_test
+rna_material_gen.cc.o	blender::give_active_mtex(blender::ID*, blender::MTex***, short*)	bin/blender,bin/tests/blender_test
+rna_meta_gen.cc.o	blender::BKE_mball_element_add(blender::MetaBall*, int)	bin/blender,bin/tests/blender_test
+rna_meta_gen.cc.o	blender::BKE_mball_properties_copy(blender::Main*, blender::MetaBall*)	bin/blender,bin/tests/blender_test
+rna_meta_gen.cc.o	blender::BKE_mball_transform(blender::MetaBall*, float const (*) [4], bool)	bin/blender,bin/tests/blender_test
+rna_modifier_gen.cc.o	blender::BKE_animdata_fix_paths(blender::ID&, blender::StringRef, blender::StringRef, blender::StringRef, bool, blender::Main&)	bin/blender,bin/tests/blender_test
+rna_modifier_gen.cc.o	blender::BKE_object_material_index_get(blender::Object*, blender::Material const*)	bin/blender,bin/tests/blender_test
+rna_modifier_gen.cc.o	blender::GreasePencilDashModifierData::segments() const	bin/blender,bin/tests/blender_test
+rna_modifier_gen.cc.o	blender::GreasePencilTimeModifierData::segments() const	bin/blender,bin/tests/blender_test
+rna_modifier_gen.cc.o	blender::MOD_nodes_update_interface(blender::Main&, blender::Object*, blender::NodesModifierData*)	bin/blender,bin/tests/blender_test
+rna_modifier_gen.cc.o	blender::NodesModifierData::find_bake(int)	bin/blender,bin/tests/blender_test
+rna_modifier_gen.cc.o	blender::NodesModifierUsageInferenceCache::ensure(blender::Object const&, blender::NodesModifierData const&)	bin/blender,bin/tests/blender_test
+rna_modifier_gen.cc.o	blender::nodes::eval_log::NodeTreeLog::ensure_node_warnings(blender::NodesModifierData const&)	bin/blender,bin/tests/blender_test
+rna_modifier_gen.cc.o	blender::nodes::eval_log::NodesEvalLog::get_tree_log(blender::ComputeContextHash const&)	bin/blender,bin/tests/blender_test
+rna_modifier_gen.cc.o	blender::nodes_modifier_packed_bake_copy(blender::NodesModifierBake&, blender::NodesModifierBake const&)	bin/blender,bin/tests/blender_test
+rna_modifier_gen.cc.o	blender::nodes_modifier_packed_bake_free(blender::NodesModifierPackedBake*)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::ANIM_id_update(blender::Main*, blender::ID*)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_fcurve_find(blender::ListBaseT<blender::FCurve>*, char const*, int)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nla_add_soundstrip(blender::Main*, blender::Scene*, blender::Speaker*)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nla_clip_length_get_nonzero(blender::NlaStrip const*)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nla_validate_state(blender::AnimData*)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nlameta_flush_transforms(blender::NlaStrip*)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nlastrip_compute_frame_from_previous_strip(blender::NlaStrip*)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nlastrip_compute_frame_to_next_strip(blender::NlaStrip*)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nlastrip_free(blender::NlaStrip*, bool)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nlastrip_new(blender::bAction*, blender::ID&)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nlastrip_recalculate_blend(blender::NlaStrip*)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nlastrip_recalculate_bounds(blender::NlaStrip*)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nlastrip_remove_and_free(blender::ListBaseT<blender::NlaStrip>*, blender::NlaStrip*, bool)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nlastrip_validate_fcurves(blender::NlaStrip*)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nlastrip_validate_name(blender::AnimData*, blender::NlaStrip*)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::BKE_nlastrips_add_strip(blender::ListBaseT<blender::NlaStrip>*, blender::NlaStrip*)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::animrig::nla::assign_action(blender::NlaStrip&, blender::animrig::Action&, blender::ID&)	bin/blender,bin/tests/blender_test
+rna_nla_gen.cc.o	blender::animrig::nla::unassign_action(blender::NlaStrip&, blender::ID&)	bin/blender,bin/tests/blender_test
+rna_node_socket_gen.cc.o	blender::ED_init_custom_node_socket_type(blender::bke::bNodeSocketType*)	bin/blender,bin/tests/blender_test
+rna_node_socket_gen.cc.o	blender::ed::space_node::node_socket_get_description(blender::bNodeSocket const*)	bin/blender,bin/tests/blender_test
+rna_node_socket_gen.cc.o	blender::ed::space_node::node_socket_get_label(blender::bNodeSocket const*, char const*)	bin/blender,bin/tests/blender_test
+rna_node_socket_gen.cc.o	typeinfo for blender::nodes::SocketDeclaration	bin/blender,bin/tests/blender_test
+rna_node_socket_gen.cc.o	typeinfo for blender::nodes::decl::String	bin/blender,bin/tests/blender_test
+rna_node_tree_interface_gen.cc.o	blender::nodes::node_tree_type_supports_default_input_type(blender::eNodeTree_Type, blender::NodeDefaultInputType)	bin/blender,bin/tests/blender_test
+rna_node_tree_interface_gen.cc.o	blender::nodes::socket_type_supports_default_input_type(blender::bke::bNodeSocketType const&, blender::NodeDefaultInputType)	bin/blender,bin/tests/blender_test
+rna_node_tree_interface_gen.cc.o	blender::nodes::socket_type_supports_fields(blender::eNodeSocketDatatype)	bin/blender,bin/tests/blender_test
+rna_node_tree_interface_gen.cc.o	blender::nodes::socket_type_supports_grids(blender::eNodeSocketDatatype)	bin/blender,bin/tests/blender_test
+rna_nodes_function_gen.cc.o	blender::ED_node_type_draw_color(char const*, float*)	bin/blender,bin/tests/blender_test
+rna_nodes_function_gen.cc.o	blender::nodes::socket_items::variable_name_validate[abi:cxx11](blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_nodes_geometry_gen.cc.o	blender::ED_node_type_draw_color(char const*, float*)	bin/blender,bin/tests/blender_test
+rna_nodes_geometry_gen.cc.o	blender::nodes::BakeItemsAccessor::item_srna	bin/blender,bin/tests/blender_test
+rna_nodes_geometry_gen.cc.o	blender::nodes::CaptureAttributeItemsAccessor::item_srna	bin/blender,bin/tests/blender_test
+rna_nodes_geometry_gen.cc.o	blender::nodes::ClosureToListItemsAccessor::item_srna	bin/blender,bin/tests/blender_test
+rna_nodes_geometry_gen.cc.o	blender::nodes::FieldToGridItemsAccessor::item_srna	bin/blender,bin/tests/blender_test
+rna_nodes_geometry_gen.cc.o	blender::nodes::FieldToListItemsAccessor::item_srna	bin/blender,bin/tests/blender_test
+rna_nodes_geometry_gen.cc.o	blender::nodes::GeoViewerItemsAccessor::item_srna	bin/blender,bin/tests/blender_test
+rna_nodes_geometry_gen.cc.o	blender::nodes::MenuSwitchItemsAccessor::item_srna	bin/blender,bin/tests/blender_test
+rna_nodes_geometry_gen.cc.o	blender::nodes::RasterizePointsItemsAccessor::item_srna	bin/blender,bin/tests/blender_test
+rna_nodes_geometry_gen.cc.o	blender::nodes::RepeatItemsAccessor::item_srna	bin/blender,bin/tests/blender_test
+rna_nodes_geometry_gen.cc.o	blender::nodes::SimulationItemsAccessor::item_srna	bin/blender,bin/tests/blender_test
+rna_nodes_geometry_gen.cc.o	blender::nodes::socket_type_supports_fields(blender::eNodeSocketDatatype)	bin/blender,bin/tests/blender_test
+rna_nodes_geometry_gen.cc.o	blender::nodes::socket_type_supports_grids(blender::eNodeSocketDatatype)	bin/blender,bin/tests/blender_test
+rna_nodes_shader_gen.cc.o	blender::ED_node_type_draw_color(char const*, float*)	bin/blender,bin/tests/blender_test
+rna_nodes_shader_gen.cc.o	blender::RE_engine_create(blender::RenderEngineType*)	bin/blender,bin/tests/blender_test
+rna_nodes_shader_gen.cc.o	blender::RE_engine_free(blender::RenderEngine*)	bin/blender,bin/tests/blender_test
+rna_nodes_shader_gen.cc.o	blender::nodes::RaycastSampleAttributeItemsAccessor::item_srna	bin/blender,bin/tests/blender_test
+rna_nodetree_gen.cc.o	blender::BKE_animdata_fix_paths(blender::ID&, blender::StringRef, blender::StringRef, blender::StringRef, bool, blender::Main&)	bin/blender,bin/tests/blender_test
+rna_nodetree_gen.cc.o	blender::ED_init_custom_node_type(blender::bke::bNodeType*)	bin/blender,bin/tests/blender_test
+rna_nodetree_gen.cc.o	blender::ED_node_type_draw_color(char const*, float*)	bin/blender,bin/tests/blender_test
+rna_nodetree_gen.cc.o	blender::bke::node_group_poll(blender::bNodeTree const*, blender::bNodeTree const*, char const**)	bin/blender,bin/tests/blender_test
+rna_nodetree_gen.cc.o	blender::node_group_ui_class(blender::bNode const*)	bin/blender,bin/tests/blender_test
+rna_nodetree_gen.cc.o	blender::nodes::CombineBundleItemsAccessor::validate_name[abi:cxx11](blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_nodetree_gen.cc.o	blender::ntreeShaderOutputNode(blender::bNodeTree*, int)	bin/blender,bin/tests/blender_test
+rna_nodetree_gen.cc.o	blender::ntreeTexCheckCyclics(blender::bNodeTree*)	bin/blender,bin/tests/blender_test
+rna_nodetree_gen.cc.o	blender::register_node_type_geo_custom_group(blender::bke::bNodeType*)	bin/blender,bin/tests/blender_test
+rna_nodetree_gen.cc.o	blender::register_node_type_sh_custom_group(blender::bke::bNodeType*)	bin/blender,bin/tests/blender_test
+rna_object_force_gen.cc.o	blender::BKE_ptcache_disk_cache_rename(blender::PTCacheID*, char const*, char const*)	bin/blender,bin/tests/blender_test
+rna_object_force_gen.cc.o	blender::BKE_ptcache_id_find(blender::Object*, blender::Scene*, blender::PointCache*)	bin/blender,bin/tests/blender_test
+rna_object_force_gen.cc.o	blender::BKE_ptcache_ids_from_object(blender::ListBaseT<blender::PTCacheID>*, blender::Object*, blender::Scene*, int)	bin/blender,bin/tests/blender_test
+rna_object_force_gen.cc.o	blender::BKE_ptcache_load_external(blender::PTCacheID*)	bin/blender,bin/tests/blender_test
+rna_object_force_gen.cc.o	blender::BKE_ptcache_toggle_disk_cache(blender::PTCacheID*)	bin/blender,bin/tests/blender_test
+rna_object_force_gen.cc.o	blender::BKE_ptcache_update_info(blender::PTCacheID*)	bin/blender,bin/tests/blender_test
+rna_object_gen.cc.o	blender::BKE_curve_type_test(blender::Object*, bool)	bin/blender,bin/tests/blender_test
+rna_object_gen.cc.o	blender::BKE_object_material_assign(blender::Main*, blender::Object*, blender::Material*, short, int)	bin/blender,bin/tests/blender_test
+rna_object_gen.cc.o	blender::BKE_object_sculpt_use_dyntopo(blender::Object const*)	bin/blender,bin/tests/blender_test
+rna_object_gen.cc.o	blender::BKE_pose_rebuild(blender::Main*, blender::Object*, blender::bArmature*, bool)	bin/blender,bin/tests/blender_test
+rna_object_gen.cc.o	blender::ED_curve_editnurb_load(blender::Main*, blender::Object*)	bin/blender,bin/tests/blender_test
+rna_object_gen.cc.o	blender::ED_curve_editnurb_make(blender::Object*)	bin/blender,bin/tests/blender_test
+rna_object_gen.cc.o	blender::convert_to_rotation_mode(blender::bContext&, blender::ed::AnimTransformable&, blender::eRotationModes, bool)	bin/blender,bin/tests/blender_test
+rna_object_gen.cc.o	blender::ed::AnimTransformable::AnimTransformable(blender::Object&)	bin/blender,bin/tests/blender_test
+rna_object_gen.cc.o	blender::psys_get_current(blender::Object*)	bin/blender,bin/tests/blender_test
+rna_object_gen.cc.o	blender::psys_get_current_num(blender::Object*)	bin/blender,bin/tests/blender_test
+rna_object_gen.cc.o	blender::psys_set_current_num(blender::Object*, int)	bin/blender,bin/tests/blender_test
+rna_palette_gen.cc.o	blender::BKE_palette_clear(blender::Palette*)	bin/blender,bin/tests/blender_test
+rna_palette_gen.cc.o	blender::BKE_palette_color_add(blender::Palette*)	bin/blender,bin/tests/blender_test
+rna_palette_gen.cc.o	blender::BKE_palette_color_remove(blender::Palette*, blender::PaletteColor*)	bin/blender,bin/tests/blender_test
+rna_palette_gen.cc.o	blender::BKE_palette_color_sync_legacy(blender::PaletteColor*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::BKE_particle_co_hair(blender::ParticleSystem const*, blender::Object const*, int, int, float*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::BKE_particle_mcol_on_emitter(blender::ParticleSystem*, blender::ReportList*, blender::ParticleSystemModifierData*, blender::ParticleData*, int, int, float*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::BKE_particle_uv_on_emitter(blender::ParticleSystem*, blender::ReportList*, blender::ParticleSystemModifierData*, blender::ParticleData*, int, int, float*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::BKE_particlesettings_clump_curve_init(blender::ParticleSettings*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::BKE_particlesettings_fluid_default_settings(blender::ParticleSettings*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::BKE_particlesettings_rough_curve_init(blender::ParticleSettings*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::BKE_particlesettings_twist_curve_init(blender::ParticleSettings*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::boid_default_settings(blender::BoidSettings*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::boid_new_rule(blender::eBoidRuleType)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::boid_new_state(blender::BoidSettings*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::give_current_particle_texture(blender::ParticleSettings*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::psys_changed_type(blender::Object*, blender::ParticleSystem*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::psys_check_boid_data(blender::ParticleSystem*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::psys_check_edited(blender::ParticleSystem*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::psys_check_group_weights(blender::ParticleSettings*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::psys_find_group_weights(blender::ParticleSettings*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::psys_interpolate_uvs(blender::MTFace const*, int, float const*, float*)	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::psys_mat_hair_to_object(blender::Object*, blender::Mesh*, short, blender::ParticleData*, float (*) [4])	bin/blender,bin/tests/blender_test
+rna_particle_gen.cc.o	blender::set_current_particle_texture(blender::ParticleSettings*, blender::Tex*)	bin/blender,bin/tests/blender_test
+rna_pointcloud_gen.cc.o	blender::PointCloud::positions() const	bin/blender,bin/tests/blender_test
+rna_pointcloud_gen.cc.o	blender::PointCloud::positions_for_write()	bin/blender,bin/tests/blender_test
+rna_pointcloud_gen.cc.o	blender::PointCloud::radius() const	bin/blender,bin/tests/blender_test
+rna_pointcloud_gen.cc.o	blender::PointCloud::radius_for_write()	bin/blender,bin/tests/blender_test
+rna_pointcloud_gen.cc.o	blender::pointcloud_resize(blender::PointCloud&, int)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::BIK_clear_data(blender::bPose*)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::BIK_update_param(blender::bPose*)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::BKE_armature_mat_pose_to_bone_ex(blender::Depsgraph*, blender::Object*, blender::bPoseChannel const*, float const (*) [4], float (*) [4])	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::BKE_pchan_apply_mat4(blender::bPoseChannel*, float const (*) [4], bool)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::BKE_pchan_bbone_deform_segment_index(blender::bke::PChanBoneT<blender::bPoseChannel const, blender::Bone const>, float const*, int*, float*)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::BKE_pchan_bbone_handles_compute(blender::BBoneSplineParameters const*, float*, float*, float*, float*, bool, bool)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::BKE_pchan_bbone_spline_params_get(blender::bke::PChanBoneT<blender::bPoseChannel const, blender::Bone const>, blender::bArmature const&, bool, blender::BBoneSplineParameters*)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::BKE_pchan_to_mat4(blender::bke::PChanBoneT<blender::bPoseChannel const, blender::Bone const>, float (*) [4])	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::BKE_pose_channel_find_name(blender::bPose const*, char const*)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::BKE_pose_channel_in_IK_chain(blender::Object*, blender::bPoseChannel*)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::BKE_pose_ikparam_init(blender::bPose*)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::BKE_pose_tag_recalc(blender::Main*, blender::bPose*)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::BKE_pose_update_constraint_flags(blender::Object&)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::ED_armature_bone_rename(blender::Main*, blender::bArmature*, char const*, char const*)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::action_group_colors_sync(blender::bActionGroup*)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::animrig::get_pose_bone_rna_path[abi:cxx11](blender::bPoseChannel const&)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::animrig::pose_apply_action(blender::Span<blender::Object*>, blender::animrig::Action&, blender::AnimationEvalContext const*, float)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::bPoseChannel::bone_get(blender::Object&)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::convert_to_rotation_mode(blender::bContext&, blender::ed::AnimTransformable&, blender::eRotationModes, bool)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::distfactor_to_bone(blender::VecBase<float, 3> const&, blender::VecBase<float, 3> const&, blender::VecBase<float, 3> const&, float, float, float)	bin/blender,bin/tests/blender_test
+rna_pose_gen.cc.o	blender::ed::AnimTransformable::AnimTransformable(blender::Object&, blender::bPoseChannel&)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::ED_render_engine_changed(blender::Main*, bool)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_FreeAllPersistentData()	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_GetCamera(blender::Render*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_active_view_get(blender::RenderEngine*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_active_view_set(blender::RenderEngine*, char const*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_add_pass(blender::RenderEngine*, char const*, int, char const*, char const*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_begin_result(blender::RenderEngine*, int, int, int, int, char const*, char const*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_end_result(blender::RenderEngine*, blender::RenderResult*, bool, bool, bool)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_frame_set(blender::RenderEngine*, int, float)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_free_blender_memory(blender::RenderEngine*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_get_camera_model_matrix(blender::RenderEngine*, blender::Object*, bool, float*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_get_camera_shift_x(blender::RenderEngine*, blender::Object*, bool)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_get_render_data(blender::Render*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_get_result(blender::RenderEngine*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_get_spherical_stereo(blender::RenderEngine*, blender::Object*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_pass_by_index_get(blender::RenderEngine*, char const*, int)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_register_pass(blender::RenderEngine*, blender::Scene*, blender::ViewLayer*, char const*, int, char const*, blender::eNodeSocketDatatype)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_report(blender::RenderEngine*, int, char const*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_set_error_message(blender::RenderEngine*, char const*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_test_break(blender::RenderEngine*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_tile_highlight_clear_all(blender::RenderEngine*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_tile_highlight_set(blender::RenderEngine*, int, int, int, int, bool)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_update_memory_stats(blender::RenderEngine*, float, float)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_update_progress(blender::RenderEngine*, float)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_update_result(blender::RenderEngine*, blender::RenderResult*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engine_update_stats(blender::RenderEngine*, char const*, char const*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_engines_register(blender::RenderEngineType*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_layer_load_from_file(blender::RenderLayer*, blender::ReportList*, char const*, int, int)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_pass_find_by_name(blender::RenderLayer*, char const*, char const*)	bin/blender,bin/tests/blender_test
+rna_render_gen.cc.o	blender::RE_result_load_from_file(blender::RenderResult*, blender::ReportList*, char const*)	bin/blender,bin/tests/blender_test
+rna_rigidbody_gen.cc.o	blender::BKE_rigidbody_cache_reset(blender::RigidBodyWorld*)	bin/blender,bin/tests/blender_test
+rna_rigidbody_gen.cc.o	blender::BKE_rigidbody_constraints_collection_validate(blender::Scene*, blender::RigidBodyWorld*)	bin/blender,bin/tests/blender_test
+rna_rigidbody_gen.cc.o	blender::BKE_rigidbody_objects_collection_validate(blender::Main*, blender::Scene*, blender::RigidBodyWorld*)	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::ANIM_scene_get_keyingset_index(blender::Scene*, blender::KeyingSet*)	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::BKE_free_time_marker(blender::TimeMarker&, bool)	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::BKE_free_time_markers(blender::ListBaseT<blender::TimeMarker>&, bool)	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::BKE_keyingset_add(blender::ListBaseT<blender::KeyingSet>*, char const*, char const*, blender::eKS_Settings, blender::eInsertKeyFlags)	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::ED_render_engine_changed(blender::Main*, bool)	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::ED_uvedit_get_aspect(blender::Object*, float*, float*)	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::ED_uvedit_select_sync_multi(blender::bContext*)	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::ED_uvedit_selectmode_clean_multi(blender::bContext*)	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::ED_uvedit_sticky_selectmode_update(blender::bContext*)	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::RE_FreePersistentData(blender::Scene const*)	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::RE_engine_create(blender::RenderEngineType*)	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::RE_engine_free(blender::RenderEngine*)	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::builtin_keyingsets	bin/blender,bin/tests/blender_test
+rna_scene_gen.cc.o	blender::ed::greasepencil::ensure_selection_domain(blender::ToolSettings*, blender::Object*)	bin/blender,bin/tests/blender_test
+rna_screen_gen.cc.o	blender::ed::space_node::snode_set_context(blender::bContext const&)	bin/blender,bin/tests/blender_test
+rna_sculpt_paint_gen.cc.o	blender::BKE_brush_color_sync_legacy(blender::UnifiedPaintSettings*)	bin/blender,bin/tests/blender_test
+rna_sculpt_paint_gen.cc.o	blender::BKE_brush_scale_size(int*, float, float)	bin/blender,bin/tests/blender_test
+rna_sculpt_paint_gen.cc.o	blender::BKE_brush_scale_unprojected_size(float*, int, int)	bin/blender,bin/tests/blender_test
+rna_sculpt_paint_gen.cc.o	blender::BKE_texpaint_slots_refresh_object(blender::Scene*, blender::Object*)	bin/blender,bin/tests/blender_test
+rna_sculpt_paint_gen.cc.o	blender::ED_space_image_sync(blender::Main*, blender::Image*, bool)	bin/blender,bin/tests/blender_test
+rna_sculpt_paint_gen.cc.o	blender::bke::paint::invalidate_overlay_all(blender::Scene&)	bin/blender,bin/tests/blender_test
+rna_sculpt_paint_gen.cc.o	blender::psys_get_current(blender::Object*)	bin/blender,bin/tests/blender_test
+rna_sound_gen.cc.o	blender::BKE_sound_packfile_ensure(blender::Main*, blender::bSound*, blender::ReportList*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ANIM_animdata_filter(blender::bAnimContext*, blender::ListBaseT<blender::bAnimListElem>*, blender::eAnimFilter_Flags, void*, blender::eAnimCont_Types)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ANIM_animdata_freelist(blender::ListBaseT<blender::bAnimListElem>*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ANIM_animdata_get_context(blender::bContext const*, blender::bAnimContext*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ANIM_frame_channel_y_extents(blender::bContext*, blender::bAnimContext*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ANIM_unit_mapping_get(blender::Scene*, blender::ID*, blender::FCurve*, short)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_drivers_editor_init(blender::bContext*, blender::ScrArea*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_node_cursor_location_get(blender::SpaceNode const*, float*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_node_cursor_location_set(blender::SpaceNode*, float const*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_node_is_geometry(blender::SpaceNode const*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_node_set_tree_type(blender::SpaceNode*, blender::bke::bNodeTreeType*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_node_supports_preview(blender::SpaceNode*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_node_tree_path_get(blender::SpaceNode*, char*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_node_tree_path_length(blender::SpaceNode*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_node_tree_pop(blender::ARegion*, blender::SpaceNode*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_node_tree_push(blender::ARegion*, blender::SpaceNode*, blender::bNodeTree*, blender::bNode*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_node_tree_start(blender::ARegion*, blender::SpaceNode*, blender::bNodeTree*, blender::ID*, blender::ID*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_render_view3d_pause_notify(blender::Main*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_space_image_acquire_buffer(blender::SpaceImage*, void**, int, bool)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_space_image_check_show_maskedit(blender::SpaceImage*, blender::Object*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_space_image_get_display_channel_mask(blender::ImBuf*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_space_image_get_size(blender::SpaceImage*, int*, int*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_space_image_get_zoom(blender::SpaceImage*, blender::ARegion const*, float*, float*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_space_image_paint_update(blender::Main*, blender::wmWindowManager*, blender::Scene*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_space_image_release_buffer(blender::SpaceImage*, blender::ImBuf*, void*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_space_image_scopes_update(blender::bContext const*, blender::SpaceImage*, blender::ImBuf*, bool)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_space_image_set(blender::Main*, blender::SpaceImage*, blender::Image*, bool)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_space_image_set_mask(blender::bContext*, blender::SpaceImage*, blender::Mask*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_space_image_show_paint(blender::SpaceImage const*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_space_image_show_render(blender::SpaceImage const*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ED_space_image_show_uvedit(blender::SpaceImage const*, blender::Object*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::RE_engine_view_pause_get(blender::RenderEngine const*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::RE_engine_view_pause_set(blender::RenderEngine*, bool)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::RE_view_engine_get(blender::ViewRender const*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::asset_system::AssetRepresentation::get_metadata() const	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::asset_system::AssetRepresentation::is_local_id() const	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ed::asset::library_reference_from_enum_value(int)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ed::asset::library_reference_to_enum_value(blender::AssetLibraryReference const*)	bin/blender,bin/tests/blender_test
+rna_space_gen.cc.o	blender::ed::space_node::tree_update(blender::bContext const*)	bin/blender,bin/tests/blender_test
+rna_texture_gen.cc.o	blender::BKE_brush_tag_unsaved_changes(blender::Brush*)	bin/blender,bin/tests/blender_test
+rna_texture_gen.cc.o	blender::BKE_texture_mapping_init(blender::TexMapping*)	bin/blender,bin/tests/blender_test
+rna_texture_gen.cc.o	blender::BKE_texture_type_set(blender::Tex*, blender::eTex_Type)	bin/blender,bin/tests/blender_test
+rna_texture_gen.cc.o	blender::ED_node_texture_default(blender::bContext const*, blender::Tex*)	bin/blender,bin/tests/blender_test
+rna_texture_gen.cc.o	blender::bke::paint::invalidate_overlay_tex(blender::Scene&, blender::Tex const*)	bin/blender,bin/tests/blender_test
+rna_texture_gen.cc.o	blender::multitex_ext(blender::Tex*, float const*, blender::TexResult*, short, blender::ImagePool*, bool, bool)	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::AssetShelfSettings::AssetShelfSettings()	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::AssetShelfSettings::~AssetShelfSettings()	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::ed::asset::library_reference_from_enum_value(int)	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::ed::asset::library_reference_to_enum_value(blender::AssetLibraryReference const*)	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::ed::asset::shelf::type_find_from_idname(blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::ed::asset::shelf::type_register(std::unique_ptr<blender::AssetShelfType, std::default_delete<blender::AssetShelfType> >)	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::ed::asset::shelf::type_unlink(blender::Main const&, blender::AssetShelfType const&)	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::ed::asset::shelf::type_unregister(blender::AssetShelfType const&)	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::uiTemplateImage(blender::ui::Layout*, blender::bContext*, blender::PointerRNA*, blender::StringRefNull, blender::PointerRNA*, bool, bool)	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::uiTemplateImageLayers(blender::ui::Layout*, blender::bContext*, blender::Image*, blender::ImageUser*)	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::uiTemplateImageSettings(blender::ui::Layout*, blender::bContext*, blender::PointerRNA*, bool, char const*)	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::uiTemplateImageStereo3d(blender::ui::Layout*, blender::PointerRNA*)	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::uiTemplateImageViews(blender::ui::Layout*, blender::PointerRNA*)	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::uiTemplateNodeLink(blender::ui::Layout*, blender::bContext*, blender::bNodeTree*, blender::bNode*, blender::bNodeSocket*)	bin/blender,bin/tests/blender_test
+rna_ui_gen.cc.o	blender::uiTemplateNodeView(blender::ui::Layout*, blender::bContext*, blender::bNodeTree*, blender::bNode*, blender::bNodeSocket*)	bin/blender,bin/tests/blender_test
+rna_userdef_gen.cc.o	blender::AS_asset_library_import_method_ensure_valid(blender::Main&)	bin/blender,bin/tests/blender_test
+rna_userdef_gen.cc.o	blender::BKE_sculptsession_update_for_edit(blender::Depsgraph*, blender::Object*, bool)	bin/blender,bin/tests/blender_test
+rna_userdef_gen.cc.o	blender::BKE_sound_get_device_names()	bin/blender,bin/tests/blender_test
+rna_userdef_gen.cc.o	blender::asset_system::RemoteLibraryDefinitionRef::RemoteLibraryDefinitionRef(blender::bUserAssetLibrary const&)	bin/blender,bin/tests/blender_test
+rna_userdef_gen.cc.o	blender::asset_system::essentials_library_reference()	bin/blender,bin/tests/blender_test
+rna_userdef_gen.cc.o	blender::asset_system::remote_library_request_download(blender::asset_system::RemoteLibraryDefinitionRef const&)	bin/blender,bin/tests/blender_test
+rna_userdef_gen.cc.o	blender::ed::asset::user_library_to_library_ref(blender::bUserAssetLibrary const&)	bin/blender,bin/tests/blender_test
+rna_vfont_gen.cc.o	blender::BKE_vfont_data_free(blender::VFont*)	bin/blender,bin/tests/blender_test
+rna_vfont_gen.cc.o	blender::BKE_vfont_is_builtin(blender::VFont const*)	bin/blender,bin/tests/blender_test
+rna_vfont_gen.cc.o	blender::BKE_vfont_packfile_ensure(blender::Main*, blender::VFont*, blender::ReportList*)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::BKE_volume_grid_get(blender::Volume const*, int)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::BKE_volume_grids_error_msg(blender::Volume const*)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::BKE_volume_grids_frame_filepath(blender::Volume const*)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::BKE_volume_is_loaded(blender::Volume const*)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::BKE_volume_load(blender::Volume const*, blender::Main const*)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::BKE_volume_num_grids(blender::Volume const*)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::BKE_volume_save(blender::Volume const*, blender::Main const*, blender::ReportList*, char const*)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::BKE_volume_set_velocity_grid_by_name(blender::Volume*, blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::BKE_volume_unload(blender::Volume*)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::bke::volume_grid::error_message_from_load[abi:cxx11](blender::bke::volume_grid::VolumeGridData const&)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::bke::volume_grid::get_channels_num(blender::VolumeGridType)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::bke::volume_grid::get_name[abi:cxx11](blender::bke::volume_grid::VolumeGridData const&)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::bke::volume_grid::get_transform_matrix(blender::bke::volume_grid::VolumeGridData const&)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::bke::volume_grid::get_type(blender::bke::volume_grid::VolumeGridData const&)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::bke::volume_grid::is_loaded(blender::bke::volume_grid::VolumeGridData const&)	bin/blender,bin/tests/blender_test
+rna_volume_gen.cc.o	blender::bke::volume_grid::load(blender::bke::volume_grid::VolumeGridData const&)	bin/blender,bin/tests/blender_test
+rna_wm_gen.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::begin_loading(blender::StringRef, float)	bin/blender,bin/tests/blender_test
+rna_wm_gen.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::ping_asset_file_download_failed(blender::bContext const&, blender::StringRef, blender::StringRef, blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_wm_gen.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::ping_asset_file_download_succeeded(blender::bContext const&, blender::StringRef, blender::StringRef, blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_wm_gen.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::ping_asset_file_progress(blender::StringRef, long)	bin/blender,bin/tests/blender_test
+rna_wm_gen.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::ping_download_queue_done(blender::bContext const&)	bin/blender,bin/tests/blender_test
+rna_wm_gen.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::ping_metafiles_in_place(blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_wm_gen.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::ping_new_pages(blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_wm_gen.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::ping_new_preview(blender::bContext const&, blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_wm_gen.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::ping_still_loading(blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_wm_gen.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::set_failure(blender::StringRef, std::optional<blender::StringRefNull>)	bin/blender,bin/tests/blender_test
+rna_wm_gen.cc.o	blender::asset_system::RemoteLibraryLoadingStatus::set_finished(blender::StringRef)	bin/blender,bin/tests/blender_test
+rna_wm_gen.cc.o	blender::ed::geometry::register_node_group_operators(blender::bContext const&)	bin/blender,bin/tests/blender_test
+rna_workspace_gen.cc.o	blender::BKE_paint_get_tool_enum_from_paintmode(blender::PaintMode)	bin/blender,bin/tests/blender_test
+rna_workspace_gen.cc.o	blender::ED_paint_brush_type_use_canvas(blender::bContext*, blender::bToolRef*)	bin/blender,bin/tests/blender_test
+rna_workspace_gen.cc.o	blender::ed::asset::library_reference_from_enum_value(int)	bin/blender,bin/tests/blender_test
+rna_workspace_gen.cc.o	blender::ed::asset::library_reference_to_enum_value(blender::AssetLibraryReference const*)	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::BKE_effector_add_weights(blender::Collection*)	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::BKE_ptcache_blend_read_data(blender::BlendDataReader*, blender::ListBaseT<blender::PointCache>*, blender::PointCache**, int)	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::BKE_ptcache_id_from_rigidbody(blender::PTCacheID*, blender::Object*, blender::RigidBodyWorld*)	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::BKE_rigidbody_remove_constraint(blender::Main*, blender::Scene*, blender::Object*, bool)	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::BKE_rigidbody_remove_object(blender::Main*, blender::Scene*, blender::Object*, bool)	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::BKE_rigidbody_world_groups_relink(blender::RigidBodyWorld*)	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::BKE_rigidbody_world_id_loop(blender::RigidBodyWorld*, void (*)(blender::RigidBodyWorld*, blender::ID**, void*, blender::LibraryForeachIDCallbackFlag), void*)	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::BKE_rigidbody_world_init_runtime(blender::RigidBodyWorld*)	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::BKE_sound_destroy_scene(blender::Scene*)	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::FCurve::rna_path() const	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::animrig::Channelbag::fcurve_remove(blender::FCurve&)	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::animrig::Channelbag::fcurves()	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::animrig::channelbag_for_action_slot(blender::animrig::Action&, int)	bin/blender,bin/tests/blender_test
+scene.cc.o	blender::animrig::get_action_slot_pair(blender::ID&)	bin/blender,bin/tests/blender_test
+scene_edit.cc.o	blender::ED_render_engine_changed(blender::Main*, bool)	bin/blender,bin/tests/blender_test
+screen.cc.o	blender::ed::asset::shelf::region_blend_write(blender::BlendWriter*, blender::ARegion*)	bin/blender,bin/tests/blender_test
+screen_context.cc.o	blender::ANIM_animdata_filter(blender::bAnimContext*, blender::ListBaseT<blender::bAnimListElem>*, blender::eAnimFilter_Flags, void*, blender::eAnimCont_Types)	bin/blender,bin/tests/blender_test
+screen_context.cc.o	blender::ANIM_animdata_freelist(blender::ListBaseT<blender::bAnimListElem>*)	bin/blender,bin/tests/blender_test
+screen_context.cc.o	blender::ANIM_animdata_get_context(blender::bContext const*, blender::bAnimContext*)	bin/blender,bin/tests/blender_test
+screen_context.cc.o	blender::ANIM_bonecoll_is_visible_editbone(blender::bArmature const*, blender::EditBone const*)	bin/blender,bin/tests/blender_test
+screen_context.cc.o	blender::ANIM_channel_action_get(blender::bAnimListElem const*)	bin/blender,bin/tests/blender_test
+screen_context.cc.o	blender::ANIM_channel_setting_get(blender::bAnimContext*, blender::bAnimListElem*, blender::eAnimChannel_Settings)	bin/blender,bin/tests/blender_test
+screen_context.cc.o	blender::ANIM_nla_context_strip_ptr(blender::bContext const*, blender::PointerRNA*)	bin/blender,bin/tests/blender_test
+screen_context.cc.o	blender::ANIM_nla_context_track_ptr(blender::bContext const*, blender::PointerRNA*)	bin/blender,bin/tests/blender_test
+screen_context.cc.o	blender::BKE_pose_rebuild(blender::Main*, blender::Object*, blender::bArmature*, bool)	bin/blender,bin/tests/blender_test
+screen_context.cc.o	blender::ED_armature_ebone_get_mirrored(blender::ListBaseT<blender::EditBone> const*, blender::EditBone*)	bin/blender,bin/tests/blender_test
+screen_context.cc.o	blender::ED_markers_get_owner_id(blender::bContext const*, blender::Scene*)	bin/blender,bin/tests/blender_test
+screen_context.cc.o	blender::ED_scene_markers_get(blender::bContext const*, blender::Scene*)	bin/blender,bin/tests/blender_test
+screen_context.cc.o	blender::bPoseChannel::bone_get(blender::Object&)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ANIM_anim_channels_select_set(blender::bAnimContext*, blender::eAnimChannels_SetFlag)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ANIM_animdata_freelist(blender::ListBaseT<blender::bAnimListElem>*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ANIM_animdata_get_context(blender::bContext const*, blender::bAnimContext*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ANIM_nla_mapping_allowed(blender::bAnimListElem const*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ANIM_set_active_channel(blender::bAnimContext*, void*, blender::eAnimCont_Types, blender::eAnimFilter_Flags, void*, blender::eAnim_ChannelType)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::BKE_mask_layer_active(blender::Mask*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::BKE_sound_ensure_playback_audio_animation(blender::Main*, blender::Scene*, blender::Depsgraph*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::BKE_sound_init(blender::Main*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::BKE_sound_play_scene(blender::Scene*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::BKE_sound_stop_scene(blender::Scene*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::BKE_sound_sync_scene(blender::Scene*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ED_drivers_editor_init(blender::bContext*, blender::ScrArea*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ED_keylist_create()	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ED_keylist_find_next(blender::AnimKeylist const*, float)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ED_keylist_find_prev(blender::AnimKeylist const*, float)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ED_keylist_free(blender::AnimKeylist*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ED_keylist_listbase(blender::AnimKeylist const*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ED_keylist_prepare_for_direct_access(blender::AnimKeylist*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ED_scene_markers_get(blender::bContext const*, blender::Scene*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ED_space_image_show_uvedit(blender::SpaceImage const*, blender::Object*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ed::graph::get_editable_fcurves(blender::bAnimContext&)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::fcurve_to_keylist(blender::AnimData*, blender::FCurve*, blender::AnimKeylist*, int, blender::VecBase<float, 2>, bool)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::grease_pencil_data_block_to_keylist(blender::AnimData*, blender::GreasePencil const*, blender::AnimKeylist*, int, bool)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::mask_to_keylist(blender::bDopeSheet*, blender::MaskLayer*, blender::AnimKeylist*)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::ob_to_keylist(blender::bDopeSheet*, blender::Object*, blender::AnimKeylist*, int, blender::VecBase<float, 2>)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::scene_to_keylist(blender::bDopeSheet*, blender::Scene*, blender::AnimKeylist*, int, blender::VecBase<float, 2>)	bin/blender,bin/tests/blender_test
+screen_ops.cc.o	blender::summary_to_keylist(blender::bAnimContext*, blender::AnimKeylist*, int, blender::VecBase<float, 2>)	bin/blender,bin/tests/blender_test
+screen_user_menu.cc.o	blender::asset_system::AssetRepresentation::is_online_only() const	bin/blender,bin/tests/blender_test
+screen_user_menu.cc.o	blender::asset_system::all_library_reference()	bin/blender,bin/tests/blender_test
+screen_user_menu.cc.o	blender::ed::asset::operator_asset_reference_props_get_asset_from_all_library(blender::bContext const&, blender::PointerRNA&, blender::ReportList*)	bin/blender,bin/tests/blender_test
+screen_user_menu.cc.o	blender::ed::asset::operator_asset_reference_props_is_set(blender::PointerRNA&)	bin/blender,bin/tests/blender_test
+space_file.cc.o	blender::ed::asset::index::file_indexer_asset	bin/blender,bin/tests/blender_test
+userpref_asset_libraries_list.cc.o	blender::AssetLibraryListItemCommon::AssetLibraryListItemCommon(blender::AnyAssetLibraryDefinition const&, int)	bin/blender,bin/tests/blender_test
+userpref_asset_libraries_list.cc.o	blender::AssetLibraryListItemCommon::rename(blender::bContext const&, blender::StringRefNull)	bin/blender,bin/tests/blender_test
+userpref_asset_libraries_list.cc.o	blender::AssetLibraryListItemCommon::supports_renaming() const	bin/blender,bin/tests/blender_test
+userpref_asset_libraries_list.cc.o	blender::draw_active_library_settings(blender::bContext const*, blender::ui::Layout&, blender::AnyAssetLibraryDefinition const&)	bin/blender,bin/tests/blender_test
+userpref_asset_libraries_list.cc.o	typeinfo for blender::AssetLibraryListItemCommon	bin/blender,bin/tests/blender_test
+versioning_common.cc.o	blender::BKE_animdata_build_driver_target_map(blender::Main&)	bin/blender,bin/tests/blender_test
+versioning_common.cc.o	blender::BKE_animdata_fix_paths(blender::ID&, blender::StringRef, blender::StringRef, blender::StringRef, bool, blender::Map<blender::ID*, blender::Vector<blender::DriverTarget*, 4l, blender::GuardedAllocator>, 4l, blender::PythonProbingStrategy<1ul, false>, blender::DefaultHash<blender::ID*>, blender::DefaultEquality<blender::ID*>, blender::IntrusiveMapSlot<blender::ID*, blender::Vector<blender::DriverTarget*, 4l, blender::GuardedAllocator>, blender::PointerKeyInfo<blender::ID*> >, blender::GuardedAllocator> const&)	bin/blender,bin/tests/blender_test
+view3d_dropboxes.cc.o	blender::asset_system::AssetRepresentation::get_id_type() const	bin/blender,bin/tests/blender_test
+view3d_dropboxes.cc.o	blender::asset_system::AssetRepresentation::get_metadata() const	bin/blender,bin/tests/blender_test
+view3d_navigate.cc.o	blender::bke::paint::stroke_get_average(blender::Paint const*, blender::Object const*)	bin/blender,bin/tests/blender_test
+view3d_navigate_view_all.cc.o	blender::BKE_paint_get_active_from_paintmode(blender::Scene*, blender::PaintMode)	bin/blender,bin/tests/blender_test
+view3d_navigate_view_all.cc.o	blender::bke::paint::stroke_get_average(blender::Paint const*, blender::Object const*)	bin/blender,bin/tests/blender_test
+view3d_placement.cc.o	blender::BKE_object_sculpt_use_dyntopo(blender::Object const*)	bin/blender,bin/tests/blender_test
+view3d_runtime.cc.o	blender::nodes::eval_log::NodesEvalLog::~NodesEvalLog()	bin/blender,bin/tests/blender_test
+wm_dragdrop.cc.o	blender::asset_system::AssetRepresentation::full_library_path[abi:cxx11]() const	bin/blender,bin/tests/blender_test
+wm_dragdrop.cc.o	blender::asset_system::AssetRepresentation::get_id_type() const	bin/blender,bin/tests/blender_test
+wm_dragdrop.cc.o	blender::asset_system::AssetRepresentation::get_metadata() const	bin/blender,bin/tests/blender_test
+wm_dragdrop.cc.o	blender::asset_system::AssetRepresentation::get_name() const	bin/blender,bin/tests/blender_test
+wm_dragdrop.cc.o	blender::asset_system::AssetRepresentation::is_online_only() const	bin/blender,bin/tests/blender_test
+wm_dragdrop.cc.o	blender::asset_system::AssetRepresentation::local_id() const	bin/blender,bin/tests/blender_test
+wm_dragdrop.cc.o	blender::ed::asset::asset_local_id_ensure_imported(blender::Main&, blender::asset_system::AssetRepresentation const&, int, std::optional<blender::eAssetImportMethod>, std::optional<blender::ed::asset::ImportInstantiateContext>, blender::ReportList*)	bin/blender,bin/tests/blender_test
+wm_draw.cc.o	blender::RE_view_engine_get(blender::ViewRender const*)	bin/blender,bin/tests/blender_test
+wm_event_system.cc.o	blender::ED_scene_markers_get_from_area(blender::Main const&, blender::Scene*, blender::ViewLayer*, blender::ScrArea const*)	bin/blender,bin/tests/blender_test
+wm_event_system.cc.o	blender::asset_system::AssetRepresentation::get_name() const	bin/blender,bin/tests/blender_test
+wm_event_system.cc.o	blender::asset_system::AssetRepresentation::is_online_only() const	bin/blender,bin/tests/blender_test
+wm_files.cc.o	blender::AS_asset_library_has_any_unsaved_catalogs()	bin/blender,bin/tests/blender_test
+wm_files.cc.o	blender::ed::asset::catalogs_get_save_catalogs_when_file_is_saved()	bin/blender,bin/tests/blender_test
+wm_files.cc.o	blender::ed::asset::catalogs_set_save_catalogs_when_file_is_saved(bool)	bin/blender,bin/tests/blender_test
+wm_gizmo_target_props.cc.o	blender::ANIM_deselect_keys_in_animation_editors(blender::bContext*)	bin/blender,bin/tests/blender_test
+wm_operators.cc.o	blender::BKE_brush_curve_strength_clamped(blender::Brush const*, float, float)	bin/blender,bin/tests/blender_test
+wm_operators.cc.o	blender::BKE_brush_gen_radial_control_imbuf(blender::Brush*, bool, bool)	bin/blender,bin/tests/blender_test
+wm_operators.cc.o	blender::BKE_brush_has_cube_tip(blender::Brush const*, blender::PaintMode)	bin/blender,bin/tests/blender_test
+wm_toolsystem.cc.o	blender::BKE_paint_brush_set(blender::Paint*, blender::Brush*)	bin/blender,bin/tests/blender_test
+wm_toolsystem.cc.o	blender::BKE_paint_brush_type_default_reference(blender::bke::paint::AssetCategory, std::optional<int>)	bin/blender,bin/tests/blender_test
+wm_toolsystem.cc.o	blender::BKE_paint_can_use_brush(blender::Paint const*, blender::Brush const*)	bin/blender,bin/tests/blender_test
+wm_toolsystem.cc.o	blender::BKE_paint_get_active_from_paintmode(blender::Scene*, blender::PaintMode)	bin/blender,bin/tests/blender_test
+wm_toolsystem.cc.o	blender::BKE_paint_get_brush_type_from_paintmode(blender::Brush const*, blender::PaintMode)	bin/blender,bin/tests/blender_test
+wm_toolsystem.cc.o	blender::BKE_paint_get_tool_enum_from_paintmode(blender::PaintMode)	bin/blender,bin/tests/blender_test
+wm_window.cc.o	blender::ED_render_view_layer_changed(blender::Main*, blender::bScreen*)	bin/blender,bin/tests/blender_test
+workbench_resources.cc.o	blender::eevee::lut::blue_noise	bin/blender,bin/tests/blender_test

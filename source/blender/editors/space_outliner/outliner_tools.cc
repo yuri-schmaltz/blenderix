@@ -3882,11 +3882,7 @@ static wmOperatorStatus do_outliner_operation_event(bContext *C,
     }
   }
   else if (datalevel) {
-    if (datalevel == TSE_ANIM_DATA) {
-      return outliner_operator_menu(C, "OUTLINER_OT_animdata_operation");
-    }
-    if (datalevel == TSE_DRIVER_BASE) {
-      /* do nothing... no special ops needed yet */
+    if (ELEM(datalevel, TSE_ANIM_DATA, TSE_DRIVER_BASE)) {
       return OPERATOR_CANCELLED;
     }
     if (datalevel == TSE_LAYER_COLLECTION) {
@@ -3902,7 +3898,7 @@ static wmOperatorStatus do_outliner_operation_event(bContext *C,
       return OPERATOR_CANCELLED;
     }
     if (datalevel == TSE_CONSTRAINT) {
-      return outliner_operator_menu(C, "OUTLINER_OT_constraint_operation");
+      return OPERATOR_CANCELLED;
     }
     if (datalevel == TSE_MODIFIER) {
       return outliner_operator_menu(C, "OUTLINER_OT_modifier_operation");

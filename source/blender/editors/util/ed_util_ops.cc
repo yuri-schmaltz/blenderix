@@ -584,10 +584,6 @@ static void ED_OT_flush_edits(wmOperatorType *ot)
 
 void ED_operatortypes_edutils()
 {
-  WM_operatortype_append(ED_OT_lib_id_load_custom_preview);
-  WM_operatortype_append(ED_OT_lib_id_generate_preview);
-  WM_operatortype_append(ED_OT_lib_id_generate_preview_from_object);
-  WM_operatortype_append(ED_OT_lib_id_remove_preview);
 
   WM_operatortype_append(ED_OT_lib_id_fake_user_toggle);
   WM_operatortype_append(ED_OT_lib_id_unlink);

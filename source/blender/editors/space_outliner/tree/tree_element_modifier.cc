@@ -90,9 +90,6 @@ void TreeElementModifier::expand(SpaceOutliner & /*space_outliner*/) const
     if (RNA_struct_is_a(idptr.type, RNA_Object)) {
       add_linked_object(idptr.data_as<Object>());
     }
-    else if (RNA_struct_is_a(idptr.type, RNA_ParticleSystem)) {
-      add_element<TreeElementParticleSystem>({}, object_, *idptr.data_as<ParticleSystem>());
-    }
     else if (RNA_struct_is_a(idptr.type, RNA_NodeTree)) {
       add_element<TreeElementLinkedNodeTree>({}, *idptr.data_as<ID>());
     }

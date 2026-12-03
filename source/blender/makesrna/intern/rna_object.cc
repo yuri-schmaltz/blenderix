@@ -560,10 +560,6 @@ static StructRNA *rna_Object_data_typef(PointerRNA *ptr)
       return RNA_GreasePencil;
     case OB_CURVES:
       return RNA_Curves;
-    case OB_POINTCLOUD:
-      return RNA_PointCloud;
-    case OB_VOLUME:
-      return RNA_Volume;
     default:
       return RNA_ID;
   }
@@ -1088,38 +1084,6 @@ static int rna_Object_active_material_editable(const PointerRNA *ptr, const char
   return is_editable ? int(PROP_EDITABLE) : 0;
 }
 
-static void rna_Object_active_particle_system_index_range(
-    PointerRNA *ptr, int *min, int *max, int * /*softmin*/, int * /*softmax*/)
-{
-  Object *ob = reinterpret_cast<Object *>(ptr->owner_id);
-  *min = 0;
-  *max = max_ii(0, ob->particlesystem.count() - 1);
-}
-
-static int rna_Object_active_particle_system_index_get(PointerRNA *ptr)
-{
-  Object *ob = reinterpret_cast<Object *>(ptr->owner_id);
-  return psys_get_current_num(ob);
-}
-
-static void rna_Object_active_particle_system_index_set(PointerRNA *ptr, int value)
-{
-  Object *ob = reinterpret_cast<Object *>(ptr->owner_id);
-  psys_set_current_num(ob, value);
-}
-
-static void rna_Object_particle_update(Main * /*bmain*/, Scene *scene, PointerRNA *ptr)
-{
-  /* TODO: Disabled for now, because bContext is not available. */
-#  if 0
-  Object *ob = reinterpret_cast<Object *>(ptr->owner_id);
-  PE_current_changed(nullptr, scene, ob);
-#  else
-  (void)scene;
-  (void)ptr;
-#  endif
-}
-
 /* rotation - axis-angle */
 static void rna_Object_rotation_axis_angle_get(PointerRNA *ptr, float *value)
 {
@@ -1459,13 +1423,6 @@ static PointerRNA rna_Object_display_get(PointerRNA *ptr)
 static std::optional<std::string> rna_ObjectDisplay_path(const PointerRNA * /*ptr*/)
 {
   return "display";
-}
-
-static PointerRNA rna_Object_active_particle_system_get(PointerRNA *ptr)
-{
-  Object *ob = reinterpret_cast<Object *>(ptr->owner_id);
-  ParticleSystem *psys = psys_get_current(ob);
-  return RNA_pointer_create_with_parent(*ptr, RNA_ParticleSystem, psys);
 }
 
 static void rna_Object_active_shape_key_index_range(
@@ -2409,40 +2366,6 @@ static void rna_def_object_modifiers(BlenderRNA *brna, PropertyRNA *cprop)
   RNA_def_property_update(prop, NC_OBJECT | ND_MODIFIER, nullptr);
 }
 
-/* object.particle_systems */
-static void rna_def_object_particle_systems(BlenderRNA *brna, PropertyRNA *cprop)
-{
-  StructRNA *srna;
-
-  PropertyRNA *prop;
-
-  // FunctionRNA *func;
-  // PropertyRNA *parm;
-
-  RNA_def_property_srna(cprop, "ParticleSystems");
-  srna = RNA_def_struct(brna, "ParticleSystems", nullptr);
-  RNA_def_struct_sdna(srna, "Object");
-  RNA_def_struct_ui_text(srna, "Particle Systems", "Collection of particle systems");
-
-  prop = RNA_def_property(srna, "active", PROP_POINTER, PROP_NONE);
-  RNA_def_property_struct_type(prop, "ParticleSystem");
-  RNA_def_property_pointer_funcs(
-      prop, "rna_Object_active_particle_system_get", nullptr, nullptr, nullptr);
-  RNA_def_property_ui_text(
-      prop, "Active Particle System", "Active particle system being displayed");
-  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, nullptr);
-
-  prop = RNA_def_property(srna, "active_index", PROP_INT, PROP_UNSIGNED);
-  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE);
-  RNA_def_property_int_funcs(prop,
-                             "rna_Object_active_particle_system_index_get",
-                             "rna_Object_active_particle_system_index_set",
-                             "rna_Object_active_particle_system_index_range");
-  RNA_def_property_ui_text(
-      prop, "Active Particle System Index", "Index of active particle system slot");
-  RNA_def_property_update(prop, NC_OBJECT | ND_DRAW, "rna_Object_particle_update");
-}
-
 /* object.vertex_groups */
 static void rna_def_object_vertex_groups(BlenderRNA *brna, PropertyRNA *cprop)
 {
@@ -3313,22 +3236,6 @@ static void rna_def_object(BlenderRNA *brna)
   RNA_def_property_struct_type(prop, "SoftBodySettings");
   RNA_def_property_ui_text(prop, "Soft Body Settings", "Settings for soft body simulation");
 
-  prop = RNA_def_property(srna, "particle_systems", PROP_COLLECTION, PROP_NONE);
-  RNA_def_property_collection_sdna(prop, nullptr, "particlesystem", nullptr);
-  RNA_def_property_struct_type(prop, "ParticleSystem");
-  RNA_def_property_ui_text(prop, "Particle Systems", "Particle systems emitted from the object");
-  rna_def_object_particle_systems(brna, prop);
-
-  prop = RNA_def_property(srna, "rigid_body", PROP_POINTER, PROP_NONE);
-  RNA_def_property_pointer_sdna(prop, nullptr, "rigidbody_object");
-  RNA_def_property_struct_type(prop, "RigidBodyObject");
-  RNA_def_property_ui_text(prop, "Rigid Body Settings", "Settings for rigid body simulation");
-
-  prop = RNA_def_property(srna, "rigid_body_constraint", PROP_POINTER, PROP_NONE);
-  RNA_def_property_pointer_sdna(prop, nullptr, "rigidbody_constraint");
-  RNA_def_property_struct_type(prop, "RigidBodyConstraint");
-  RNA_def_property_ui_text(prop, "Rigid Body Constraint", "Constraint constraining rigid bodies");
-
   prop = RNA_def_property(srna, "use_simulation_cache", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_boolean_sdna(prop, nullptr, "flag", OB_FLAG_USE_SIMULATION_CACHE);
   RNA_def_property_ui_text(
@@ -3580,8 +3487,6 @@ static void rna_def_object(BlenderRNA *brna)
   /* anim */
   rna_def_animdata_common(srna);
 
-  rna_def_animviz_common(srna);
-  rna_def_motionpath_common(srna);
 
   RNA_api_object(srna);
 }

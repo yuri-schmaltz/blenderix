@@ -8032,23 +8032,10 @@ void ED_operatortypes_screen()
   WM_operatortype_append(SCREEN_OT_spacedata_cleanup);
   WM_operatortype_append(SCREEN_OT_userpref_show);
   WM_operatortype_append(SCREEN_OT_project_settings_show);
-  WM_operatortype_append(SCREEN_OT_drivers_editor_show);
   WM_operatortype_append(SCREEN_OT_info_log_show);
   WM_operatortype_append(SCREEN_OT_region_blend);
   WM_operatortype_append(SCREEN_OT_space_type_set_or_cycle);
   WM_operatortype_append(SCREEN_OT_space_context_cycle);
-
-  /* Frame changes. */
-  WM_operatortype_append(SCREEN_OT_frame_offset);
-  WM_operatortype_append(SCREEN_OT_frame_jump);
-  WM_operatortype_append(SCREEN_OT_time_jump);
-  WM_operatortype_append(SCREEN_OT_keyframe_jump);
-  WM_operatortype_append(SCREEN_OT_marker_jump);
-
-  WM_operatortype_append(SCREEN_OT_animation_step);
-  WM_operatortype_append(SCREEN_OT_animation_play);
-  WM_operatortype_append(SCREEN_OT_animation_pause);
-  WM_operatortype_append(SCREEN_OT_animation_cancel);
 
   /* New/delete. */
   WM_operatortype_append(SCREEN_OT_new);
@@ -8101,9 +8088,6 @@ void ED_keymap_screen(wmKeyConfig *keyconf)
 
   /* Screen General ------------------------------------------------ */
   WM_keymap_ensure(keyconf, "Screen", SPACE_EMPTY, RGN_TYPE_WINDOW);
-
-  /* Anim Playback ------------------------------------------------ */
-  WM_keymap_ensure(keyconf, "Frames", SPACE_EMPTY, RGN_TYPE_WINDOW);
 
   /* dropbox for entire window */
   ListBaseT<wmDropBox> *lb = WM_dropboxmap_find("Window", SPACE_EMPTY, RGN_TYPE_WINDOW);

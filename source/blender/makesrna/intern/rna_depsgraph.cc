@@ -122,17 +122,6 @@ static PointerRNA rna_DepsgraphObjectInstance_parent_get(PointerRNA *ptr)
   return RNA_id_pointer_create(reinterpret_cast<ID *>(dupli_parent));
 }
 
-static PointerRNA rna_DepsgraphObjectInstance_particle_system_get(PointerRNA *ptr)
-{
-  RNA_DepsgraphIterator *di = static_cast<RNA_DepsgraphIterator *>(ptr->data);
-  DEGObjectIterData *deg_iter = static_cast<DEGObjectIterData *>(di->iter.data);
-  ParticleSystem *particle_system = nullptr;
-  if (deg_iter->dupli_object_current != nullptr) {
-    particle_system = deg_iter->dupli_object_current->particle_system;
-  }
-  return RNA_pointer_create_with_parent(*ptr, RNA_ParticleSystem, particle_system);
-}
-
 static void rna_DepsgraphObjectInstance_persistent_id_get(PointerRNA *ptr, int *persistent_id)
 {
   RNA_DepsgraphIterator *di = static_cast<RNA_DepsgraphIterator *>(ptr->data);
@@ -606,14 +595,6 @@ static void rna_def_depsgraph_instance(BlenderRNA *brna)
   RNA_def_property_clear_flag(prop, PROP_ANIMATABLE | PROP_EDITABLE);
   RNA_def_property_pointer_funcs(
       prop, "rna_DepsgraphObjectInstance_parent_get", nullptr, nullptr, nullptr);
-
-  prop = RNA_def_property(srna, "particle_system", PROP_POINTER, PROP_NONE);
-  RNA_def_property_struct_type(prop, "ParticleSystem");
-  RNA_def_property_clear_flag(prop, PROP_ANIMATABLE | PROP_EDITABLE);
-  RNA_def_property_ui_text(
-      prop, "Particle System", "Evaluated particle system that this object was instanced from");
-  RNA_def_property_pointer_funcs(
-      prop, "rna_DepsgraphObjectInstance_particle_system_get", nullptr, nullptr, nullptr);
 
   prop = RNA_def_property(srna, "persistent_id", PROP_INT, PROP_NONE);
   RNA_def_property_ui_text(

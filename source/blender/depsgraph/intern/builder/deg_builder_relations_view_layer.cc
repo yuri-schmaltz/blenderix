@@ -108,9 +108,6 @@ void DepsgraphRelationBuilder::build_view_layer(Scene *scene,
 
   build_scene_camera(scene);
   /* Rigidbody. */
-  if (scene->rigidbody_world != nullptr) {
-    build_rigidbody(scene);
-  }
   /* Scene's animation and drivers. */
   if (scene->adt != nullptr) {
     build_animdata(&scene->id);

@@ -2227,43 +2227,6 @@ void RNA_api_ui_layout(StructRNA *srna)
   RNA_def_function_flag(func, FUNC_USE_CONTEXT);
   RNA_def_function_ui_description(func, "Generates the UI layout for collection exporters");
 
-  func = RNA_def_function(srna, "template_constraints", "template_constraints");
-  RNA_def_function_flag(func, FUNC_USE_CONTEXT);
-  RNA_def_function_ui_description(func, "Generates the panels for the constraint stack");
-  RNA_def_boolean(func,
-                  "use_bone_constraints",
-                  true,
-                  "",
-                  "Add panels for bone constraints instead of object constraints");
-
-  func = RNA_def_function(
-      srna, "template_greasepencil_color", "template_greasepencil_color_preview");
-  RNA_def_function_flag(func, FUNC_USE_CONTEXT);
-  api_ui_item_rna_common(func);
-  RNA_def_int(
-      func, "rows", 0, 0, INT_MAX, "Number of thumbnail preview rows to display", "", 0, INT_MAX);
-  RNA_def_int(func,
-              "cols",
-              0,
-              0,
-              INT_MAX,
-              "Number of thumbnail preview columns to display",
-              "",
-              0,
-              INT_MAX);
-  RNA_def_float(func, "scale", 1.0f, 0.1f, 1.5f, "Scale of the image thumbnails", "", 0.5f, 1.0f);
-  RNA_def_enum(func,
-               "filter",
-               id_template_filter_items,
-               ui::TEMPLATE_ID_FILTER_ALL,
-               "",
-               "Optionally limit the items which can be selected");
-
-  func = RNA_def_function(srna, "template_constraint_header", "template_constraint_header");
-  RNA_def_function_ui_description(func, "Generates the header for constraint panels");
-  parm = RNA_def_pointer(func, "data", "Constraint", "", "Constraint data");
-  RNA_def_parameter_flags(parm, PROP_NEVER_NULL, PARM_REQUIRED | PARM_RNAPTR);
-
   func = RNA_def_function(srna, "template_curve_mapping", "template_curve_mapping");
   RNA_def_function_ui_description(
       func, "Item. A curve mapping widget used for e.g falloff curves for lights.");
@@ -2595,27 +2558,6 @@ void RNA_api_ui_layout(StructRNA *srna)
   RNA_def_function_flag(func, FUNC_USE_CONTEXT);
   RNA_def_float_array(
       func, "color", 4, node_socket_color_default, 0.0f, 1.0f, "Color", "", 0.0f, 1.0f);
-
-  func = RNA_def_function(srna, "template_cache_file", "rna_template_cache_file");
-  RNA_def_function_ui_description(
-      func, "Item(s). User interface for selecting cache files and their source paths");
-  RNA_def_function_flag(func, FUNC_USE_CONTEXT);
-  api_ui_item_rna_common(func);
-
-  func = RNA_def_function(
-      srna, "template_cache_file_velocity", "rna_template_cache_file_velocity");
-  RNA_def_function_ui_description(func, "Show cache files velocity properties");
-  api_ui_item_rna_common(func);
-
-  func = RNA_def_function(
-      srna, "template_cache_file_time_settings", "rna_template_cache_file_time_settings");
-  RNA_def_function_ui_description(func, "Show cache files time settings");
-  api_ui_item_rna_common(func);
-
-  func = RNA_def_function(srna, "template_cache_file_layers", "rna_template_uilist_flags");
-  RNA_def_function_ui_description(func, "Show cache files override layers properties");
-  RNA_def_function_flag(func, FUNC_USE_CONTEXT);
-  api_ui_item_rna_common(func);
 
   func = RNA_def_function(srna, "template_recent_files", "rna_uiTemplateRecentFiles");
   RNA_def_function_ui_description(

@@ -59,7 +59,6 @@
 #include "BKE_mesh_legacy_convert.hh"
 #include "BKE_object.hh"
 #include "BKE_report.hh"
-#include "BKE_rigidbody.h"
 #include "BKE_scene.hh"
 
 #include "BKE_blendfile_link_append.hh"
@@ -958,22 +957,6 @@ static void loose_data_instantiate_obdata_process(LooseDataInstantiateContext *i
   }
 }
 
-static void loose_data_instantiate_object_rigidbody_postprocess(
-    LooseDataInstantiateContext *instantiate_context)
-{
-  BlendfileLinkAppendContext *lapp_context = instantiate_context->lapp_context;
-  Main *bmain = lapp_context->params->bmain;
-
-  /* Add rigid body objects and constraints to current RB world(s). */
-  for (BlendfileLinkAppendContextItem &item : lapp_context->items) {
-    ID *id = loose_data_instantiate_process_check(instantiate_context, &item);
-    if (id == nullptr || id->id_type() != ID_OB) {
-      continue;
-    }
-    BKE_rigidbody_ensure_local_object(bmain, reinterpret_cast<Object *>(id));
-  }
-}
-
 static void loose_data_instantiate(LooseDataInstantiateContext *instantiate_context)
 {
   if (instantiate_context->lapp_context->params->context.scene == nullptr) {
@@ -998,7 +981,6 @@ static void loose_data_instantiate(LooseDataInstantiateContext *instantiate_cont
     loose_data_instantiate_obdata_process(instantiate_context);
   }
 
-  loose_data_instantiate_object_rigidbody_postprocess(instantiate_context);
 
   BKE_main_id_tag_all(lapp_context->params->bmain, ID_TAG_DOIT, false);
 }

@@ -58,11 +58,6 @@ const EnumPropertyItem rna_enum_preference_section_items[] = {
      "Browse, install and manage extensions from remote and local repositories"},
     RNA_ENUM_ITEM_SEPR,
     {USER_SECTION_ADDONS, "ADDONS", 0, "Add-ons", "Manage add-ons installed via Extensions"},
-    {USER_SECTION_ASSETS,
-     "ASSETS",
-     0,
-     "Asset Libraries",
-     "Manage remote, local, and extension asset libraries"},
     {USER_SECTION_THEME, "THEMES", 0, "Themes", "Edit and save themes installed via Extensions"},
 #if 0 /* def WITH_USERDEF_WORKSPACES */
     RNA_ENUM_ITEM_SEPR,

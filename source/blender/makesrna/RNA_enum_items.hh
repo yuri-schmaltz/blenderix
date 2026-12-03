@@ -49,7 +49,6 @@ DEF_ENUM(rna_enum_region_type_items)
 DEF_ENUM(rna_enum_region_panel_category_items)
 DEF_ENUM(rna_enum_object_modifier_type_items)
 DEF_ENUM(rna_enum_constraint_type_items)
-DEF_ENUM(rna_enum_boidrule_type_items)
 DEF_ENUM(rna_enum_strip_scale_method_items)
 DEF_ENUM(rna_enum_strip_overlap_mode_items)
 DEF_ENUM(rna_enum_modifier_triangulate_quad_method_items)
@@ -93,9 +92,6 @@ DEF_ENUM(rna_enum_keying_flag_api_items)
 
 DEF_ENUM(rna_enum_fmodifier_type_items)
 
-DEF_ENUM(rna_enum_motionpath_bake_location_items)
-DEF_ENUM(rna_enum_motionpath_display_type_items)
-DEF_ENUM(rna_enum_motionpath_range_items)
 
 DEF_ENUM(rna_enum_event_value_items)
 DEF_ENUM(rna_enum_event_direction_items)
@@ -142,14 +138,10 @@ DEF_ENUM(rna_enum_object_rotation_mode_items)
 
 DEF_ENUM(rna_enum_object_type_curve_items)
 
-DEF_ENUM(rna_enum_rigidbody_object_type_items)
-DEF_ENUM(rna_enum_rigidbody_object_shape_items)
-DEF_ENUM(rna_enum_rigidbody_constraint_type_items)
 
 DEF_ENUM(rna_enum_object_axis_items)
 DEF_ENUM(rna_enum_object_axis_flip_items)
 
-DEF_ENUM(rna_enum_bake_pass_type_items)
 DEF_ENUM(rna_enum_bake_pass_filter_type_items)
 
 DEF_ENUM(rna_enum_keymap_propvalue_items)
@@ -245,7 +237,6 @@ DEF_ENUM(rna_enum_node_grease_pencil_merge_mode_items)
 DEF_ENUM(rna_enum_node_geometry_curve_handle_side_items)
 DEF_ENUM(rna_enum_node_geometry_mesh_circle_fill_type_items)
 
-DEF_ENUM(rna_enum_volume_grid_data_type_items)
 
 DEF_ENUM(rna_enum_collection_color_items)
 
@@ -265,7 +256,6 @@ DEF_ENUM(rna_enum_geometry_nodes_linear_gizmo_draw_style_items)
 
 DEF_ENUM(rna_enum_asset_import_method_items)
 
-DEF_ENUM(rna_enum_pointcloud_type_items)
 
 DEF_ENUM(rna_enum_project_variable_type_items)
 DEF_ENUM(rna_enum_project_variable_string_subtype_items)

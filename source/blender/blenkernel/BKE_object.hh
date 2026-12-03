@@ -341,7 +341,6 @@ void BKE_object_get_parent_matrix(const Object *ob, Object *par, float r_parentm
 void BKE_object_where_is_calc(Depsgraph *depsgraph, Scene *scene, Object *ob);
 void BKE_object_where_is_calc_ex(
     Depsgraph *depsgraph, Scene *scene, RigidBodyWorld *rbw, Object *ob, float r_originmat[3][3]);
-void BKE_object_where_is_calc_time(Depsgraph *depsgraph, Scene *scene, Object *ob, float ctime);
 /**
  * Calculate object transformation matrix without recalculating dependencies and
  * constraints -- assume dependencies are already solved by depsgraph.
@@ -675,22 +674,7 @@ Vector<float3> BKE_object_positions_for_kdtree(Object *ob, Vector<int> &r_orig_i
  */
 #define OBJECT_MODIFIER_UPDATE_SUBFRAME_RECURSION_DEFAULT 5
 
-/**
- * \note this function should eventually be replaced by depsgraph functionality.
- * Avoid calling this in new code unless there is a very good reason for it!
- */
-void BKE_object_modifier_update_subframe(Depsgraph *depsgraph,
-                                         Scene *scene,
-                                         Object *ob,
-                                         bool update_mesh,
-                                         int parent_recursion_limit,
-                                         float frame,
-                                         int /*ModifierType*/ modifier_type);
-
-/**
- * Call `update_or_tag_fn` on all objects which #BKE_object_modifier_update_subframe would update.
- * Used by the depsgraph to setup relations.
- */
+/** Visit the objects whose geometry can affect this modifier. */
 void BKE_object_modifier_update_subframe_only_callback(
     Object *ob,
     bool update_mesh,

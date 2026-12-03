@@ -67,7 +67,6 @@ Base *_setlooper_base_step(const Main &bmain, Scene **sce_iter, ViewLayer *view_
 
 Scene *BKE_scene_add(Main *bmain, const char *name);
 
-void BKE_scene_remove_rigidbody_object(Main *bmain, Scene *scene, Object *ob, bool free_us);
 
 /**
  * Check if there is any instance of the object in the scene.
@@ -278,7 +277,6 @@ bool BKE_scene_uses_shader_previews(const Scene *scene);
 void BKE_scene_copy_data_eevee(Scene *sce_dst, const Scene *sce_src);
 
 void BKE_scene_disable_color_management(Scene *scene);
-bool BKE_scene_check_rigidbody_active(const Scene *scene);
 
 int BKE_scene_num_threads(const Scene *scene);
 int BKE_render_num_threads(const RenderData *r);

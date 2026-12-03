@@ -1310,8 +1310,6 @@ void VIEW3D_OT_cursor3d(wmOperatorType *ot)
 static const EnumPropertyItem prop_shading_type_items[] = {
     {OB_WIRE, "WIREFRAME", 0, "Wireframe", "Toggle wireframe shading"},
     {OB_SOLID, "SOLID", 0, "Solid", "Toggle solid shading"},
-    {OB_MATERIAL, "MATERIAL", 0, "Material Preview", "Toggle material preview shading"},
-    {OB_RENDER, "RENDERED", 0, "Rendered", "Toggle rendered shading"},
     {0, nullptr, 0, nullptr, nullptr},
 };
 
@@ -1337,7 +1335,7 @@ static wmOperatorStatus toggle_shading_exec(bContext *C, wmOperator *op)
     eDrawType *prev_type = ((type == OB_WIRE) ? &v3d->shading.prev_type_wire :
                                                 &v3d->shading.prev_type);
     if (v3d->shading.type == type) {
-      if (*prev_type == type || !ELEM(*prev_type, OB_WIRE, OB_SOLID, OB_MATERIAL, OB_RENDER)) {
+      if (*prev_type == type || !ELEM(*prev_type, OB_WIRE, OB_SOLID)) {
         *prev_type = OB_SOLID;
       }
       v3d->shading.type = *prev_type;
@@ -1368,7 +1366,7 @@ void VIEW3D_OT_toggle_shading(wmOperatorType *ot)
   ot->poll = ED_operator_view3d_active;
 
   prop = RNA_def_enum(
-      ot->srna, "type", prop_shading_type_items, 0, "Type", "Shading type to toggle");
+      ot->srna, "type", prop_shading_type_items, OB_WIRE, "Type", "Shading type to toggle");
   RNA_def_property_flag(prop, PROP_SKIP_SAVE);
 }
 

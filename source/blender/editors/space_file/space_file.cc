@@ -906,7 +906,7 @@ static int file_space_subtype_get(ScrArea *area)
   return sfile->browse_mode;
 }
 
-static void file_space_subtype_set(ScrArea *area, int value)
+static void file_space_subtype_set(ScrArea *area, int /*value*/)
 {
   SpaceFile *sfile = area->spacedata.first_as<SpaceFile>();
   /* Force re-init. */
@@ -915,12 +915,12 @@ static void file_space_subtype_set(ScrArea *area, int value)
   }
 
   /* Exit all data specific to the current browse mode when that changes. */
-  if (sfile->browse_mode != eFileBrowse_Mode(value)) {
+  if (sfile->browse_mode != FILE_BROWSE_MODE_FILES) {
     wmWindowManager *wm = G_MAIN->wm.first();
     file_exit(wm, area);
   }
 
-  sfile->browse_mode = eFileBrowse_Mode(value);
+  sfile->browse_mode = FILE_BROWSE_MODE_FILES;
 }
 
 static void file_space_subtype_item_extend(bContext * /*C*/, EnumPropertyItem **item, int *totitem)
@@ -984,6 +984,7 @@ static void file_space_blend_read_data(BlendDataReader *reader, SpaceLink *sl)
   sfile->previews_timer = nullptr;
   sfile->tags = eFileTags{};
   sfile->runtime = nullptr;
+  sfile->browse_mode = FILE_BROWSE_MODE_FILES;
   BLO_read_struct(reader, FileSelectParams, &sfile->params);
   BLO_read_struct(reader, FileAssetSelectParams, &sfile->asset_params);
   if (sfile->params) {

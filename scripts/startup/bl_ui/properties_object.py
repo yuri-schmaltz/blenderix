@@ -150,7 +150,6 @@ class OBJECT_PT_relations(ObjectButtonsPanel, Panel):
             col.prop(ob, "parent_vertices", text="Parent Vertices")
             sub.prop(ob, "use_parent_final_indices")
         sub.active = (parent is not None)
-        sub.prop(ob, "use_camera_lock_parent")
 
         col.separator()
 
@@ -332,39 +331,6 @@ class OBJECT_PT_instancing_size(ObjectButtonsPanel, Panel):
         layout.prop(ob, "instance_faces_scale", text="Factor")
 
 
-class OBJECT_PT_lineart(ObjectButtonsPanel, Panel):
-    bl_label = "Line Art"
-    bl_options = {'DEFAULT_CLOSED'}
-    bl_order = 10
-
-    @classmethod
-    def poll(cls, context):
-        ob = context.object
-        return (ob.type in {'MESH', 'FONT', 'CURVE', 'SURFACE', 'CURVES'})
-
-    def draw(self, context):
-        layout = self.layout
-        ob = context.object
-        lineart = ob.lineart
-
-        layout.use_property_split = True
-
-        layout.prop(lineart, "usage")
-        layout.use_property_split = True
-
-        row = layout.row(heading="Override Crease")
-        row.prop(lineart, "use_crease_override", text="")
-        subrow = row.row()
-        subrow.active = lineart.use_crease_override
-        subrow.prop(lineart, "crease_threshold", slider=True, text="")
-
-        row = layout.row(heading="Intersection Priority")
-        row.prop(lineart, "use_intersection_priority_override", text="")
-        subrow = row.row()
-        subrow.active = lineart.use_intersection_priority_override
-        subrow.prop(lineart, "intersection_priority", text="")
-
-
 class OBJECT_PT_visibility(ObjectButtonsPanel, Panel):
     bl_label = "Visibility"
     bl_options = {'DEFAULT_CLOSED'}
@@ -392,39 +358,6 @@ class OBJECT_PT_visibility(ObjectButtonsPanel, Panel):
 
         col = layout.column(heading="Show In")
         col.prop(ob, "hide_viewport", text="Viewports", toggle=False, invert_checkbox=True)
-        col.prop(ob, "hide_render", text="Renders", toggle=False, invert_checkbox=True)
-
-        if context.engine == 'BLENDER_EEVEE':
-            if ob.type in {'MESH', 'CURVE', 'SURFACE', 'META', 'FONT', 'CURVES', 'POINTCLOUD', 'VOLUME'}:
-                layout.separator()
-                col = layout.column(heading="Ray Visibility")
-                col.prop(ob, "visible_camera", text="Camera", toggle=False)
-                col.prop(ob, "visible_shadow", text="Shadow", toggle=False)
-                col.prop(ob, "visible_raycast", text="Raycast", toggle=False)
-
-            if ob.type in {'LIGHT'}:
-                layout.separator()
-                col = layout.column(heading="Ray Visibility")
-                col.prop(ob, "visible_camera", text="Camera", toggle=False)
-                col.prop(ob, "visible_diffuse", text="Diffuse", toggle=False)
-                col.prop(ob, "visible_glossy", text="Glossy", toggle=False)
-                col.prop(ob, "visible_transmission", text="Transmission", toggle=False)
-                col.prop(ob, "visible_volume_scatter", text="Volume Scatter", toggle=False)
-
-            if ob.type in {'MESH', 'CURVE', 'SURFACE', 'META', 'FONT', 'CURVES', 'POINTCLOUD', 'VOLUME'}:
-                layout.separator()
-                col = layout.column(heading="Light Probes")
-                col.prop(ob, "hide_probe_volume", text="Volume", toggle=False, invert_checkbox=True)
-                col.prop(ob, "hide_probe_sphere", text="Sphere", toggle=False, invert_checkbox=True)
-                col.prop(ob, "hide_probe_plane", text="Plane", toggle=False, invert_checkbox=True)
-
-        if ob.type == 'GREASEPENCIL':
-            col = layout.column(heading="Grease Pencil")
-            col.prop(ob, "use_grease_pencil_lights", toggle=False)
-
-        layout.separator()
-        col = layout.column(heading="Mask")
-        col.prop(ob, "is_holdout", toggle=False)
 
 
 def has_geometry_visibility(ob):
@@ -518,7 +451,6 @@ classes = (
     OBJECT_PT_shading,
     OBJECT_PT_shadow_terminator,
     OBJECT_PT_visibility,
-    OBJECT_PT_lineart,
     OBJECT_PT_custom_props,
 )
 

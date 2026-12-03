@@ -3,6 +3,7 @@ name: Mesh-Only Build (main)
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -102,6 +103,7 @@ jobs:
         run: |
           cmake --build ../build --target bf_intern_dualcon --parallel
           cmake --build ../build --parallel
+          cmake --build ../build --target blender blender_test --parallel
 
       - name: Run C++ unit tests
         run: ctest --test-dir ../build --output-on-failure --timeout 120
@@ -143,3 +145,14 @@ jobs:
           path: ${{ runner.temp }}/blenderix-linux-x86_64.tar.gz
           if-no-files-found: error
           compression-level: 0
+
+      - name: Audit strict links
+        run: bash build_files/ci/audit_strict_links.sh ../build "$RUNNER_TEMP/strict-link"
+
+      - name: Upload strict link reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: strict-link-reports
+          path: ${{ runner.temp }}/strict-link/
+          if-no-files-found: warn

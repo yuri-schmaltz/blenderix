@@ -2068,11 +2068,6 @@ static void rna_Scene_use_nodes_set(PointerRNA * /*ptr*/, const bool /*use_nodes
   return;
 }
 
-static void rna_Physics_relations_update(Main *bmain, Scene * /*scene*/, PointerRNA * /*ptr*/)
-{
-  DEG_relations_tag_update(bmain);
-}
-
 static void rna_Physics_update(Main * /*bmain*/, Scene * /*scene*/, PointerRNA *ptr)
 {
   Scene *scene = id_cast<Scene *>(ptr->owner_id);
@@ -8704,13 +8699,6 @@ void RNA_def_scene(BlenderRNA *brna)
       "All Keying Sets available for use (Builtins and Absolute Keying Sets for this Scene)");
   RNA_def_property_update(prop, NC_SCENE | ND_KEYINGSET, nullptr);
   rna_def_scene_keying_sets_all(brna, prop);
-
-  /* Rigid Body Simulation */
-  prop = RNA_def_property(srna, "rigidbody_world", PROP_POINTER, PROP_NONE);
-  RNA_def_property_pointer_sdna(prop, nullptr, "rigidbody_world");
-  RNA_def_property_struct_type(prop, "RigidBodyWorld");
-  RNA_def_property_ui_text(prop, "Rigid Body World", "");
-  RNA_def_property_update(prop, NC_SCENE, "rna_Physics_relations_update");
 
   /* Tool Settings */
   prop = RNA_def_property(srna, "tool_settings", PROP_POINTER, PROP_NONE);

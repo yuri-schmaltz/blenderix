@@ -88,14 +88,6 @@ def _template_items_object_subdivision_set():
 
 def _template_items_animation():
     return [
-        ("screen.frame_offset", {"type": 'LEFT_ARROW', "value": 'PRESS'},
-         {"properties": [("delta", -1)]}),
-        ("screen.frame_offset", {"type": 'RIGHT_ARROW', "value": 'PRESS'},
-         {"properties": [("delta", 1)]}),
-        ("screen.frame_jump", {"type": 'RIGHT_ARROW', "value": 'PRESS', "ctrl": True},
-         {"properties": [("end", True)]}),
-        ("screen.frame_jump", {"type": 'LEFT_ARROW', "value": 'PRESS', "ctrl": True},
-         {"properties": [("end", False)]}),
 
     ]
 
@@ -215,7 +207,6 @@ def km_screen(params):
         ("screen.repeat_last", {"type": 'G', "value": 'PRESS', "repeat": True}, None),
         # Animation
         ("screen.userpref_show", {"type": 'COMMA', "value": 'PRESS', "ctrl": True}, None),
-        ("screen.animation_step", {"type": 'TIMER0', "value": 'ANY', "any": True}, None),
         ("screen.region_blend", {"type": 'TIMERREGION', "value": 'ANY', "any": True}, None),
         # Full screen and cycling
         ("screen.space_context_cycle", {"type": 'TAB', "value": 'PRESS', "ctrl": True},
@@ -227,14 +218,11 @@ def km_screen(params):
         ("file.execute", {"type": 'NUMPAD_ENTER', "value": 'PRESS'}, None),
         ("file.cancel", {"type": 'ESC', "value": 'PRESS'}, None),
         # Asset Catalog undo is only available in the asset browser, and should take priority over `ed.undo`.
-        ("asset.catalog_undo", {"type": 'Z', "value": 'PRESS', "ctrl": True, "repeat": True}, None),
-        ("asset.catalog_redo", {"type": 'Z', "value": 'PRESS', "ctrl": True, "shift": True, "repeat": True}, None),
         # Undo
         ("ed.undo", {"type": 'Z', "value": 'PRESS', "ctrl": True, "repeat": True}, None),
         ("ed.redo", {"type": 'Z', "value": 'PRESS', "shift": True, "ctrl": True, "repeat": True}, None),
         ("ed.undo_history", {"type": 'Z', "value": 'PRESS', "alt": True, "ctrl": True}, None),
         # Render
-        ("render.view_cancel", {"type": 'ESC', "value": 'PRESS'}, None),
     ])
 
     return keymap
@@ -270,7 +258,6 @@ def km_screen_editing(params):
         ("screen.area_move", {"type": 'LEFTMOUSE', "value": 'PRESS', "ctrl": True},
          {"properties": [("snap", True)]}),
         ("screen.area_options", {"type": 'RIGHTMOUSE', "value": 'PRESS'}, None),
-        ("render.view_cancel", {"type": 'ESC', "value": 'PRESS'}, None),
     ])
 
     return keymap
@@ -394,13 +381,6 @@ def km_user_interface(params):
         ("ui.copy_data_path_button", {"type": 'C', "value": 'PRESS', "ctrl": True, "alt": True},
          {"properties": [("full_path", True)]}),
         # Frames and drivers.
-        ("anim.keyframe_insert_button", {"type": 'S', "value": 'PRESS'}, None),
-        ("anim.keyframe_delete_button", {"type": 'S', "value": 'PRESS', "alt": True}, None),
-        ("anim.keyframe_clear_button", {"type": 'S', "value": 'PRESS', "shift": True, "alt": True}, None),
-        ("anim.driver_button_add", {"type": 'D', "value": 'PRESS'}, None),
-        ("anim.driver_button_remove", {"type": 'D', "value": 'PRESS', "alt": True}, None),
-        ("anim.keyingset_button_add", {"type": 'K', "value": 'PRESS'}, None),
-        ("anim.keyingset_button_remove", {"type": 'K', "value": 'PRESS', "alt": True}, None),
         ("ui.view_item_select", {"type": 'LEFTMOUSE', "value": 'PRESS'}, None),
         ("ui.view_scroll", {"type": 'WHEELUPMOUSE', "value": 'ANY'}, None),
         ("ui.view_scroll", {"type": 'WHEELDOWNMOUSE', "value": 'ANY'}, None),
@@ -436,16 +416,6 @@ def km_property_editor(params):
         ("object.modifier_remove", {"type": 'BACK_SPACE', "value": 'PRESS'}, {"properties": [("report", True)]}),
         ("object.modifier_remove", {"type": 'DEL', "value": 'PRESS'}, {"properties": [("report", True)]}),
         ("object.modifier_copy", {"type": 'D', "value": 'PRESS', "ctrl": True}, None),
-        # ShaderFX panels
-        ("object.shaderfx_remove", {"type": 'BACK_SPACE', "value": 'PRESS'}, {"properties": [("report", True)]}),
-        ("object.shaderfx_remove", {"type": 'DEL', "value": 'PRESS'}, {"properties": [("report", True)]}),
-        ("objectshaderfx_copy", {"type": 'D', "value": 'PRESS', "ctrl": True}, None),
-        # Constraint panels
-        ("constraint.delete", {"type": 'BACK_SPACE', "value": 'PRESS'}, {"properties": [("report", True)]}),
-        ("constraint.delete", {"type": 'DEL', "value": 'PRESS'}, {"properties": [("report", True)]}),
-        ("constraint.copy", {"type": 'D', "value": 'PRESS', "ctrl": True}, None),
-        # Strip modifiers
-        ("sequencer.strip_modifier_set_active", {"type": 'LEFTMOUSE', "value": 'PRESS'}, None),
     ])
 
     return keymap
@@ -527,12 +497,6 @@ def km_outliner(params):
         ("outliner.select_all", {"type": 'A', "value": 'PRESS', "ctrl": True,
          "shift": True}, {"properties": [("action", 'DESELECT')]}),
         ("outliner.select_all", {"type": 'I', "value": 'PRESS', "ctrl": True}, {"properties": [("action", 'INVERT')]}),
-        ("outliner.keyingset_add_selected", {"type": 'K', "value": 'PRESS'}, None),
-        ("outliner.keyingset_remove_selected", {"type": 'K', "value": 'PRESS', "alt": True}, None),
-        ("anim.keyframe_insert", {"type": 'S', "value": 'PRESS'}, None),
-        ("anim.keyframe_delete", {"type": 'S', "value": 'PRESS', "alt": True}, None),
-        ("outliner.drivers_add_selected", {"type": 'D', "value": 'PRESS', "ctrl": True}, None),
-        ("outliner.drivers_delete_selected", {"type": 'D', "value": 'PRESS', "ctrl": True, "alt": True}, None),
         ("outliner.delete", {"type": 'BACK_SPACE', "value": 'PRESS'}, None),
         ("outliner.delete", {"type": 'DEL', "value": 'PRESS'}, None),
         op_menu("OBJECT_MT_move_to_collection", {"type": 'G', "value": 'PRESS', "ctrl": True}),
@@ -565,8 +529,6 @@ def km_view3d_generic(_params):
          {"properties": [("data_path", "space_data.show_region_toolbar")]}),
         ("wm.context_toggle", {"type": 'RIGHT_BRACKET', "value": 'PRESS', "ctrl": True},
          {"properties": [("data_path", "space_data.show_region_ui")]}),
-        ("wm.context_toggle", {"type": 'SPACE', "value": 'PRESS', "shift": True},
-         {"properties": [("data_path", "space_data.show_region_asset_shelf")]}),
     ])
 
     return keymap
@@ -632,7 +594,6 @@ def km_view3d(params):
         ("view3d.view_all", {"type": 'A', "value": 'PRESS', "shift": True},
          {"properties": [("use_all_regions", True), ("center", False)]}),
         # Numpad views.
-        ("view3d.view_camera", {"type": 'F4', "value": 'PRESS'}, None),
         ("view3d.view_axis", {"type": 'F1', "value": 'PRESS'},
          {"properties": [("type", 'FRONT')]}),
         ("view3d.view_axis", {"type": 'F2', "value": 'PRESS'},
@@ -706,51 +667,6 @@ def km_view3d(params):
     return keymap
 
 
-def km_markers(params):
-    items = []
-    keymap = (
-        "Markers",
-        {"space_type": 'EMPTY', "region_type": 'WINDOW'},
-        {"items": items},
-    )
-
-    items.extend([
-        ("wm.search_menu", {"type": 'TAB', "value": 'PRESS'}, None),
-        ("marker.add", {"type": 'M', "value": 'PRESS'}, None),
-        ("marker.move", {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG'}, None),
-        ("marker.duplicate", {"type": 'D', "value": 'PRESS', "ctrl": True}, None),
-        ("marker.select", {"type": 'LEFTMOUSE', "value": 'PRESS'}, None),
-        ("marker.select", {"type": 'LEFTMOUSE', "value": 'PRESS', "shift": True},
-         {"properties": [("extend", True)]}),
-        ("marker.select", {"type": 'LEFTMOUSE', "value": 'PRESS', "ctrl": True},
-         {"properties": [("extend", False), ("camera", True)]}),
-        ("marker.select", {"type": 'LEFTMOUSE', "value": 'PRESS', "shift": True, "ctrl": True},
-         {"properties": [("extend", True), ("camera", True)]}),
-        ("marker.select_leftright",
-         {"type": params.select_mouse, "value": 'CLICK', "ctrl": True},
-         {"properties": [("mode", 'CLICK_SIDE'), ("extend", False)]}),
-        ("marker.select_leftright",
-         {"type": params.select_mouse, "value": 'CLICK', "ctrl": True, "shift": True},
-         {"properties": [("mode", 'CLICK_SIDE'), ("extend", True)]}),
-        ("marker.select_leftright", {"type": 'LEFT_BRACKET', "value": 'PRESS'},
-         {"properties": [("mode", 'LEFT'), ("extend", False)]}),
-        ("marker.select_leftright", {"type": 'RIGHT_BRACKET', "value": 'PRESS'},
-         {"properties": [("mode", 'RIGHT'), ("extend", False)]}),
-        ("marker.select_box", {"type": 'Q', "value": 'PRESS'}, None),
-        ("marker.select_all", {"type": 'A', "value": 'PRESS', "ctrl": True}, {"properties": [("action", 'SELECT')]}),
-        ("marker.select_all", {"type": 'A', "value": 'PRESS', "ctrl": True,
-         "shift": True}, {"properties": [("action", 'DESELECT')]}),
-        ("marker.select_all", {"type": 'I', "value": 'PRESS', "ctrl": True}, {"properties": [("action", 'INVERT')]}),
-        ("marker.delete", {"type": 'BACK_SPACE', "value": 'PRESS'}, None),
-        ("marker.delete", {"type": 'DEL', "value": 'PRESS'}, {"properties": [("confirm", False)]}),
-        op_panel("TOPBAR_PT_name_marker", {"type": 'RET', "value": 'PRESS'}, [("keep_open", False)]),
-        op_panel("TOPBAR_PT_name_marker", {"type": 'LEFTMOUSE', "value": 'DOUBLE_CLICK'}, [("keep_open", False)]),
-        ("marker.move", {"type": 'W', "value": 'PRESS'}, None),
-    ])
-
-    return keymap
-
-
 def km_info(params):
     items = []
     keymap = (
@@ -813,8 +729,6 @@ def km_file_browser(params):
          {"properties": [("data_path", "space_data.params.display_type"), ("value", 'THUMBNAIL')]}),
         # The two refresh operators have polls excluding each other (so only one is available depending on context).
         ("file.refresh", {"type": 'R', "value": 'PRESS', "ctrl": True}, None),
-        ("asset.library_refresh", {"type": 'R', "value": 'PRESS', "ctrl": True}, None),
-        ("asset.library_reload_listing", {"type": 'R', "value": 'PRESS', "shift": True}, None),
         ("file.previous", {"type": 'BACK_SPACE', "value": 'PRESS'}, None),
         ("file.next", {"type": 'BACK_SPACE', "value": 'PRESS', "shift": True}, None),
         ("wm.context_toggle", {"type": 'H', "value": 'PRESS'},
@@ -865,8 +779,6 @@ def km_file_browser_main(params):
         ("file.mouse_execute", {"type": 'LEFTMOUSE', "value": 'DOUBLE_CLICK'}, None),
         # The two refresh operators have polls excluding each other (so only one is available depending on context).
         ("file.refresh", {"type": 'R', "value": 'PRESS', "ctrl": True}, None),
-        ("asset.library_refresh", {"type": 'R', "value": 'PRESS', "ctrl": True}, None),
-        ("asset.library_reload_listing", {"type": 'R', "value": 'PRESS', "shift": True}, None),
         ("file.select", {"type": 'LEFTMOUSE', "value": 'PRESS'},
          {"properties": [("open", False), ("deselect_all", True)]}),
         ("file.select", {"type": 'LEFTMOUSE', "value": 'CLICK', "ctrl": True},
@@ -911,7 +823,7 @@ def km_file_browser_main(params):
         ("file.highlight", {"type": 'MOUSEMOVE', "value": 'ANY', "any": True}, None),
         ("file.sort_column_ui_context", {"type": 'LEFTMOUSE', "value": 'PRESS', "any": True}, None),
         ("file.view_selected", {"type": 'F', "value": 'PRESS'}, None),
-        *_template_items_context_menu("ASSETBROWSER_MT_context_menu", {"type": 'RIGHTMOUSE', "value": 'PRESS'}),
+        *_template_items_context_menu("FILEBROWSER_MT_context_menu", {"type": 'RIGHTMOUSE', "value": 'PRESS'}),
     ])
 
     return keymap
@@ -944,118 +856,6 @@ def km_file_browser_buttons(params):
 
 
 # ------------------------------------------------------------------------------
-# Animation
-
-
-def km_frames(params):
-    items = []
-    keymap = (
-        "Frames",
-        {"space_type": 'EMPTY', "region_type": 'WINDOW'},
-        {"items": items},
-    )
-
-    items.extend([
-        # Frame offsets
-        ("screen.frame_jump", {"type": 'MEDIA_LAST', "value": 'PRESS'},
-         {"properties": [("end", True)]}),
-        ("screen.frame_jump", {"type": 'MEDIA_FIRST', "value": 'PRESS'},
-         {"properties": [("end", False)]}),
-        ("screen.animation_play", {"type": 'SPACE', "value": 'PRESS'}, None),
-        ("screen.animation_cancel", {"type": 'ESC', "value": 'PRESS'}, None),
-        ("screen.animation_play", {"type": 'MEDIA_PLAY', "value": 'PRESS'}, None),
-        ("screen.animation_cancel", {"type": 'MEDIA_STOP', "value": 'PRESS'}, None),
-    ])
-
-    return keymap
-
-
-def km_animation(params):
-    items = []
-    keymap = (
-        "Animation",
-        {"space_type": 'EMPTY', "region_type": 'WINDOW'},
-        {"items": items},
-    )
-
-    items.extend([
-        ("wm.context_toggle", {"type": 'T', "value": 'PRESS', "ctrl": True},
-         {"properties": [("data_path", "space_data.show_seconds")]}),
-    ])
-
-    return keymap
-
-
-def km_animation_channels(params):
-    items = []
-    keymap = (
-        "Animation Channels",
-        {"space_type": 'EMPTY', "region_type": 'WINDOW'},
-        {"items": items},
-    )
-
-    items.extend([
-        # Click select.
-        ("anim.channels_click", {"type": 'LEFTMOUSE', "value": 'PRESS'}, None),
-        ("anim.channels_click", {"type": 'LEFTMOUSE', "value": 'CLICK', "shift": True},
-         {"properties": [("extend_range", True)]}),
-        ("anim.channels_click", {"type": 'LEFTMOUSE', "value": 'CLICK', "ctrl": True},
-         {"properties": [("extend", True)]}),
-        ("anim.channels_click", {"type": 'LEFTMOUSE', "value": 'PRESS', "shift": True, "ctrl": True},
-         {"properties": [("children_only", True)]}),
-        # Rename.
-        ("anim.channels_rename", {"type": 'RET', "value": 'PRESS'}, None),
-        ("anim.channels_rename", {"type": 'LEFTMOUSE', "value": 'DOUBLE_CLICK'}, None),
-        # Select keys.
-        ("anim.channel_select_keys", {"type": 'LEFTMOUSE', "value": 'DOUBLE_CLICK'}, None),
-        ("anim.channel_select_keys", {"type": 'LEFTMOUSE', "value": 'DOUBLE_CLICK', "shift": True},
-         {"properties": [("extend", True)]}),
-        # Find (setting the name filter).
-        ("anim.channels_select_filter", {"type": 'F', "value": 'PRESS', "ctrl": True}, None),
-        # Selection.
-        ("anim.channels_select_all", {"type": 'A', "value": 'PRESS',
-         "ctrl": True}, {"properties": [("action", 'SELECT')]}),
-        ("anim.channels_select_all", {"type": 'A', "value": 'PRESS',
-         "ctrl": True, "shift": True}, {"properties": [("action", 'DESELECT')]}),
-        ("anim.channels_select_all", {"type": 'I', "value": 'PRESS',
-         "ctrl": True}, {"properties": [("action", 'INVERT')]}),
-        ("anim.channels_select_box", {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG'}, None),
-        ("anim.channels_select_box", {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": True, },
-         {"properties": [("extend", True)]}),
-        ("anim.channels_select_box", {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "ctrl": True, },
-         {"properties": [("deselect", True)]}),
-        # Delete.
-        ("anim.channels_delete", {"type": 'BACK_SPACE', "value": 'PRESS'}, None),
-        ("anim.channels_delete", {"type": 'DEL', "value": 'PRESS'}, None),
-        # Settings.
-        ("anim.channels_setting_toggle", {"type": 'W', "value": 'PRESS', "shift": True}, None),
-        ("anim.channels_setting_enable", {"type": 'W', "value": 'PRESS', "shift": True, "ctrl": True}, None),
-        ("anim.channels_setting_disable", {"type": 'W', "value": 'PRESS', "alt": True}, None),
-        ("anim.channels_editable_toggle", {"type": 'LEFTMOUSE', "value": 'DOUBLE_CLICK'}, None),
-        # Expand/collapse.
-        ("anim.channels_expand", {"type": 'RIGHT_ARROW', "value": 'PRESS'}, None),
-        ("anim.channels_collapse", {"type": 'LEFT_ARROW', "value": 'PRESS'}, None),
-        ("anim.channels_expand", {"type": 'NUMPAD_PLUS', "value": 'PRESS', "ctrl": True},
-         {"properties": [("all", False)]}),
-        ("anim.channels_collapse", {"type": 'NUMPAD_MINUS', "value": 'PRESS', "ctrl": True},
-         {"properties": [("all", False)]}),
-        # Move.
-        ("anim.channels_move", {"type": 'PAGE_UP', "value": 'PRESS', "repeat": True},
-         {"properties": [("direction", 'UP')]}),
-        ("anim.channels_move", {"type": 'PAGE_DOWN', "value": 'PRESS', "repeat": True},
-         {"properties": [("direction", 'DOWN')]}),
-        ("anim.channels_move", {"type": 'PAGE_UP', "value": 'PRESS', "shift": True},
-         {"properties": [("direction", 'TOP')]}),
-        ("anim.channels_move", {"type": 'PAGE_DOWN', "value": 'PRESS', "shift": True},
-         {"properties": [("direction", 'BOTTOM')]}),
-        # Group.
-        ("anim.channels_group", {"type": 'G', "value": 'PRESS', "ctrl": True}, None),
-        ("anim.channels_ungroup", {"type": 'G', "value": 'PRESS', "ctrl": True, "alt": True}, None),
-        # Menus.
-        *_template_items_context_menu("DOPESHEET_MT_channel_context_menu", {"type": 'RIGHTMOUSE', "value": 'PRESS'}),
-    ])
-
-    return keymap
 
 
 # ------------------------------------------------------------------------------
@@ -1165,18 +965,7 @@ def km_pose(params):
         ("pose.select_hierarchy", {"type": 'DOWN_ARROW', "value": 'PRESS', "shift": True, "repeat": True},
          {"properties": [("direction", 'CHILD'), ("extend", True)]}),
         ("pose.select_linked", {"type": 'L', "value": 'PRESS', "ctrl": True}, None),
-        ("anim.keyframe_insert", {"type": 'S', "value": 'PRESS', "shift": True}, None),
-        ("anim.keyframe_insert_by_name", {"type": 'S', "value": 'PRESS'},
-         {"properties": [("type", 'LocRotScale')]}),
-        ("anim.keyframe_insert_by_name", {"type": 'W', "value": 'PRESS', "shift": True},
-         {"properties": [("type", 'Location')]}),
-        ("anim.keyframe_insert_by_name", {"type": 'E', "value": 'PRESS', "shift": True},
-         {"properties": [("type", 'Rotation')]}),
-        ("anim.keyframe_insert_by_name", {"type": 'R', "value": 'PRESS', "shift": True},
-         {"properties": [("type", 'Scaling')]}),
 
-        ("anim.keyframe_delete_v3d", {"type": 'S', "value": 'PRESS', "alt": True}, None),
-        ("anim.keying_set_active_set", {"type": 'S', "value": 'PRESS', "shift": True, "ctrl": True, "alt": True}, None),
         *_template_items_context_menu("VIEW3D_MT_pose_context_menu", {"type": 'RIGHTMOUSE', "value": 'PRESS'}),
         op_menu("POSE_MT_selection_sets_select", {"type": 'W', "value": 'PRESS', "shift": True, "alt": True}),
         # Tools
@@ -1238,17 +1027,6 @@ def km_object_mode(params):
          {"properties": [("use_global", True), ("confirm", False)]}),
         ("object.duplicate_move", {"type": 'D', "value": 'PRESS', "ctrl": True}, None),
         # Keyframing
-        ("anim.keyframe_insert", {"type": 'S', "value": 'PRESS', "shift": True}, None),
-        ("anim.keyframe_insert_by_name", {"type": 'S', "value": 'PRESS'},
-         {"properties": [("type", 'LocRotScale')]}),
-        ("anim.keyframe_insert_by_name", {"type": 'W', "value": 'PRESS', "shift": True},
-         {"properties": [("type", 'Location')]}),
-        ("anim.keyframe_insert_by_name", {"type": 'E', "value": 'PRESS', "shift": True},
-         {"properties": [("type", 'Rotation')]}),
-        ("anim.keyframe_insert_by_name", {"type": 'R', "value": 'PRESS', "shift": True},
-         {"properties": [("type", 'Scaling')]}),
-        ("anim.keyframe_delete_v3d", {"type": 'S', "value": 'PRESS', "alt": True}, None),
-        ("anim.keying_set_active_set", {"type": 'S', "value": 'PRESS', "shift": True, "ctrl": True, "alt": True}, None),
         *_template_items_context_menu("VIEW3D_MT_object_context_menu", {"type": 'RIGHTMOUSE', "value": 'PRESS'}),
         op_menu("OBJECT_MT_move_to_collection", {"type": 'G', "value": 'PRESS', "ctrl": True}),
         op_menu("OBJECT_MT_link_to_collection", {"type": 'G', "value": 'PRESS', "shift": True, "ctrl": True}),
@@ -2348,16 +2126,10 @@ def generate_keymaps_impl(params=None):
         km_outliner(params),
         km_view3d_generic(params),
         km_view3d(params),
-        km_markers(params),
         km_info(params),
         km_file_browser(params),
         km_file_browser_main(params),
         km_file_browser_buttons(params),
-
-        # Animation.
-        km_frames(params),
-        km_animation(params),
-        km_animation_channels(params),
 
         # Modes.
         km_object_mode(params),

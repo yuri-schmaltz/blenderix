@@ -1060,7 +1060,7 @@ void ED_spacetype_buttons()
   art->layout = buttons_main_region_layout;
   art->draw = ED_region_panels_draw;
   art->listener = buttons_main_region_listener;
-  art->keymapflag = ED_KEYMAP_UI | ED_KEYMAP_FRAMES;
+  art->keymapflag = ED_KEYMAP_UI;
   art->lock = REGION_DRAW_LOCK_ALL;
   buttons_context_register(art);
   BLI_addhead(&st->regiontypes, art);
@@ -1078,7 +1078,7 @@ void ED_spacetype_buttons()
   art = MEM_new_zeroed<ARegionType>("spacetype buttons region");
   art->regionid = RGN_TYPE_HEADER;
   art->prefsizey = HEADERY;
-  art->keymapflag = ED_KEYMAP_UI | ED_KEYMAP_VIEW2D | ED_KEYMAP_FRAMES | ED_KEYMAP_HEADER;
+  art->keymapflag = ED_KEYMAP_UI | ED_KEYMAP_VIEW2D | ED_KEYMAP_HEADER;
 
   art->init = buttons_header_region_init;
   art->draw = buttons_header_region_draw;
@@ -1090,7 +1090,7 @@ void ED_spacetype_buttons()
   art->regionid = RGN_TYPE_NAV_BAR;
   art->prefsizex = AREAMINX;
   art->prefsizey = BUTTONS_NAV_BAR_HEIGHT;
-  art->keymapflag = ED_KEYMAP_UI | ED_KEYMAP_FRAMES | ED_KEYMAP_NAVBAR;
+  art->keymapflag = ED_KEYMAP_UI | ED_KEYMAP_NAVBAR;
   art->init = buttons_navigation_bar_region_init;
   art->draw = buttons_navigation_bar_region_draw;
   art->message_subscribe = buttons_navigation_bar_region_message_subscribe;

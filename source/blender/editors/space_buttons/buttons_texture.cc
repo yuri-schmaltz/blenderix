@@ -306,35 +306,8 @@ static void buttons_texture_users_from_context(ListBaseT<ButsTextureUser> *users
   }
 
   if (ob) {
-    ParticleSystem *psys = psys_get_current(ob);
-    MTex *mtex;
-    int a;
-
     /* modifiers */
     BKE_modifiers_foreach_tex_link(ob, buttons_texture_modifier_foreach, users);
-
-    /* particle systems */
-    if (psys && !limited_mode) {
-      for (a = 0; a < MAX_MTEX; a++) {
-        mtex = psys->part->mtex[a];
-
-        if (mtex) {
-          PropertyRNA *prop;
-
-          PointerRNA ptr = RNA_pointer_create_discrete(
-              &psys->part->id, RNA_ParticleSettingsTextureSlot, mtex);
-          prop = RNA_struct_find_property(&ptr, "texture");
-
-          buttons_texture_user_property_add(users,
-                                            &psys->part->id,
-                                            ptr,
-                                            prop,
-                                            N_("Particles"),
-                                            RNA_struct_ui_icon(RNA_ParticleSettings),
-                                            psys->name);
-        }
-      }
-    }
 
     /* field */
     if (ob->pd && ob->pd->forcefield == PFIELD_TEXTURE) {
@@ -460,19 +433,6 @@ static void template_texture_select(bContext *C, void *user_p, void * /*arg*/)
     tex = RNA_struct_is_a(texptr.type, RNA_Texture) ? static_cast<Tex *>(texptr.data) : nullptr;
 
     ct->texture = tex;
-
-    if (user->ptr.type == RNA_ParticleSettingsTextureSlot) {
-      /* stupid exception for particle systems which still uses influence
-       * from the old texture system, set the active texture slots as well */
-      ParticleSettings *part = id_cast<ParticleSettings *>(user->ptr.owner_id);
-      int a;
-
-      for (a = 0; a < MAX_MTEX; a++) {
-        if (user->ptr.data == part->mtex[a]) {
-          part->texact = a;
-        }
-      }
-    }
 
     if (sbuts && tex) {
       sbuts->preview = 1;

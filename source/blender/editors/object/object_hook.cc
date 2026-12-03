@@ -348,8 +348,6 @@ static wmOperatorStatus object_add_hook_selob_exec(bContext *C, wmOperator *op)
   ViewLayer *view_layer = CTX_data_view_layer(C);
   Object *obedit = CTX_data_edit_object(C);
   Object *obsel = nullptr;
-  const bool use_bone = RNA_boolean_get(op->ptr, "use_bone");
-  const int mode = use_bone ? OBJECT_ADDHOOK_SELOB_BONE : OBJECT_ADDHOOK_SELOB;
 
   CTX_DATA_BEGIN (C, Object *, ob, selected_objects) {
     if (ob != obedit) {
@@ -364,12 +362,9 @@ static wmOperatorStatus object_add_hook_selob_exec(bContext *C, wmOperator *op)
     return OPERATOR_CANCELLED;
   }
 
-  if (use_bone && obsel->type != OB_ARMATURE) {
-    BKE_report(op->reports, RPT_ERROR, "Cannot add hook bone for a non armature object");
-    return OPERATOR_CANCELLED;
-  }
-
-  if (add_hook_object(C, bmain, scene, view_layer, nullptr, obedit, obsel, mode, op->reports)) {
+  if (add_hook_object(
+          C, bmain, scene, view_layer, nullptr, obedit, obsel, OBJECT_ADDHOOK_SELOB, op->reports))
+  {
     WM_event_add_notifier(C, NC_OBJECT | ND_MODIFIER, obedit);
     return OPERATOR_FINISHED;
   }
@@ -389,12 +384,6 @@ void OBJECT_OT_hook_add_selob(wmOperatorType *ot)
 
   /* flags */
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;
-
-  RNA_def_boolean(ot->srna,
-                  "use_bone",
-                  false,
-                  "Active Bone",
-                  "Assign the hook to the hook object's active bone");
 }
 
 static wmOperatorStatus object_add_hook_newob_exec(bContext *C, wmOperator *op)

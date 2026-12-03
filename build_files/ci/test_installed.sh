@@ -6,6 +6,12 @@ work_dir=$(mktemp -d)
 trap 'rm -rf "$work_dir"' EXIT
 export BLENDERIX_SMOKE_FILE="$work_dir/cube.blend"
 
+"$blender" --help > "$work_dir/help.txt"
+if grep -Eq -- '--render-(anim|frame|format|output)|--frame-(start|end|jump)' "$work_dir/help.txt"; then
+    echo "Offline render arguments still appear in the help" >&2
+    exit 1
+fi
+
 "$blender" --background --factory-startup --python-exit-code 1 --python-expr '
 import bpy
 import math
@@ -60,6 +66,16 @@ remesh.mode = "SHARP"
 assert bpy.ops.object.modifier_apply(modifier=remesh.name) == {"FINISHED"}
 assert len(cube.data.vertices) > 26
 print("DualCon Remesh passed")
+
+bpy.ops.mesh.primitive_cube_add()
+masked = bpy.context.object
+group = masked.vertex_groups.new(name="Keep")
+group.add([0, 1, 2, 3], 1.0, "REPLACE")
+mask = masked.modifiers.new(name="Mask Smoke Test", type="MASK")
+mask.vertex_group = group.name
+evaluated = masked.evaluated_get(bpy.context.evaluated_depsgraph_get())
+assert len(masked.data.vertices) == 8 and len(evaluated.data.vertices) == 4
+print("Mesh Mask modifier passed")
 '
 
 "$blender" --background --factory-startup --python-exit-code 1 --python-expr '

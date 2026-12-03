@@ -556,12 +556,6 @@ bool ED_uvedit_live_unwrap_timer_check(const wmTimer * /*timer*/)
   return false;
 }
 
-struct RigidBodyWorld;
-bool BKE_rigidbody_check_sim_running(RigidBodyWorld * /*rbw*/, float /*ctime*/)
-{
-  return false;
-}
-
 void BKE_sculptsession_free_pbvh(Object & /*object*/)
 {
 }
@@ -696,9 +690,6 @@ void ED_render_view3d_update(Depsgraph * /*depsgraph*/,
 {
 }
 void DRW_engine_external_free(RegionView3D * /*rv3d*/)
-{
-}
-void BKE_rigidbody_ensure_local_object(Main * /*bmain*/, Object * /*ob*/)
 {
 }
 bool BKE_paint_select_elem_test(const Object * /*ob*/)

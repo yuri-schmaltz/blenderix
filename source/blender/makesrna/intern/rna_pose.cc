@@ -890,7 +890,6 @@ static void rna_def_pose_channel(BlenderRNA *brna)
   RNA_def_property_update(prop, 0, "rna_PoseChannel_name_update");
 
   /* Baked Bone Path cache data */
-  rna_def_motionpath_common(srna);
 
   /* Relationships to other bones */
   prop = RNA_def_property(srna, "bone", PROP_POINTER, PROP_NONE);
@@ -1613,7 +1612,6 @@ static void rna_def_pose(BlenderRNA *brna)
   RNA_define_lib_overridable(false);
 
   /* animviz */
-  rna_def_animviz_common(srna);
 
   RNA_api_pose(srna);
 }

@@ -363,7 +363,6 @@ class USERPREF_PT_interface_temporary_windows(InterfacePanel, CenterAlignMixIn, 
         view = prefs.view
 
         col = layout.column()
-        col.prop(view, "render_display_type", text="Render In")
         col.prop(view, "filebrowser_display_type", text="File Browser")
         col.prop(view, "preferences_display_type", text="Preferences")
 
@@ -483,27 +482,8 @@ class USERPREF_PT_edit_objects_duplicate_data(EditingPanel, CenterAlignMixIn, Pa
         flow = layout.grid_flow(row_major=False, columns=0, even_columns=True, even_rows=False, align=True)
 
         datablock_types = (
-            ("use_duplicate_action", "Action", 'ACTION', ""),
-            ("use_duplicate_armature", "Armature", 'OUTLINER_DATA_ARMATURE', ""),
-            ("use_duplicate_camera", "Camera", 'OUTLINER_DATA_CAMERA', ""),
-            ("use_duplicate_curve", "Curve", 'OUTLINER_DATA_CURVE', ""),
-            ("use_duplicate_curves", "Curves", 'OUTLINER_DATA_CURVES', ""),
-            ("use_duplicate_grease_pencil", "Grease Pencil", 'OUTLINER_OB_GREASEPENCIL', ""),
-            ("use_duplicate_lattice", "Lattice", 'OUTLINER_DATA_LATTICE', ""),
-            (None, None, None, None),
-            ("use_duplicate_light", "Light", 'OUTLINER_DATA_LIGHT', ""),
-            ("use_duplicate_lightprobe", "Light Probe", 'OUTLINER_DATA_LIGHTPROBE', ""),
             ("use_duplicate_material", "Material", 'MATERIAL_DATA', ""),
             ("use_duplicate_mesh", "Mesh", 'OUTLINER_DATA_MESH', ""),
-            ("use_duplicate_metaball", "Metaball", 'OUTLINER_DATA_META', ""),
-            ("use_duplicate_node_tree", "Node Tree", 'NODETREE', ""),
-            ("use_duplicate_particle", "Particle", 'PARTICLES', ""),
-            (None, None, None, None),
-            ("use_duplicate_pointcloud", "Point Cloud", 'OUTLINER_DATA_POINTCLOUD', ""),
-            ("use_duplicate_speaker", "Speaker", 'OUTLINER_DATA_SPEAKER', ""),
-            ("use_duplicate_surface", "Surface", 'OUTLINER_DATA_SURFACE', ""),
-            ("use_duplicate_text", "Text", 'OUTLINER_DATA_FONT', ""),
-            ("use_duplicate_volume", "Volume", 'OUTLINER_DATA_VOLUME', "i18n_contexts.id_id"),
         )
 
         col = flow.column()
@@ -1490,7 +1470,7 @@ class USERPREF_PT_file_paths_script_directories(FilePathsPanel, Panel):
 
 
 class USERPREF_PT_file_paths_render(FilePathsPanel, Panel):
-    bl_label = "Render"
+    bl_label = "Texture Cache"
     bl_parent_id = "USERPREF_PT_file_paths_data"
 
     def draw(self, context):
@@ -1502,8 +1482,6 @@ class USERPREF_PT_file_paths_render(FilePathsPanel, Panel):
 
         col = self.layout.column()
         col.prop(paths, "texture_cache_directory", text="Texture Cache")
-        col.prop(paths, "render_output_directory", text="Render Output")
-        col.prop(paths, "render_cache_directory", text="Render Cache")
 
 
 class USERPREF_PT_file_paths_applications(FilePathsPanel, Panel):
@@ -1519,9 +1497,6 @@ class USERPREF_PT_file_paths_applications(FilePathsPanel, Panel):
 
         col = layout.column()
         col.prop(paths, "image_editor", text="Image Editor")
-        col.prop(paths, "animation_player_preset", text="Animation Player")
-        if paths.animation_player_preset == 'CUSTOM':
-            col.prop(paths, "animation_player", text="Player")
 
 
 class USERPREF_PT_file_paths_development(FilePathsPanel, Panel):
@@ -2531,79 +2506,6 @@ class USERPREF_PT_addons(AddOnPanel, Panel):
                     row.label(text=addon_module_name, translate=False)
 
 
-# -----------------------------------------------------------------------------
-# Asset Panels
-
-class AssetsPanel:
-    bl_space_type = 'PREFERENCES'
-    bl_region_type = 'WINDOW'
-    bl_context = "assets"
-
-
-class USERPREF_PT_assets(AssetsPanel, Panel):
-    bl_label = "Assets"
-    bl_options = {'HIDE_HEADER'}
-
-    def draw(self, context):
-        prefs = context.preferences
-
-        # Check if the "Welcome" panel should be displayed.
-
-        if bpy.app.online_access or prefs.extensions.use_online_access_handled:
-            # Either online access is allowed, or the warning has already been dismissed. No need to draw.
-            return
-
-        has_online_essentials = prefs.asset_libraries.use_online_essentials
-        has_online_library = has_online_essentials or any(
-            library.enabled and library.use_remote_url for library in prefs.filepaths.asset_libraries)
-
-        if not has_online_library:
-            # No online libraries, so no need to draw.
-            return
-
-        layout = self.layout
-        layout_header, layout_panel = layout.panel("advanced", default_closed=False)
-        layout_header.label(text="Internet Access Required", icon='INTERNET_OFFLINE')
-
-        if layout_panel is None:
-            return
-
-        box = layout_panel.box()
-
-        # Text wrapping isn't supported, manually wrap.
-        for line in (
-                rpt_("Internet access is required to browse and download online assets."),
-                rpt_("You can adjust this later from \"System\" preferences."),
-        ):
-            box.label(text=line, translate=False)
-
-        # TODO: Link to the manual?
-        # row.operator(
-        #     "wm.url_open",
-        #     text="",
-        #     icon='URL',
-        #     emboss=False,
-        # ).url = (
-        #     "https://docs.blender.org/manual/"
-        #     "{:s}/{:d}.{:d}/editors/preferences/extensions.html#installing-extensions"
-        # ).format(
-        #     bpy.utils.manual_language_code(),
-        #     *bpy.app.version[:2],
-        # )
-
-        row = box.row()
-        props = row.operator("wm.context_set_boolean", text="Continue Offline", icon='X')
-        props.data_path = "preferences.extensions.use_online_access_handled"
-        props.value = True
-
-        # The only reason to prefer this over `screen.userpref_show`
-        # is it will be disabled when `--offline-mode` is forced with a useful error for why.
-
-
-# -----------------------------------------------------------------------------
-# Studio Light Panels
-
-
 class StudioLightPanel:
     bl_space_type = 'PREFERENCES'
     bl_region_type = 'WINDOW'
@@ -2778,12 +2680,7 @@ class USERPREF_PT_developer_tools(Panel):
                 ({"property": "override_auto_resync"}, ("blender/blender/issues/83811", "#83811")),
                 ({"property": "use_all_linked_data_direct"}, None),
                 ({"property": "use_recompute_usercount_on_save_debug"}, None),
-                ({"property": "show_asset_debug_info"}, None),
-                ({"property": "use_asset_indexing"}, None),
                 ({"property": "use_viewport_debug"}, None),
-                ({"property": "use_eevee_debug"}, None),
-                ({"property": "use_paint_debug"}, None),
-                ({"property": "use_video_decoding_debug"}, None),
                 ({"property": "use_extensions_debug"}, ("/blender/blender/issues/119521", "#119521")),
                 ({"property": "write_legacy_blend_file_format"}, ("/blender/blender/issues/129309", "#129309")),
                 ({"property": "no_data_block_packing"}, ("/blender/blender/issues/132167", "#132167")),
@@ -2818,35 +2715,6 @@ class USERPREF_PT_experimental_virtual_reality(ExperimentalPanel, Panel):
             ),
         )
 """
-
-
-class USERPREF_PT_experimental_new_features(ExperimentalPanel, Panel):
-    bl_label = "New Features"
-
-    def draw(self, context):
-        _draw_experimental_items(
-            self.layout,
-            context.preferences,
-            (
-                ({"property": "use_extended_asset_browser"},
-                 ("blender/blender/projects/10", "Pipeline, Assets & IO Project Page")),
-                ({"property": "use_shader_node_previews"}, ("blender/blender/issues/110353", "#110353")),
-            ),
-        )
-
-
-class USERPREF_PT_experimental_prototypes(ExperimentalPanel, Panel):
-    bl_label = "Prototypes"
-
-    def draw(self, context):
-        _draw_experimental_items(
-            self.layout,
-            context.preferences,
-            (
-                ({"property": "use_new_curves_tools"}, ("blender/blender/issues/68981", "#68981")),
-                ({"property": "use_3d_texture_paint"}, ("blender/blender/issues/156410", "#156410")),
-            ),
-        )
 
 
 # Keep this as tweaks can be useful to restore.
@@ -2953,7 +2821,6 @@ classes = (
     USERPREF_PT_extensions,
     USERPREF_PT_addons,
 
-    USERPREF_PT_assets,
 
     USERPREF_MT_extensions_active_repo,
     USERPREF_MT_extensions_active_repo_remove,
@@ -2968,8 +2835,6 @@ classes = (
     USERPREF_PT_ndof_settings,
     USERPREF_PT_addons_filter,
 
-    USERPREF_PT_experimental_new_features,
-    USERPREF_PT_experimental_prototypes,
     # USERPREF_PT_experimental_tweaks,
 
     USERPREF_PT_developer_tools,

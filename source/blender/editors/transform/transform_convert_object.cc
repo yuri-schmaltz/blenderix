@@ -20,7 +20,6 @@
 #include "BKE_library.hh"
 #include "BKE_object.hh"
 #include "BKE_pointcache.h"
-#include "BKE_rigidbody.h"
 #include "BKE_scene.hh"
 
 #include "ED_object.hh"
@@ -131,37 +130,8 @@ static void trans_obchild_in_obmode_update_all(TransInfo *t)
  */
 static void ObjectToTransData(TransInfo *t, TransData *td, TransDataExtension *td_ext, Object *ob)
 {
-  Scene *scene = t->scene;
   bool constinv;
   bool skip_invert = false;
-
-  if (t->mode != TFM_DUMMY && ob->rigidbody_object) {
-    float rot[3][3], scale[3];
-    float ctime = BKE_scene_ctime_get(scene);
-
-    /* Only use rigid body transform if simulation is running,
-     * avoids problems with initial setup of rigid bodies. */
-    if (BKE_rigidbody_check_sim_running(scene->rigidbody_world, ctime)) {
-
-      /* Save original object transform. */
-      copy_v3_v3(td_ext->oloc, ob->loc);
-
-      if (ob->rotmode > 0) {
-        copy_v3_v3(td_ext->orot, ob->rot);
-      }
-      else if (ob->rotmode == ROT_MODE_AXISANGLE) {
-        td_ext->orotAngle = ob->rotAngle;
-        copy_v3_v3(td_ext->orotAxis, ob->rotAxis);
-      }
-      else {
-        copy_qt_qt(td_ext->oquat, ob->quat);
-      }
-      /* Update object's loc/rot to get current rigid body transform. */
-      mat4_to_loc_rot_size(ob->loc, rot, scale, ob->object_to_world().ptr());
-      sub_v3_v3(ob->loc, ob->dloc);
-      BKE_object_mat3_to_rot(ob, rot, false); /* `drot` is already corrected here. */
-    }
-  }
 
   /* `axismtx` has the real orientation. */
   transform_orientations_create_from_axis(td->axismtx, UNPACK3(ob->object_to_world().ptr()));

@@ -374,19 +374,6 @@ void object_single_user_make(Main *bmain, Scene *scene, Object *ob);
 
 void single_obdata_user_make(Main *bmain, Scene *scene, Object *ob);
 
-/* object motion paths */
-
-/**
- * Clear motion paths for all objects.
- */
-void motion_paths_clear(bContext *C, bool only_selected);
-
-/**
- * Recalculate the motion paths on the given objects. This includes bones when recalculating
- * armature objects.
- */
-void motion_paths_recalc(bContext *C, Scene *scene, const Span<Object *> objects);
-
 /* constraints */
 /**
  * If object is in pose-mode, return active bone constraints, else object constraints.

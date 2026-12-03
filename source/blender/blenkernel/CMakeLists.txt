@@ -43,7 +43,6 @@ set(SRC
   intern/bake_geometry_nodes_modifier.cc
   intern/bake_geometry_nodes_modifier_pack.cc
   intern/bake_items_paths.cc
-  intern/bake_items_serialize.cc
   intern/bake_values.cc
   intern/blender.cc
   intern/blender_cli_command.cc

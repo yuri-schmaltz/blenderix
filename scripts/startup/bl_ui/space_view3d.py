@@ -7,7 +7,6 @@ from bpy.types import (
     Header,
     Menu,
     Panel,
-    SurfaceCurve
 )
 from bpy.app.translations import (
     pgettext_iface as iface_,
@@ -17,18 +16,8 @@ from bpy.app.translations import (
 
 
 def _toggle_xray_operator(layout, context, text=None):
-    # The X-ray toggle has to have special logic since it affects a different property in pose mode.
-    # See #70433 and #58661.
     view = context.space_data
-    obj = context.active_object
-    object_mode = 'OBJECT' if obj is None else obj.mode
-    has_pose_mode = (
-        (object_mode == 'POSE') or
-        (object_mode == 'WEIGHT_PAINT' and context.pose_object is not None)
-    )
-    if has_pose_mode:
-        draw_depressed = view.overlay.show_xray_bone
-    elif view.shading.type == 'WIREFRAME':
+    if view.shading.type == 'WIREFRAME':
         draw_depressed = view.shading.show_xray_wireframe
     else:
         draw_depressed = view.shading.show_xray
@@ -129,30 +118,6 @@ class VIEW3D_HT_tool_header(Header):
 
 
 
-def draw_topbar_grease_pencil_layer_panel(context, layout):
-    grease_pencil = context.object.data
-    layer = grease_pencil.layers.active
-    group = grease_pencil.layer_groups.active
-
-    icon = 'OUTLINER_DATA_GP_LAYER'
-    node_name = None
-    if layer or group:
-        icon = 'OUTLINER_DATA_GP_LAYER' if layer else 'GREASEPENCIL_LAYER_GROUP'
-        node_name = layer.name if layer else group.name
-
-        # Clamp long names otherwise the selector can get too wide.
-        max_width = 25
-        if len(node_name) > max_width:
-            node_name = node_name[:max_width - 5] + '..' + node_name[-3:]
-
-    sub = layout.row()
-    sub.popover(
-        panel="TOPBAR_PT_grease_pencil_layers",
-        text=node_name,
-        icon=icon,
-    )
-
-
 class VIEW3D_HT_header(Header):
     bl_space_type = 'VIEW_3D'
 
@@ -249,9 +214,6 @@ class VIEW3D_HT_header(Header):
             panel="VIEW3D_PT_proportional_edit",
         )
 
-        if object_mode == 'EDIT' and obj.type == 'GREASEPENCIL':
-            draw_topbar_grease_pencil_layer_panel(context, layout)
-
     def draw(self, context):
         layout = self.layout
 
@@ -294,8 +256,6 @@ class VIEW3D_HT_header(Header):
 
         # Contains buttons like Mode, Pivot, Layer, Mesh Select Mode...
 
-        # Grease Pencil
-
         overlay = view.overlay
 
         VIEW3D_MT_editor_menus.draw_collapsible(context, layout)
@@ -334,9 +294,6 @@ class VIEW3D_HT_header(Header):
         if mode_string == 'EDIT_MESH':
             sub.popover(panel="VIEW3D_PT_overlay_edit_mesh", text="", icon='EDITMODE_HLT')
 
-        if object_mode == 'OBJECT' and VIEW3D_PT_overlay_bones.is_using_wireframe(context):
-            sub.popover(panel="VIEW3D_PT_overlay_bones", text="", icon='POSE_HLT')
-
         row = layout.row()
         row.active = (object_mode == 'EDIT') or (shading.type in {'WIREFRAME', 'SOLID'})
 
@@ -346,21 +303,7 @@ class VIEW3D_HT_header(Header):
         row.prop_enum(shading, "type", 'WIREFRAME', text="")
         row.prop_enum(shading, "type", 'SOLID', text="")
         sub = row.row(align=True)
-        # TODO, currently render shading type ignores mesh two-side, until it's supported
-        # show the shading popover which shows double-sided option.
-
-        # sub.enabled = shading.type != 'RENDERED'
         sub.popover(panel="VIEW3D_PT_shading", text="")
-
-        # Pause the rendered viewport, for render engines that support it.
-        if shading.type == 'RENDERED':
-            rv3d = view.region_3d
-            if rv3d.support_pause_render:
-                layout.prop(
-                    rv3d, "pause_render",
-                    icon='PLAY' if rv3d.pause_render else 'PAUSE',
-                    text="",
-                )
 
         # Mode options ("Options" popover). This used to be drawn in the tool
         # settings row below this header.
@@ -454,7 +397,6 @@ class VIEW3D_MT_transform(VIEW3D_MT_transform_base, Menu):
             layout.operator("mesh.space_edge_loops_evenly", text="Space Edge Loops Evenly")
             layout.operator("mesh.relax_edge_loops", text="Relax Edge Loops")
             layout.operator("mesh.curve_edge_loops_between_selected", text="Curve Edge Loops Between Selected")
-            layout.operator("mesh.fit_edge_loops_to_annotation", text="Fit Edge Loops To Annotation")
             layout.operator("transform.skin_resize")
         elif context.mode in {'EDIT_CURVE', 'EDIT_GREASE_PENCIL', 'EDIT_CURVES', 'EDIT_POINTCLOUD'}:
             layout.operator("transform.transform", text="Radius").mode = 'CURVE_SHRINKFATTEN'
@@ -505,44 +447,6 @@ class VIEW3D_MT_transform_object(VIEW3D_MT_transform_base, Menu):
         layout.operator_context = 'INVOKE_REGION_WIN'
         layout.operator("object.transform_axis_target")
         """
-
-
-# Armature EditMode extensions to Transform menu
-class VIEW3D_MT_transform_armature(VIEW3D_MT_transform_base, Menu):
-    def draw(self, context):
-        layout = self.layout
-
-        # base menu
-        VIEW3D_MT_transform_base.draw(self, context)
-
-        # armature specific extensions follow...
-        obj = context.object
-        if obj.type == 'ARMATURE':
-            if obj.mode == 'EDIT':
-                layout.separator()
-
-                layout.operator("transform.vertex_warp", text="Warp")
-                layout.operator_context = 'EXEC_REGION_WIN'
-                layout.operator("transform.vertex_random", text="Randomize").offset = 0.1
-                layout.operator_context = 'INVOKE_REGION_WIN'
-            elif obj.mode == 'POSE':
-                layout.separator()
-
-                # Only show Align to Transform Orientation operator in pose mode, because in edit mode
-                # it might change the parent bone's length, or fail to align in certain cases.
-                layout.operator_context = 'EXEC_REGION_WIN'
-                layout.operator("transform.transform", text="Align to Transform Orientation").mode = 'ALIGN'
-                layout.operator_context = 'INVOKE_REGION_WIN'
-
-            if obj.data.display_type == 'BBONE':
-                layout.separator()
-                layout.operator("transform.transform", text="Scale BBone").mode = 'BONE_SIZE'
-
-            elif obj.data.display_type == 'ENVELOPE':
-                layout.separator()
-                layout.operator("transform.transform", text="Scale Envelope Distance").mode = 'BONE_ENVELOPE_DIST'
-                layout.operator("transform.transform", text="Scale Radius").mode = 'BONE_ENVELOPE'
-
 
 
 class VIEW3D_MT_mirror(Menu):
@@ -624,7 +528,6 @@ class VIEW3D_MT_view(Menu):
         layout.prop(view, "show_region_toolbar")
         layout.prop(view, "show_region_ui")
         layout.prop(view, "show_region_tool_header")
-        layout.prop(view, "show_region_asset_shelf")
         layout.prop(view, "show_region_hud")
 
         layout.separator()
@@ -639,11 +542,6 @@ class VIEW3D_MT_view(Menu):
         layout.operator("view3d.view_all").center = False
         layout.operator("view3d.view_persportho", text="Perspective/Orthographic")
         layout.menu("VIEW3D_MT_view_local")
-        layout.prop(view, "show_viewer", text="Viewer Node")
-
-        layout.separator()
-
-        layout.menu("VIEW3D_MT_view_cameras", text="Cameras")
 
         layout.separator()
         layout.menu("VIEW3D_MT_view_viewpoint")
@@ -670,24 +568,12 @@ class VIEW3D_MT_view_local(Menu):
         layout.operator("view3d.localview_remove_from")
 
 
-class VIEW3D_MT_view_cameras(Menu):
-    bl_label = "Cameras"
-
-    def draw(self, _context):
-        layout = self.layout
-
-        layout.operator("view3d.object_as_camera")
-        layout.operator("view3d.view_camera", text="Active Camera")
-        layout.operator("view3d.view_center_camera")
-
-
 class VIEW3D_MT_view_viewpoint(Menu):
     bl_label = "Viewpoint"
 
     def draw(self, _context):
         layout = self.layout
 
-        layout.operator("view3d.view_camera", text="Camera", text_ctxt=i18n_contexts.editor_view3d)
 
         layout.separator()
 
@@ -734,7 +620,6 @@ class VIEW3D_MT_view_navigation(Menu):
         layout.operator("view3d.zoom", text="Zoom Out").delta = -1
         layout.operator("view3d.zoom_border", text="Zoom Region...")
         layout.operator("view3d.dolly", text="Dolly View...")
-        layout.operator("view3d.zoom_camera_1_to_1", text="Zoom Camera 1:1")
 
         layout.separator()
 
@@ -749,11 +634,6 @@ class VIEW3D_MT_view_align(Menu):
         layout = self.layout
 
         layout.menu("VIEW3D_MT_view_align_selected")
-
-        layout.separator()
-
-        layout.operator("view3d.camera_to_view", text="Align Active Camera to View")
-        layout.operator("view3d.camera_to_view_selected", text="Align Active Camera to Selected")
 
         layout.separator()
 
@@ -807,11 +687,6 @@ class VIEW3D_MT_view_regions(Menu):
     def draw(self, _context):
         layout = self.layout
         layout.operator("view3d.clip_border", text="Clipping Region...")
-        layout.operator("view3d.render_border", text="Render Region...")
-
-        layout.separator()
-
-        layout.operator("view3d.clear_render_border")
 
 
 # ********** Select menus, suffix from context.mode **********
@@ -864,7 +739,6 @@ class VIEW3D_MT_select_object(Menu):
 
         layout.separator()
 
-        layout.operator("object.select_camera", text="Select Active Camera")
         layout.operator("object.select_mirror")
         layout.operator("object.select_random", text="Select Random")
 
@@ -1025,15 +899,6 @@ class VIEW3D_MT_select_edit_curve(Menu):
         layout.separator()
 
 
-        layout.separator()
-
-
-        layout.separator()
-
-
-        layout.separator()
-
-
 
 class VIEW3D_MT_select_edit_surface(Menu):
     bl_label = "Select"
@@ -1051,33 +916,12 @@ class VIEW3D_MT_select_edit_surface(Menu):
         layout.separator()
 
 
-        layout.separator()
-
-
-        layout.separator()
-
-
-        layout.separator()
-
-
 
 class VIEW3D_MT_select_edit_text(Menu):
     bl_label = "Select"
 
     def draw(self, _context):
         layout = self.layout
-
-
-        layout.separator()
-
-
-        layout.separator()
-
-
-        layout.separator()
-
-
-        layout.separator()
 
 
         layout.separator()
@@ -1096,9 +940,6 @@ class VIEW3D_MT_select_edit_metaball(Menu):
         layout.operator("view3d.select_box")
         layout.operator("view3d.select_circle")
         layout.operator_menu_enum("view3d.select_lasso", "mode")
-
-        layout.separator()
-
 
         layout.separator()
 
@@ -1123,82 +964,6 @@ class VIEW3D_MT_select_edit_lattice(Menu):
         layout.separator()
 
 
-        layout.separator()
-
-
-        layout.separator()
-
-
-
-class VIEW3D_MT_select_edit_armature(Menu):
-    bl_label = "Select"
-
-    def draw(self, _context):
-        layout = self.layout
-
-
-        layout.separator()
-
-        layout.operator("view3d.select_box")
-        layout.operator("view3d.select_circle")
-        layout.operator_menu_enum("view3d.select_lasso", "mode")
-
-        layout.separator()
-
-
-        layout.separator()
-
-
-        layout.separator()
-
-        layout.operator("object.select_pattern", text="Select Pattern...")
-
-        layout.separator()
-
-
-
-
-
-
-
-
-
-class VIEW3D_MT_select_edit_grease_pencil(Menu):
-    bl_label = "Select"
-
-    def draw(self, context):
-        layout = self.layout
-
-
-        layout.separator()
-
-        layout.operator("view3d.select_box", text="Box Select")
-        layout.operator("view3d.select_circle", text="Circle Select")
-        layout.operator_menu_enum("view3d.select_lasso", "mode")
-
-        layout.separator()
-
-
-        layout.separator()
-
-
-        layout.separator()
-
-
-        layout.separator()
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 class VIEW3D_MT_edit_curves_select_more_less(Menu):
     bl_label = "Select More/Less"
@@ -1217,13 +982,7 @@ class VIEW3D_MT_select_edit_curves(Menu):
 
         layout.separator()
 
-
-        layout.separator()
-
         layout.menu("VIEW3D_MT_edit_curves_select_more_less", text="More/Less")
-
-        layout.separator()
-
 
         layout.separator()
 
@@ -1382,7 +1141,6 @@ class VIEW3D_MT_object(Menu):
 
         layout.separator()
 
-        layout.menu("VIEW3D_MT_object_asset", icon='ASSET_MANAGER')
         layout.menu("VIEW3D_MT_object_collection")
 
         layout.separator()
@@ -1391,8 +1149,6 @@ class VIEW3D_MT_object(Menu):
         layout.menu("VIEW3D_MT_object_relations")
         layout.menu("VIEW3D_MT_object_parent")
         layout.menu("VIEW3D_MT_object_modifiers", icon='MODIFIER')
-        layout.menu("VIEW3D_MT_object_constraints", icon='CONSTRAINT')
-        layout.menu("VIEW3D_MT_object_track")
         layout.menu("VIEW3D_MT_make_links")
 
         layout.separator()
@@ -1401,15 +1157,6 @@ class VIEW3D_MT_object(Menu):
         if ob and ob.type in {'MESH', 'CURVE', 'FONT'}:
             layout.operator("object.shade_auto_smooth")
         layout.operator("object.shade_flat")
-
-        layout.separator()
-
-        layout.menu("VIEW3D_MT_object_animation")
-        layout.menu("VIEW3D_MT_object_rigid_body")
-
-        layout.separator()
-
-        layout.menu("VIEW3D_MT_object_quick_effects")
 
         layout.separator()
 
@@ -1425,41 +1172,6 @@ class VIEW3D_MT_object(Menu):
         layout.operator_context = 'EXEC_REGION_WIN'
         layout.operator("object.delete", text="Delete Global").use_global = True
         layout.operator("object.delete", text="Delete", icon='X').use_global = False
-
-
-
-class VIEW3D_MT_object_animation(Menu):
-    bl_label = "Animation"
-
-    def draw(self, _context):
-        layout = self.layout
-
-
-        layout.separator()
-
-
-        layout.separator()
-
-
-        layout.separator()
-
-
-
-class VIEW3D_MT_object_rigid_body(Menu):
-    bl_label = "Rigid Body"
-
-    def draw(self, _context):
-        layout = self.layout
-
-
-        layout.separator()
-
-
-        layout.separator()
-
-        layout.operator("object.visual_transform_apply", text="Apply Transformation")
-
-        layout.separator()
 
 
 
@@ -1572,9 +1284,6 @@ class VIEW3D_MT_object_context_menu(Menu):
 
         layout.separator()
 
-
-        layout.separator()
-
         layout.operator_context = 'EXEC_REGION_WIN'
         layout.operator("object.delete", text="Delete", icon='X').use_global = False
 
@@ -1637,7 +1346,6 @@ class VIEW3D_MT_object_apply(Menu):
             text="All Transforms to Deltas",
             text_ctxt=i18n_contexts.default,
         ).mode = 'ALL'
-        layout.operator("object.anim_transforms_to_deltas")
 
         layout.separator()
 
@@ -1680,20 +1388,6 @@ class VIEW3D_MT_object_parent(Menu):
         layout.operator_enum("object.parent_clear", "type")
 
 
-class VIEW3D_MT_object_track(Menu):
-    bl_label = "Track"
-    bl_translation_context = i18n_contexts.constraint
-
-    def draw(self, _context):
-        layout = self.layout
-
-        layout.operator_enum("object.track_set", "type")
-
-        layout.separator()
-
-        layout.operator_enum("object.track_clear", "type")
-
-
 class VIEW3D_MT_object_collection(Menu):
     bl_label = "Collection"
 
@@ -1716,61 +1410,21 @@ class VIEW3D_MT_object_collection(Menu):
         layout.operator("collection.objects_remove_active")
 
 
-class VIEW3D_MT_object_constraints(Menu):
-    bl_label = "Constraints"
-
-    def draw(self, _context):
-        layout = self.layout
-
-        layout.operator("object.constraint_add_with_targets")
-        layout.operator("object.constraints_copy")
-
-        layout.separator()
-
-        layout.operator("object.constraints_clear")
-
-
 class VIEW3D_MT_object_modifiers(Menu):
     bl_label = "Modifiers"
 
     def draw(self, _context):
         active_object = bpy.context.active_object
-        supported_types = {
-            'MESH',
-            'CURVE',
-            'CURVES',
-            'SURFACE',
-            'FONT',
-            'VOLUME',
-            'GREASEPENCIL',
-            'LATTICE',
-            'POINTCLOUD'}
-
         layout = self.layout
 
-        if active_object:
-            if active_object.type in supported_types:
-                layout.menu("OBJECT_MT_modifier_add", text="Add Modifier")
+        if active_object and active_object.type == 'MESH':
+            layout.menu("OBJECT_MT_modifier_add", text="Add Modifier")
 
         layout.operator("object.modifiers_copy_to_selected", text="Copy Modifiers to Selected Objects")
 
         layout.separator()
 
         layout.operator("object.modifiers_clear")
-
-
-class VIEW3D_MT_object_quick_effects(Menu):
-    bl_label = "Quick Effects"
-
-    def draw(self, context):
-        layout = self.layout
-
-        # NOTE: greying out the menu item would be better handled by the operator's poll function,
-        # however `execute` changes the active object & selection (adding curves objects),
-        # so a poll that checks for mesh objects fails on redo, see: #163934.
-        col = layout.column()
-        col.enabled = _has_selected_object_type(context, {'MESH'})
-        del col
 
 
 class VIEW3D_MT_object_showhide(Menu):
@@ -1800,14 +1454,6 @@ class VIEW3D_MT_object_cleanup(Menu):
 
 
 
-class VIEW3D_MT_object_asset(Menu):
-    bl_label = "Asset"
-
-    def draw(self, _context):
-        layout = self.layout
-
-
-
 class VIEW3D_MT_make_single_user(Menu):
     bl_label = "Make Single User"
 
@@ -1817,27 +1463,18 @@ class VIEW3D_MT_make_single_user(Menu):
 
         props = layout.operator("object.make_single_user", text="Object")
         props.object = True
-        props.obdata = props.material = props.animation = props.obdata_animation = False
+        props.obdata = props.material = False
 
         props = layout.operator("object.make_single_user", text="Object & Data")
         props.object = props.obdata = True
-        props.material = props.animation = props.obdata_animation = False
+        props.material = False
 
         props = layout.operator("object.make_single_user", text="Object & Data & Materials")
         props.object = props.obdata = props.material = True
-        props.animation = props.obdata_animation = False
 
         props = layout.operator("object.make_single_user", text="Materials")
         props.material = True
-        props.object = props.obdata = props.animation = props.obdata_animation = False
-
-        props = layout.operator("object.make_single_user", text="Object Animation")
-        props.animation = True
-        props.object = props.obdata = props.material = props.obdata_animation = False
-
-        props = layout.operator("object.make_single_user", text="Object Data Animation")
-        props.obdata_animation = props.obdata = True
-        props.object = props.material = props.animation = False
+        props.object = props.obdata = False
 
 
 class VIEW3D_MT_object_convert(Menu):
@@ -1877,8 +1514,7 @@ class VIEW3D_MT_hook(Menu):
         layout = self.layout
         layout.operator_context = 'EXEC_AREA'
         layout.operator("object.hook_add_newob")
-        layout.operator("object.hook_add_selob").use_bone = False
-        layout.operator("object.hook_add_selob", text="Hook to Selected Object Bone").use_bone = True
+        layout.operator("object.hook_add_selob")
 
         if any([mod.type == 'HOOK' for mod in context.active_object.modifiers]):
             layout.separator()
@@ -1922,154 +1558,6 @@ class VIEW3D_MT_vertex_group(Menu):
             layout.operator("object.vertex_group_remove", text="Remove All Groups").all = True
 
 
-class VIEW3D_MT_greasepencil_vertex_group(Menu):
-    bl_label = "Vertex Groups"
-
-    def draw(self, context):
-        layout = self.layout
-
-        layout.operator_context = 'EXEC_AREA'
-
-        layout.operator("object.vertex_group_add", text="Add New Group")
-
-
-class VIEW3D_MT_paint_weight_lock(Menu):
-    bl_label = "Vertex Group Locks"
-
-    def draw(self, _context):
-        layout = self.layout
-
-        props = layout.operator("object.vertex_group_lock", icon='LOCKED', text="Lock All")
-        props.action, props.mask = 'LOCK', 'ALL'
-
-        props = layout.operator("object.vertex_group_lock", text="Lock Selected")
-        props.action, props.mask = 'LOCK', 'SELECTED'
-
-        props = layout.operator("object.vertex_group_lock", text="Lock Unselected")
-        props.action, props.mask = 'LOCK', 'UNSELECTED'
-
-        props = layout.operator("object.vertex_group_lock", text="Lock Only Selected")
-        props.action, props.mask = 'LOCK', 'INVERT_UNSELECTED'
-
-        props = layout.operator("object.vertex_group_lock", text="Lock Only Unselected")
-        props.action, props.mask = 'UNLOCK', 'INVERT_UNSELECTED'
-
-        layout.separator()
-
-        props = layout.operator("object.vertex_group_lock", icon='UNLOCKED', text="Unlock All")
-        props.action, props.mask = 'UNLOCK', 'ALL'
-
-        props = layout.operator("object.vertex_group_lock", text="Unlock Selected")
-        props.action, props.mask = 'UNLOCK', 'SELECTED'
-
-        props = layout.operator("object.vertex_group_lock", text="Unlock Unselected")
-        props.action, props.mask = 'UNLOCK', 'UNSELECTED'
-
-        layout.separator()
-
-        props = layout.operator("object.vertex_group_lock", icon='ARROW_LEFTRIGHT', text="Invert Locks")
-        props.action, props.mask = 'INVERT', 'ALL'
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-class VIEW3D_MT_bone_collections(Menu):
-    bl_label = "Bone Collections"
-
-    @classmethod
-    def poll(cls, context):
-        ob = context.object
-        if not (ob and ob.type == 'ARMATURE'):
-            return False
-        if not ob.data.is_editable:
-            return False
-        return True
-
-    def draw(self, context):
-        layout = self.layout
-
-
-        layout.separator()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 class BoneOptions:
     def draw(self, context):
         layout = self.layout
@@ -2100,21 +1588,6 @@ class BoneOptions:
             props.data_path_iter = data_path_iter
             props.data_path_item = opt_suffix + opt
             props.type = self.type
-
-
-class VIEW3D_MT_bone_options_toggle(Menu, BoneOptions):
-    bl_label = "Toggle Bone Options"
-    type = 'TOGGLE'
-
-
-class VIEW3D_MT_bone_options_enable(Menu, BoneOptions):
-    bl_label = "Enable Bone Options"
-    type = 'ENABLE'
-
-
-class VIEW3D_MT_bone_options_disable(Menu, BoneOptions):
-    bl_label = "Disable Bone Options"
-    type = 'DISABLE'
 
 
 # ********** Edit Menus, suffix from ob.type **********
@@ -2776,21 +2249,6 @@ class VIEW3D_MT_edit_mesh_showhide(ShowHideMenu, Menu):
     _operator_name = "mesh"
 
 
-class VIEW3D_MT_edit_greasepencil_delete(Menu):
-    bl_label = "Delete"
-
-    def draw(self, context):
-        layout = self.layout
-
-        tool_settings = context.tool_settings
-        is_stroke_selection = tool_settings.gpencil_selectmode_edit == 'STROKE'
-
-        layout.separator()
-
-        layout.separator()
-
-
-
 # Edit Curve
 # draw_curve is used by VIEW3D_MT_edit_curve and VIEW3D_MT_edit_surface
 
@@ -2870,142 +2328,6 @@ def draw_curve(self, _context):
 
 
 
-class VIEW3D_MT_edit_greasepencil_animation(Menu):
-    bl_label = "Animation"
-
-    def draw(self, context):
-        layout = self.layout
-
-        layout.separator()
-
-        layout.separator()
-
-
-class VIEW3D_MT_edit_greasepencil_showhide(Menu):
-    bl_label = "Show/Hide"
-
-    def draw(self, _context):
-        layout = self.layout
-
-
-        layout.separator()
-
-
-
-class VIEW3D_MT_edit_greasepencil_cleanup(Menu):
-    bl_label = "Clean Up"
-
-    def draw(self, context):
-        ob = context.object
-
-        layout = self.layout
-
-
-
-
-
-class VIEW3D_MT_edit_greasepencil(Menu):
-    bl_label = "Grease Pencil"
-
-    def draw(self, _context):
-        layout = self.layout
-        layout.menu("VIEW3D_MT_transform")
-        layout.menu("VIEW3D_MT_mirror")
-
-        layout.separator()
-
-
-        layout.separator()
-
-        layout.menu("VIEW3D_MT_edit_greasepencil_animation", text="Animation")
-
-        layout.separator()
-
-
-        layout.separator()
-
-
-        layout.separator()
-
-        layout.menu("VIEW3D_MT_edit_greasepencil_showhide")
-        layout.menu("VIEW3D_MT_edit_greasepencil_cleanup")
-
-        layout.separator()
-
-        layout.menu("VIEW3D_MT_edit_greasepencil_delete")
-
-
-
-class VIEW3D_MT_edit_greasepencil_stroke(Menu):
-    bl_label = "Stroke"
-
-    def draw(self, context):
-        layout = self.layout
-
-        tool_settings = context.tool_settings
-        settings = tool_settings.gpencil_sculpt
-
-
-        layout.separator()
-
-
-        layout.separator()
-
-        layout.menu("VIEW3D_MT_grease_pencil_assign_material")
-
-        layout.separator()
-
-
-        layout.separator()
-
-        layout.prop(settings, "use_scale_thickness", text="Scale Thickness")
-
-        layout.separator()
-
-
-        layout.separator()
-
-        # Set stroke mode
-
-        layout.separator()
-
-
-
-class VIEW3D_MT_edit_greasepencil_point(Menu):
-    bl_label = "Point"
-
-    def draw(self, _context):
-        layout = self.layout
-
-
-        layout.separator()
-
-
-        layout.separator()
-
-        layout.menu("VIEW3D_MT_greasepencil_vertex_group")
-
-        layout.separator()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 class VIEW3D_MT_object_mode_pie(Menu):
     bl_label = "Mode"
 
@@ -3025,7 +2347,7 @@ class VIEW3D_MT_view_pie(Menu):
 
         pie = layout.menu_pie()
         pie.operator_enum("view3d.view_axis", "type")
-        pie.operator("view3d.view_camera", text="View Camera", icon='CAMERA_DATA')
+        pie.separator()
         pie.operator("view3d.view_selected", text="View Selected", icon='ZOOM_SELECTED')
 
 
@@ -3057,7 +2379,8 @@ class VIEW3D_MT_shading_pie(Menu):
 
         view = context.space_data
 
-        pie.prop(view.shading, "type", expand=True)
+        pie.prop_enum(view.shading, "type", value='WIREFRAME')
+        pie.prop_enum(view.shading, "type", value='SOLID')
 
 
 class VIEW3D_MT_shading_ex_pie(Menu):
@@ -3076,8 +2399,6 @@ class VIEW3D_MT_shading_ex_pie(Menu):
 
         pie.prop(view.overlay, "show_overlays", text="Toggle Overlays", icon='OVERLAY')
 
-        pie.prop_enum(view.shading, "type", value='MATERIAL')
-        pie.prop_enum(view.shading, "type", value='RENDERED')
 
 
 class VIEW3D_MT_pivot_pie(Menu):
@@ -3098,8 +2419,6 @@ class VIEW3D_MT_pivot_pie(Menu):
         pie.prop_enum(tool_settings, "transform_pivot_point", value='ACTIVE_ELEMENT')
         if (obj is None) or (mode in {'OBJECT', 'POSE', 'WEIGHT_PAINT'}):
             pie.prop(tool_settings, "use_transform_pivot_point_align")
-        if mode in {'EDIT_GPENCIL', 'EDIT_GREASE_PENCIL'}:
-            pie.prop(tool_settings.gpencil_sculpt, "use_scale_thickness")
 
 
 class VIEW3D_MT_orientations_pie(Menu):
@@ -3192,25 +2511,6 @@ class VIEW3D_PT_view3d_properties(Panel):
         subcol.prop(view, "clip_start", text="Clip Start")
         subcol.prop(view, "clip_end", text="End", text_ctxt=i18n_contexts.id_camera)
 
-        layout.separator()
-
-        col = layout.column(align=False, heading="Local Camera")
-        col.use_property_decorate = False
-        row = col.row(align=True)
-        sub = row.row(align=True)
-        sub.prop(view, "use_local_camera", text="")
-        sub = sub.row(align=True)
-        sub.enabled = view.use_local_camera
-        sub.prop(view, "camera", text="")
-
-        sub = col.row()
-        sub.active = view.region_3d.view_perspective == 'CAMERA'
-        sub.prop(view.overlay, "show_camera_passepartout", text="Passepartout")
-
-        col = layout.column(align=True)
-        col.prop(view, "use_render_border")
-        col.active = view.region_3d.view_perspective != 'CAMERA'
-
 
 class VIEW3D_PT_view3d_lock(Panel):
     bl_space_type = 'VIEW_3D'
@@ -3233,19 +2533,10 @@ class VIEW3D_PT_view3d_lock(Panel):
 
         sub.prop(view, "lock_object")
         lock_object = view.lock_object
-        if lock_object:
-            if lock_object.type == 'ARMATURE':
-                sub.prop_search(
-                    view, "lock_bone", lock_object.data,
-                    "edit_bones" if lock_object.mode == 'EDIT'
-                    else "bones",
-                    text="Bone",
-                )
 
         col = layout.column(heading="Lock", align=True)
         if not lock_object:
             col.prop(view, "lock_cursor", text="To 3D Cursor")
-        col.prop(view, "lock_camera", text="Camera to View")
         col.prop(view.region_3d, "lock_rotation", text="Rotation")
 
 
@@ -3367,28 +2658,10 @@ class VIEW3D_PT_object_type_visibility(Panel):
 
         attr_object_types = (
             ("mesh", "Mesh", 'OUTLINER_OB_MESH'),
-            ("curve", "Curve", 'OUTLINER_OB_CURVE'),
-            ("surf", "Surface", 'OUTLINER_OB_SURFACE'),
-            ("meta", "Meta", 'OUTLINER_OB_META'),
-            ("font", "Text", 'OUTLINER_OB_FONT'),
-            ("curves", "Hair Curves", 'OUTLINER_OB_CURVES'),
-            ("pointcloud", "Point Cloud", 'OUTLINER_OB_POINTCLOUD'),
-            ("volume", "Volume", 'OUTLINER_OB_VOLUME'),
-            ("grease_pencil", "Grease Pencil", 'OUTLINER_OB_GREASEPENCIL'),
-            ("armature", "Armature", 'OUTLINER_OB_ARMATURE'),
-            ("lattice", "Lattice", 'OUTLINER_OB_LATTICE'),
             ("empty", "Empty", 'OUTLINER_OB_EMPTY'),
-            ("light", "Light", 'OUTLINER_OB_LIGHT'),
-            ("light_probe", "Light Probe", 'OUTLINER_OB_LIGHTPROBE'),
-            ("camera", "Camera", 'OUTLINER_OB_CAMERA'),
-            ("speaker", "Speaker", 'OUTLINER_OB_SPEAKER'),
         )
 
         for attr, attr_name, attr_icon in attr_object_types:
-            if attr is None:
-                col.separator()
-                continue
-
             attr_v = "show_object_viewport_" + attr
             icon_v = 'HIDE_OFF' if getattr(view, attr_v) else 'HIDE_ON'
 
@@ -3743,27 +3016,6 @@ class VIEW3D_PT_shading_cavity(Panel):
             row.prop(shading, "curvature_valley_factor", text="Valley")
 
 
-class VIEW3D_PT_shading_render_pass(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'HEADER'
-    bl_label = "Render Pass"
-    bl_parent_id = "VIEW3D_PT_shading"
-    COMPAT_ENGINES = {'BLENDER_EEVEE'}
-
-    @classmethod
-    def poll(cls, context):
-        return (
-            (context.space_data.shading.type == 'MATERIAL') or
-            (context.engine in cls.COMPAT_ENGINES and context.space_data.shading.type == 'RENDERED')
-        )
-
-    def draw(self, context):
-        shading = context.space_data.shading
-
-        layout = self.layout
-        layout.prop(shading, "render_pass", text="")
-
-
 class VIEW3D_PT_gizmo_display(Panel):
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'HEADER'
@@ -3803,13 +3055,6 @@ class VIEW3D_PT_gizmo_display(Panel):
         col.active = view.show_gizmo
         col.label(text="Empty")
         col.prop(view, "show_gizmo_empty_image", text="Image")
-        col.prop(view, "show_gizmo_empty_force_field", text="Force Field")
-        col.label(text="Light")
-        col.prop(view, "show_gizmo_light_size", text="Size")
-        col.prop(view, "show_gizmo_light_look_at", text="Look At")
-        col.label(text="Camera")
-        col.prop(view, "show_gizmo_camera_lens", text="Lens")
-        col.prop(view, "show_gizmo_camera_dof_distance", text="Focus Distance")
 
 
 class VIEW3D_PT_overlay(Panel):
@@ -3836,7 +3081,6 @@ class VIEW3D_PT_overlay_guides(Panel):
         scene = context.scene
 
         overlay = view.overlay
-        shading = view.shading
         display_all = overlay.show_overlays
 
         col = layout.column()
@@ -3879,15 +3123,7 @@ class VIEW3D_PT_overlay_guides(Panel):
         sub = split.column()
         row = sub.row()
         row.prop(overlay, "show_cursor", text="3D Cursor")
-        row.prop(overlay, "show_annotation", text="Annotations")
 
-        if view.region_3d.view_perspective == 'CAMERA':
-            sub.prop(overlay, "show_camera_guides", text="Camera Guides")
-
-        if shading.type == 'MATERIAL':
-            row = col.row()
-            row.active = shading.render_pass == 'COMBINED'
-            row.prop(overlay, "show_look_dev")
 
 
 class VIEW3D_PT_overlay_text(Panel):
@@ -3938,8 +3174,6 @@ class VIEW3D_PT_overlay_object(Panel):
         sub.prop(overlay, "show_outline_selected")
 
         sub = split.column(align=True)
-        sub.prop(overlay, "show_bones", text="Bones")
-        sub.prop(overlay, "show_motion_paths")
 
         can_show_object_origins = mode not in {
             'PAINT_TEXTURE',
@@ -4004,71 +3238,6 @@ class VIEW3D_PT_overlay_geometry(Panel):
         col.prop(overlay, "show_face_orientation")
 
         # sub.prop(overlay, "show_onion_skins")
-
-
-class VIEW3D_PT_overlay_viewer_node(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'HEADER'
-    bl_parent_id = "VIEW3D_PT_overlay"
-    bl_label = "Viewer Node"
-
-    def draw(self, context):
-        layout = self.layout
-        view = context.space_data
-        overlay = view.overlay
-        display_all = overlay.show_overlays
-
-        col = layout.column()
-        col.active = display_all
-
-        row = col.row(align=True)
-        row.active = view.show_viewer
-        row.prop(overlay, "show_viewer_attribute", text="")
-        subrow = row.row(align=True)
-        subrow.active = overlay.show_viewer_attribute
-        subrow.prop(overlay, "viewer_attribute_opacity", text="Color Opacity")
-
-        row = col.row(align=True)
-        row.active = view.show_viewer and overlay.show_text
-        row.prop(overlay, "show_viewer_text", text="Attribute Text")
-
-
-class VIEW3D_PT_overlay_motion_tracking(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'HEADER'
-    bl_parent_id = "VIEW3D_PT_overlay"
-    bl_label = "Motion Tracking"
-    bl_options = {'DEFAULT_CLOSED'}
-
-    def draw_header(self, context):
-        layout = self.layout
-        view = context.space_data
-        overlay = view.overlay
-        display_all = overlay.show_overlays
-        layout.active = display_all
-        layout.prop(view, "show_reconstruction", text=self.bl_label)
-
-    def draw(self, context):
-        layout = self.layout
-        view = context.space_data
-        overlay = view.overlay
-        layout.active = overlay.show_overlays and view.show_reconstruction
-
-        col = layout.column()
-
-        split = col.split()
-
-        sub = split.column(align=True)
-        sub.prop(view, "show_camera_path", text="Camera Path")
-
-        sub = split.column()
-        sub.prop(view, "show_bundle_names", text="Marker Names")
-
-        col = layout.column()
-        col.label(text="Tracks")
-        row = col.row(align=True)
-        row.prop(view, "tracks_display_type", text="")
-        row.prop(view, "tracks_display_size", text="Size")
 
 
 class VIEW3D_PT_overlay_edit_mesh(Panel):
@@ -4385,61 +3554,6 @@ class VIEW3D_PT_overlay_sculpt_curves(Panel):
         subrow.prop(overlay, "sculpt_curves_cage_opacity", text="Cage Opacity")
 
 
-class VIEW3D_PT_overlay_bones(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'HEADER'
-    bl_label = "Bones"
-
-    @staticmethod
-    def is_using_wireframe(context):
-        mode = context.mode
-
-        if mode in {'POSE', 'PAINT_WEIGHT'}:
-            armature = context.pose_object
-        elif mode == 'EDIT_ARMATURE':
-            armature = context.edit_object
-        else:
-            return False
-
-        return armature and armature.display_type == 'WIRE'
-
-    @classmethod
-    def poll(cls, context):
-        mode = context.mode
-        return (
-            (mode == 'POSE') or
-            (mode == 'PAINT_WEIGHT' and context.pose_object) or
-            (mode == 'EDIT_ARMATURE' and
-             VIEW3D_PT_overlay_bones.is_using_wireframe(context))
-        )
-
-    def draw(self, context):
-        layout = self.layout
-        shading = VIEW3D_PT_shading.get_shading(context)
-        view = context.space_data
-        mode = context.mode
-        overlay = view.overlay
-        display_all = overlay.show_overlays
-
-        layout.label(text="Armature Overlays")
-
-        col = layout.column()
-        col.active = display_all
-
-        if mode == 'POSE':
-            row = col.row()
-            row.prop(overlay, "show_xray_bone", text="")
-            sub = row.row()
-            sub.active = display_all and overlay.show_xray_bone
-            sub.prop(overlay, "xray_alpha_bone", text="Fade Geometry")
-        elif mode == 'PAINT_WEIGHT':
-            row = col.row()
-            row.prop(overlay, "show_xray_bone")
-            row = col.row()
-            row.active = shading.type == 'WIREFRAME'
-            row.prop(overlay, "bone_wire_alpha")
-
-
 class VIEW3D_PT_overlay_texture_paint(Panel):
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'HEADER'
@@ -4685,204 +3799,6 @@ class VIEW3D_PT_transform_orientations(Panel):
             row.operator("transform.delete_orientation", text="", icon='X', emboss=False)
 
 
-class VIEW3D_PT_grease_pencil_origin(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'HEADER'
-    bl_label = "Stroke Placement"
-
-    def draw(self, context):
-        layout = self.layout
-        tool_settings = context.tool_settings
-
-        layout.label(text="Stroke Placement")
-
-        row = layout.row()
-        col = row.column()
-        col.prop(tool_settings, "gpencil_stroke_placement_view3d", expand=True)
-
-        if tool_settings.gpencil_stroke_placement_view3d == 'SURFACE':
-            row = layout.row()
-            row.label(text="Offset")
-            row = layout.row()
-            row.prop(tool_settings, "gpencil_surface_offset", text="")
-            row = layout.row()
-            row.prop(tool_settings, "use_gpencil_project_only_selected")
-
-        if tool_settings.gpencil_stroke_placement_view3d in {'STROKE', 'SURFACE'}:
-            row = layout.row()
-            row.label(text="Target")
-            row = layout.row()
-            row.prop(tool_settings, "gpencil_stroke_snap_mode", expand=True)
-
-
-class VIEW3D_PT_grease_pencil_lock(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'HEADER'
-    bl_label = "Drawing Plane"
-
-    def draw(self, context):
-        layout = self.layout
-        tool_settings = context.tool_settings
-
-        layout.label(text="Drawing Plane")
-
-        row = layout.row()
-        col = row.column()
-        col.prop(tool_settings.gpencil_sculpt, "lock_axis", expand=True)
-
-
-class VIEW3D_PT_grease_pencil_guide(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'HEADER'
-    bl_label = "Guides"
-
-    def draw(self, context):
-        settings = context.tool_settings.gpencil_sculpt.guide
-
-        layout = self.layout
-        layout.label(text="Guides")
-
-        col = layout.column()
-        col.active = settings.use_guide
-        col.prop(settings, "type", expand=True)
-
-        if settings.type in {'ISO', 'PARALLEL', 'RADIAL'}:
-            col.prop(settings, "angle")
-            row = col.row(align=True)
-
-        col.prop(settings, "use_snapping")
-        if settings.use_snapping:
-
-            if settings.type == 'RADIAL':
-                col.prop(settings, "angle_snap")
-            else:
-                col.prop(settings, "spacing")
-
-        if settings.type in {'CIRCULAR', 'RADIAL'} or settings.use_snapping:
-            col.label(text="Reference Point")
-            row = col.row(align=True)
-            row.prop(settings, "reference_point", expand=True)
-            if settings.reference_point == 'CUSTOM':
-                col.prop(settings, "location", text="Custom Location")
-            elif settings.reference_point == 'OBJECT':
-                col.prop(settings, "reference_object", text="Object Location")
-                if not settings.reference_object:
-                    col.label(text="No object selected, using cursor")
-
-
-class VIEW3D_PT_overlay_grease_pencil_options(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'HEADER'
-    bl_label = "Grease Pencil Options"
-    bl_ui_units_x = 13
-
-    @classmethod
-    def poll(cls, context):
-        ob = context.object
-        return ob and ob.type == 'GREASEPENCIL'
-
-    def draw(self, context):
-        layout = self.layout
-        view = context.space_data
-        overlay = view.overlay
-
-        ob = context.object
-
-        layout.label(
-            text={
-                'PAINT_GREASE_PENCIL': iface_("Draw Grease Pencil"),
-                'EDIT_GREASE_PENCIL': iface_("Edit Grease Pencil"),
-                'WEIGHT_GREASE_PENCIL': iface_("Weight Grease Pencil"),
-                'OBJECT': iface_("Grease Pencil"),
-                'SCULPT_GREASE_PENCIL': iface_("Sculpt Grease Pencil"),
-                'VERTEX_GREASE_PENCIL': iface_("Vertex Grease Pencil"),
-            }[context.mode],
-            translate=False
-        )
-
-        split = layout.split()
-        col = split.column()
-        col.prop(overlay, "use_gpencil_onion_skin", text="Onion Skin")
-        col = split.column()
-        col.active = overlay.use_gpencil_onion_skin
-        col.prop(overlay, "use_gpencil_onion_skin_active_object", text="Active Object Only")
-
-        col = layout.column()
-        row = col.row()
-        row.prop(overlay, "use_gpencil_fade_layers", text="")
-        sub = row.row()
-        sub.active = overlay.use_gpencil_fade_layers
-        sub.prop(overlay, "gpencil_fade_layer", text="Fade Inactive Layers", slider=True)
-
-        row = col.row()
-        row.prop(overlay, "use_gpencil_fade_objects", text="")
-        sub = row.row(align=True)
-        sub.active = overlay.use_gpencil_fade_objects
-        sub.prop(overlay, "gpencil_fade_objects", text="Fade Inactive Objects", slider=True)
-        sub.prop(overlay, "use_gpencil_fade_gp_objects", text="", icon='OUTLINER_OB_GREASEPENCIL')
-
-        if ob.mode in {'EDIT', 'SCULPT_GREASE_PENCIL', 'WEIGHT_GREASE_PENCIL', 'VERTEX_GREASE_PENCIL'}:
-            split = layout.split()
-            col = split.column()
-            col.prop(overlay, "use_gpencil_edit_lines", text="Edit Lines")
-            col = split.column()
-            col.prop(overlay, "use_gpencil_multiedit_line_only", text="Only in Multiframe")
-            row = layout.row()
-            row.prop(overlay, "display_handle", text="Handles")
-
-        if ob.mode == 'EDIT':
-            split = layout.split()
-            col = split.column()
-            col.prop(overlay, "use_gpencil_show_directions")
-            col = split.column()
-            col.prop(overlay, "use_gpencil_show_material_name", text="Material Name")
-
-        if ob.mode in {'PAINT_GREASE_PENCIL', 'VERTEX_GREASE_PENCIL'}:
-            layout.label(text="Vertex Paint")
-            row = layout.row()
-            shading = VIEW3D_PT_shading.get_shading(context)
-            row.enabled = shading.type not in {'WIREFRAME', 'RENDERED'}
-            row.prop(overlay, "gpencil_vertex_paint_opacity", text="Opacity", slider=True)
-
-
-class VIEW3D_PT_overlay_grease_pencil_canvas_options(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'HEADER'
-    bl_parent_id = "VIEW3D_PT_overlay_grease_pencil_options"
-    bl_label = "Canvas"
-    bl_ui_units_x = 13
-
-    @classmethod
-    def poll(cls, context):
-        ob = context.object
-        return ob and ob.type == 'GREASEPENCIL'
-
-    def draw(self, context):
-        layout = self.layout
-        view = context.space_data
-        overlay = view.overlay
-
-        col = layout.column()
-        col.active = overlay.use_gpencil_grid
-        row = col.row()
-        row.prop(overlay, "use_gpencil_grid", text="")
-        sub = row.row(align=True)
-        sub.prop(overlay, "gpencil_grid_opacity", text="Canvas", slider=True)
-        sub.prop(overlay, "use_gpencil_canvas_xray", text="", icon='XRAY')
-
-        col = col.column(align=True)
-        row = col.row(align=True)
-        row.prop(overlay, "gpencil_grid_subdivisions")
-        row = col.row(align=True)
-        row.prop(overlay, "gpencil_grid_color", text="")
-
-        col = col.column(align=True)
-        row = col.row()
-        row.prop(overlay, "gpencil_grid_scale", text="Scale", expand=True)
-        row = col.row()
-        row.prop(overlay, "gpencil_grid_offset", text="Offset", expand=True)
-
-
 class VIEW3D_PT_quad_view(Panel):
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
@@ -4909,62 +3825,6 @@ class VIEW3D_PT_quad_view(Panel):
         row = col.row()
         row.enabled = region.lock_rotation and region.show_sync_view
         row.prop(region, "use_box_clip")
-
-
-class TOPBAR_PT_annotation_layers(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'HEADER'
-    bl_label = "Layers"
-    bl_ui_units_x = 14
-
-    @classmethod
-    def poll(cls, _context):
-        return False
-
-    def draw(self, _context):
-        pass
-
-
-class VIEW3D_PT_view3d_stereo(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'UI'
-    bl_category = "View"
-    bl_label = "Stereoscopy"
-    bl_options = {'DEFAULT_CLOSED'}
-
-    @classmethod
-    def poll(cls, context):
-        scene = context.scene
-
-        multiview = scene.render.use_multiview
-        return multiview
-
-    def draw(self, context):
-        layout = self.layout
-        view = context.space_data
-
-        basic_stereo = context.scene.render.views_format == 'STEREO_3D'
-
-        col = layout.column()
-        col.row().prop(view, "stereo_3d_camera", expand=True)
-
-        col.label(text="Display")
-        row = col.row()
-        row.active = basic_stereo
-        row.prop(view, "show_stereo_3d_cameras")
-        row = col.row()
-        row.active = basic_stereo
-        split = row.split()
-        split.prop(view, "show_stereo_3d_convergence_plane")
-        split = row.split()
-        split.prop(view, "stereo_3d_convergence_plane_alpha", text="Alpha")
-        split.active = view.show_stereo_3d_convergence_plane
-        row = col.row()
-        split = row.split()
-        split.prop(view, "show_stereo_3d_volume")
-        split = row.split()
-        split.active = view.show_stereo_3d_volume
-        split.prop(view, "stereo_3d_volume_alpha", text="Alpha")
 
 
 class VIEW3D_PT_context_properties(Panel):
@@ -5008,176 +3868,6 @@ class VIEW3D_PT_context_properties(Panel):
             rna_prop_ui.draw(self.layout, context, member, object, use_edit=False)
 
 
-class VIEW3D_PT_active_spline(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'UI'
-    bl_category = "Item"
-    bl_label = "Active Spline"
-
-    @classmethod
-    def poll(cls, context):
-        ob = context.object
-        if ob is None or ob.type not in {'CURVE', 'SURFACE'} or ob.mode != 'EDIT':
-            return False
-        curve = ob.data
-        return curve.splines.active is not None
-
-    def draw(self, context):
-        layout = self.layout
-        layout.use_property_split = True
-
-        curve = context.object.data
-        act_spline = curve.splines.active
-        is_surf = type(curve) is SurfaceCurve
-        is_poly = (act_spline.type == 'POLY')
-
-        col = layout.column()
-
-        if is_poly:
-            # These settings are below but its easier to have
-            # polys set aside since they use so few settings
-
-            col.prop(act_spline, "use_cyclic_u")
-            col.prop(act_spline, "use_smooth")
-        else:
-
-            sub = col.column(heading="Cyclic", align=True)
-            sub.prop(act_spline, "use_cyclic_u", text="U")
-            if is_surf:
-                sub.prop(act_spline, "use_cyclic_v", text="V")
-
-            if act_spline.type == 'NURBS':
-                sub = col.column(heading="Bézier", align=True)
-                # sub.active = (not act_spline.use_cyclic_u)
-                sub.prop(act_spline, "use_bezier_u", text="U")
-
-                if is_surf:
-                    subsub = sub.column()
-                    subsub.prop(act_spline, "use_bezier_v", text="V")
-
-                sub = col.column(heading="Endpoint", align=True)
-                sub.prop(act_spline, "use_endpoint_u", text="U")
-
-                if is_surf:
-                    subsub = sub.column()
-                    subsub.prop(act_spline, "use_endpoint_v", text="V")
-
-                sub = col.column(align=True)
-                sub.prop(act_spline, "order_u", text="Order U")
-
-                if is_surf:
-                    sub.prop(act_spline, "order_v", text="V")
-
-            sub = col.column(align=True)
-            sub.prop(act_spline, "resolution_u", text="Resolution U")
-            if is_surf:
-                sub.prop(act_spline, "resolution_v", text="V")
-
-            if act_spline.type == 'BEZIER':
-
-                col.separator()
-
-                sub = col.column()
-                sub.active = (curve.dimensions == '3D')
-                sub.prop(act_spline, "tilt_interpolation", text="Interpolation Tilt")
-
-                col.prop(act_spline, "radius_interpolation", text="Radius")
-
-            layout.prop(act_spline, "use_smooth")
-            if act_spline.type == 'NURBS':
-                col = None
-                for direction in range(2):
-                    message = act_spline.valid_message(direction)
-                    if not message:
-                        continue
-                    if col is None:
-                        layout.separator()
-                        col = layout.column(align=True)
-                    col.label(text=message, icon='STATUS_INFO')
-                del col
-
-
-class VIEW3D_PT_grease_pencil_multi_frame(Panel):
-    bl_space_type = 'VIEW_3D'
-    bl_region_type = 'HEADER'
-    bl_label = "Multi Frame"
-
-    def draw(self, context):
-        layout = self.layout
-        tool_settings = context.tool_settings
-
-        settings = tool_settings.gpencil_sculpt
-
-        col = layout.column(align=True)
-        col.prop(settings, "use_multiframe_falloff")
-
-        # Falloff curve
-        if settings.use_multiframe_falloff:
-            layout.template_curve_mapping(settings, "multiframe_falloff_curve", brush=True)
-
-
-class VIEW3D_MT_greasepencil_material_active(Menu):
-    bl_label = "Active Material"
-
-    @classmethod
-    def poll(cls, context):
-        ob = context.active_object
-        if ob is None or len(ob.material_slots) == 0:
-            return False
-
-        return True
-
-    def draw(self, context):
-        layout = self.layout
-        layout.operator_context = 'INVOKE_REGION_WIN'
-        ob = context.active_object
-
-
-
-class VIEW3D_MT_grease_pencil_assign_material(Menu):
-    bl_label = "Assign Material"
-
-    def draw(self, context):
-        layout = self.layout
-        ob = context.active_object
-        mat_active = ob.active_material
-
-        if len(ob.material_slots) == 0:
-            row = layout.row()
-            row.label(text="No Materials")
-            row.enabled = False
-            return
-
-
-
-class VIEW3D_MT_greasepencil_edit_context_menu(Menu):
-    bl_label = ""
-
-    def draw(self, context):
-        layout = self.layout
-        tool_settings = context.tool_settings
-
-        is_stroke_mode = tool_settings.gpencil_selectmode_edit == 'STROKE'
-
-        layout.operator_context = 'INVOKE_REGION_WIN'
-
-        row = layout.row()
-
-
-
-class GREASE_PENCIL_MT_Layers(Menu):
-    bl_label = "Layers"
-
-    def draw(self, context):
-        layout = self.layout
-        grease_pencil = context.active_object.data
-
-
-        if not grease_pencil.layers:
-            return
-
-        layout.separator()
-
         # Display layers in layer stack order. The last layer is the top most layer.
 
 
@@ -5206,13 +3896,11 @@ classes = (
     VIEW3D_MT_editor_menus,
     VIEW3D_MT_transform,
     VIEW3D_MT_transform_object,
-    VIEW3D_MT_transform_armature,
     VIEW3D_MT_mirror,
     VIEW3D_MT_snap,
     VIEW3D_MT_uv_map,
     VIEW3D_MT_view,
     VIEW3D_MT_view_local,
-    VIEW3D_MT_view_cameras,
     VIEW3D_MT_view_navigation,
     VIEW3D_MT_view_align,
     VIEW3D_MT_view_align_selected,
@@ -5230,9 +3918,6 @@ classes = (
     VIEW3D_MT_add,
     VIEW3D_MT_image_add,
     VIEW3D_MT_object,
-    VIEW3D_MT_object_animation,
-    VIEW3D_MT_object_asset,
-    VIEW3D_MT_object_rigid_body,
     VIEW3D_MT_object_clear,
     VIEW3D_MT_object_context_menu,
     VIEW3D_MT_object_convert,
@@ -5241,23 +3926,14 @@ classes = (
     VIEW3D_MT_object_relations,
     VIEW3D_MT_object_liboverride,
     VIEW3D_MT_object_parent,
-    VIEW3D_MT_object_track,
     VIEW3D_MT_object_collection,
-    VIEW3D_MT_object_constraints,
     VIEW3D_MT_object_modifiers,
-    VIEW3D_MT_object_quick_effects,
     VIEW3D_MT_object_showhide,
     VIEW3D_MT_object_cleanup,
     VIEW3D_MT_make_single_user,
     VIEW3D_MT_make_links,
     VIEW3D_MT_hook,
     VIEW3D_MT_vertex_group,
-    VIEW3D_MT_greasepencil_vertex_group,
-    VIEW3D_MT_paint_weight_lock,
-    VIEW3D_MT_bone_collections,
-    VIEW3D_MT_bone_options_toggle,
-    VIEW3D_MT_bone_options_enable,
-    VIEW3D_MT_bone_options_disable,
     VIEW3D_MT_edit_mesh_context_menu,
     VIEW3D_MT_edit_mesh_select_linked,
     VIEW3D_MT_edit_mesh_select_loops,
@@ -5276,16 +3952,6 @@ classes = (
     VIEW3D_MT_edit_mesh_merge,
     VIEW3D_MT_edit_mesh_split,
     VIEW3D_MT_edit_mesh_showhide,
-    VIEW3D_MT_greasepencil_material_active,
-    VIEW3D_MT_edit_greasepencil_showhide,
-    VIEW3D_MT_edit_greasepencil_cleanup,
-    VIEW3D_MT_greasepencil_edit_context_menu,
-    VIEW3D_MT_grease_pencil_assign_material,
-    VIEW3D_MT_edit_greasepencil,
-    VIEW3D_MT_edit_greasepencil_delete,
-    VIEW3D_MT_edit_greasepencil_stroke,
-    VIEW3D_MT_edit_greasepencil_point,
-    VIEW3D_MT_edit_greasepencil_animation,
     VIEW3D_MT_object_mode_pie,
     VIEW3D_MT_view_pie,
     VIEW3D_MT_transform_gizmo_pie,
@@ -5300,9 +3966,7 @@ classes = (
     VIEW3D_PT_view3d_cursor,
     VIEW3D_PT_collections,
     VIEW3D_PT_object_type_visibility,
-    VIEW3D_PT_grease_pencil_multi_frame,
     VIEW3D_PT_quad_view,
-    VIEW3D_PT_view3d_stereo,
     VIEW3D_PT_shading,
     VIEW3D_PT_shading_lighting,
     VIEW3D_PT_shading_color,
@@ -5310,30 +3974,21 @@ classes = (
     VIEW3D_PT_shading_options_shadow,
     VIEW3D_PT_shading_options_ssao,
     VIEW3D_PT_shading_cavity,
-    VIEW3D_PT_shading_render_pass,
     VIEW3D_PT_gizmo_display,
     VIEW3D_PT_overlay,
     VIEW3D_PT_overlay_guides,
     VIEW3D_PT_overlay_text,
     VIEW3D_PT_overlay_object,
     VIEW3D_PT_overlay_geometry,
-    VIEW3D_PT_overlay_viewer_node,
-    VIEW3D_PT_overlay_motion_tracking,
     VIEW3D_PT_overlay_edit_mesh,
     VIEW3D_PT_overlay_edit_mesh_shading,
     VIEW3D_PT_overlay_edit_mesh_measurement,
     VIEW3D_PT_overlay_edit_mesh_normals,
-    VIEW3D_PT_overlay_bones,
     VIEW3D_PT_snapping,
     VIEW3D_PT_proportional_edit,
     VIEW3D_PT_transform_orientations,
-    VIEW3D_PT_overlay_grease_pencil_options,
-    VIEW3D_PT_overlay_grease_pencil_canvas_options,
     VIEW3D_PT_context_properties,
-    TOPBAR_PT_annotation_layers,
     VIEW3D_PT_viewport_debug,
-    VIEW3D_PT_active_spline,
-    GREASE_PENCIL_MT_Layers,
 )
 
 

@@ -45,11 +45,6 @@ void operatortypes_object()
   WM_operatortype_append(OBJECT_OT_shade_smooth_by_angle);
   WM_operatortype_append(OBJECT_OT_shade_auto_smooth);
   WM_operatortype_append(OBJECT_OT_shade_flat);
-  WM_operatortype_append(OBJECT_OT_paths_calculate);
-  WM_operatortype_append(OBJECT_OT_paths_update);
-  WM_operatortype_append(OBJECT_OT_paths_clear);
-  WM_operatortype_append(OBJECT_OT_paths_update_visible);
-  WM_operatortype_append(OBJECT_OT_forcefield_toggle);
 
   WM_operatortype_append(OBJECT_OT_transfer_mode);
 
@@ -57,8 +52,6 @@ void operatortypes_object()
   WM_operatortype_append(OBJECT_OT_parent_no_inverse_set);
   WM_operatortype_append(OBJECT_OT_parent_clear);
   WM_operatortype_append(OBJECT_OT_vertex_parent_set);
-  WM_operatortype_append(OBJECT_OT_track_set);
-  WM_operatortype_append(OBJECT_OT_track_clear);
   WM_operatortype_append(OBJECT_OT_make_local);
   WM_operatortype_append(OBJECT_OT_make_single_user);
   WM_operatortype_append(OBJECT_OT_make_links_data);
@@ -88,9 +81,7 @@ void operatortypes_object()
   WM_operatortype_append(OBJECT_OT_empty_image_add);
   WM_operatortype_append(OBJECT_OT_add);
   WM_operatortype_append(OBJECT_OT_add_named);
-  WM_operatortype_append(OBJECT_OT_transform_to_mouse);
   WM_operatortype_append(OBJECT_OT_collection_instance_add);
-  WM_operatortype_append(OBJECT_OT_collection_external_asset_drop);
   WM_operatortype_append(OBJECT_OT_data_instance_add);
   WM_operatortype_append(OBJECT_OT_duplicates_make_real);
   WM_operatortype_append(OBJECT_OT_duplicate);
@@ -127,26 +118,7 @@ void operatortypes_object()
 
   WM_operatortype_append(OBJECT_OT_correctivesmooth_bind);
   WM_operatortype_append(OBJECT_OT_meshdeform_bind);
-  WM_operatortype_append(OBJECT_OT_explode_refresh);
 
-  WM_operatortype_append(OBJECT_OT_constraint_add);
-  WM_operatortype_append(OBJECT_OT_constraint_add_with_targets);
-  WM_operatortype_append(OBJECT_OT_constraints_copy);
-  WM_operatortype_append(OBJECT_OT_constraints_clear);
-  WM_operatortype_append(CONSTRAINT_OT_delete);
-  WM_operatortype_append(CONSTRAINT_OT_apply);
-  WM_operatortype_append(CONSTRAINT_OT_copy);
-  WM_operatortype_append(CONSTRAINT_OT_copy_to_selected);
-  WM_operatortype_append(CONSTRAINT_OT_move_up);
-  WM_operatortype_append(CONSTRAINT_OT_move_down);
-  WM_operatortype_append(CONSTRAINT_OT_move_to_index);
-  WM_operatortype_append(CONSTRAINT_OT_stretchto_reset);
-  WM_operatortype_append(CONSTRAINT_OT_limitdistance_reset);
-  WM_operatortype_append(CONSTRAINT_OT_childof_set_inverse);
-  WM_operatortype_append(CONSTRAINT_OT_childof_clear_inverse);
-  WM_operatortype_append(CONSTRAINT_OT_objectsolver_set_inverse);
-  WM_operatortype_append(CONSTRAINT_OT_objectsolver_clear_inverse);
-  WM_operatortype_append(CONSTRAINT_OT_followpath_path_animate);
 
   WM_operatortype_append(OBJECT_OT_vertex_group_add);
   WM_operatortype_append(OBJECT_OT_vertex_group_remove);
@@ -209,7 +181,6 @@ void operatortypes_object()
   WM_operatortype_append(OBJECT_OT_hook_recenter);
 
   WM_operatortype_append(OBJECT_OT_drop_named_material);
-  WM_operatortype_append(OBJECT_OT_drop_geometry_nodes);
   WM_operatortype_append(OBJECT_OT_unlink_data);
   WM_operatortype_append(OBJECT_OT_laplaciandeform_bind);
 

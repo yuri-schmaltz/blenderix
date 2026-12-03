@@ -310,22 +310,6 @@ void template_running_jobs(Layout *layout, bContext *C)
     }
   }
 
-  if (ED_screen_animation_no_scrub(wm)) {
-    Button *but = uiDefIconTextBut(block,
-                                   ButtonType::But,
-                                   ICON_STATUS_ERROR_FILLED,
-                                   IFACE_("Anim Player"),
-                                   0,
-                                   0,
-                                   UI_UNIT_X * 5.0f,
-                                   UI_UNIT_Y,
-                                   nullptr,
-                                   TIP_("Stop animation playback"));
-    button_func_set(but, [](bContext &C) {
-      WM_operator_name_call(
-          &C, "SCREEN_OT_animation_play", wm::OpCallContext::InvokeScreen, nullptr, nullptr);
-    });
-  }
 }
 
 }  // namespace blender::ui

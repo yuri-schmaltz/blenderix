@@ -118,7 +118,6 @@ static const EnumPropertyItem empty_vortex_shape_items[] = {
 #  include "DNA_fluid_types.h"
 #  include "DNA_modifier_types.h"
 #  include "DNA_particle_types.h"
-#  include "DNA_rigidbody_types.h"
 #  include "DNA_texture_types.h"
 
 #  include "BKE_collection.hh"
@@ -161,13 +160,6 @@ static std::optional<std::string> rna_PointCache_path(const PointerRNA *ptr)
 
   if (!rna_Cache_get_valid_owner_ID(ptr, &ob, &scene)) {
     return std::nullopt;
-  }
-
-  /* Scene rigid body. */
-  if (scene != nullptr && scene->rigidbody_world->shared != nullptr) {
-    if (scene->rigidbody_world->shared->pointcache == cache) {
-      return "rigidbody_world.point_cache";
-    }
   }
 
   if (!ob) {
@@ -836,14 +828,8 @@ static std::optional<std::string> rna_EffectorWeight_path(const PointerRNA *ptr)
   }
   else {
     ID *id = ptr->owner_id;
-
-    if (id && GS(id->name) == ID_SCE) {
-      const Scene *scene = id_cast<Scene *>(id);
-      const RigidBodyWorld *rbw = scene->rigidbody_world;
-
-      if (rbw->effector_weights == ew) {
-        return "rigidbody_world.effector_weights";
-      }
+    if (id == nullptr || id->id_type() != ID_OB) {
+      return std::nullopt;
     }
 
     Object *ob = id_cast<Object *>(id);

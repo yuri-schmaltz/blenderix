@@ -206,61 +206,32 @@ class DepsgraphNodeBuilder : public DepsgraphBuilder {
   virtual void build_object_data_grease_pencil(Object *object);
   virtual void build_object_transform(Object *object);
   virtual void build_object_constraints(Object *object);
-  virtual void build_object_pointcache(Object *object);
   virtual void build_object_shading(Object *object);
 
   virtual void build_object_light_linking(Object *object);
   virtual void build_light_linking_collection(Collection *collection);
 
-  virtual void build_pose_constraints(Object *object, bPoseChannel *pchan, int pchan_index);
-  virtual void build_rigidbody(Scene *scene);
-  virtual void build_particle_systems(Object *object, bool is_object_visible);
-  virtual void build_particle_settings(ParticleSettings *part);
   /**
    * Build graph nodes for #AnimData block and any animated images used.
    * \param id: ID-Block which hosts the #AnimData
    */
   virtual void build_animdata(ID *id);
-  virtual void build_animdata_nlastrip_targets(ListBaseT<NlaStrip> *strips);
   /**
    * Build graph nodes to update the current frame in image users.
    */
   virtual void build_animation_images(ID *id);
-  virtual void build_action(bAction *action);
 
-  virtual void build_animdata_drivers(ID *id, AnimData *adt);
   /**
    * Build graph node(s) for Driver
    * \param id: ID-Block that driver is attached to
    * \param fcurve: Driver-FCurve
    * \param driver_index: Index in animation data drivers list
    */
-  virtual void build_driver(ID *id, FCurve *fcurve, int driver_index);
 
-  virtual void build_driver_variables(ID *id, FCurve *fcurve);
-  virtual void build_driver_scene_camera_variable(Scene *scene, const char *camera_path);
 
-  /* Build operations of a property value from which is read by a driver target.
-   *
-   * The driver target points to a data-block (or a sub-data-block like View Layer).
-   * This data-block is presented in the interface as a "Prop" and its resolved RNA pointer is
-   * passed here as `target_prop`.
-   *
-   * The tricky part (and a bit confusing naming) is that the driver target accesses a property of
-   * the `target_prop` to get its value. The property which is read to give an actual target value
-   * is denoted by its RNA path relative to the `target_prop`. In the interface it is called "Path"
-   * and here it is called `rna_path_from_target_prop`. */
-  virtual void build_driver_id_property(const PointerRNA &target_prop,
-                                        const char *rna_path_from_target_prop);
 
   virtual void build_parameters(ID *id);
   virtual void build_dimensions(Object *object);
-  /** IK Solver Eval Steps. */
-  virtual void build_ik_pose(Object *object, bPoseChannel *pchan, bConstraint *con);
-  /** Spline IK Eval Steps. */
-  virtual void build_splineik_pose(Object *object, bPoseChannel *pchan, bConstraint *con);
-  /** Pose/Armature Bones Graph. */
-  virtual void build_rig(Object *object);
   virtual void build_armature(bArmature *armature);
   virtual void build_armature_bones(ListBaseT<Bone> *bones);
   virtual void build_armature_bone_collections(Span<BoneCollection *> collections);

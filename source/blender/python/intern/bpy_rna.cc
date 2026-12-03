@@ -39,7 +39,6 @@
 #include "bpy_intern_string.hh"
 #include "bpy_props.hh"
 #include "bpy_rna.hh"
-#include "bpy_rna_anim.hh"
 #include "bpy_rna_callback.hh"
 
 #ifdef USE_PYRNA_INVALIDATE_WEAKREF
@@ -6653,24 +6652,6 @@ static PyMethodDef pyrna_struct_methods[] = {
      reinterpret_cast<PyCFunction>(pyrna_struct_as_pointer),
      METH_NOARGS,
      pyrna_struct_as_pointer_doc},
-
-    /* `bpy_rna_anim.cc` */
-    {"keyframe_insert",
-     reinterpret_cast<PyCFunction>(pyrna_struct_keyframe_insert),
-     METH_VARARGS | METH_KEYWORDS,
-     pyrna_struct_keyframe_insert_doc},
-    {"keyframe_delete",
-     reinterpret_cast<PyCFunction>(pyrna_struct_keyframe_delete),
-     METH_VARARGS | METH_KEYWORDS,
-     pyrna_struct_keyframe_delete_doc},
-    {"driver_add",
-     reinterpret_cast<PyCFunction>(pyrna_struct_driver_add),
-     METH_VARARGS,
-     pyrna_struct_driver_add_doc},
-    {"driver_remove",
-     reinterpret_cast<PyCFunction>(pyrna_struct_driver_remove),
-     METH_VARARGS,
-     pyrna_struct_driver_remove_doc},
 
     {"is_property_set",
      reinterpret_cast<PyCFunction>(pyrna_struct_is_property_set),

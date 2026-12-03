@@ -682,7 +682,12 @@ void OBJECT_OT_add(wmOperatorType *ot)
 
   /* properties */
   add_unit_props_radius(ot);
-  PropertyRNA *prop = RNA_def_enum(ot->srna, "type", rna_enum_object_type_items, 0, "Type", "");
+  static const EnumPropertyItem types[] = {
+      {OB_MESH, "MESH", ICON_OUTLINER_OB_MESH, "Mesh", ""},
+      {OB_EMPTY, "EMPTY", ICON_OUTLINER_OB_EMPTY, "Empty", ""},
+      {0, nullptr, 0, nullptr, nullptr},
+  };
+  PropertyRNA *prop = RNA_def_enum(ot->srna, "type", types, OB_EMPTY, "Type", "");
   RNA_def_property_translation_context(prop, BLT_I18NCONTEXT_ID_ID);
 
   add_generic_props(ot, true);

@@ -4,7 +4,7 @@ name: Strict Link Audit
 # linker refuses to hide the references to subsystems that were removed from the
 # mesh-only fork. The build is expected to fail at link time; the job captures
 # the undefined symbols and publishes them as an artifact and in the job
-# summary. Run it manually to measure the remaining non-mesh residue.
+# summary. The main build workflow also runs this audit after its functional gates.
 
 on:
   push:
@@ -13,6 +13,7 @@ on:
       - 'build_files/ci/strict-link-audit.trigger'
       - 'build_files/ci/collect_undefined_symbols.py'
       - 'build_files/ci/test_collect_undefined_symbols.py'
+      - 'build_files/ci/audit_strict_links.sh'
   workflow_dispatch:
 
 jobs:
@@ -113,30 +114,7 @@ jobs:
         run: cmake --build ../build --target bf_intern_dualcon --parallel
 
       - name: Audit strict links
-        run: |
-          set -euo pipefail
-          audit_dir="$RUNNER_TEMP/strict-link"
-          mkdir -p "$audit_dir"
-          summary="$audit_dir/summary.txt"
-          git rev-parse HEAD | tee "$summary"
-          for target in bin/blender bin/tests/blender_test; do
-            name="${target##*/}"
-            log="$audit_dir/$name.log"
-            out="$audit_dir/$name.tsv"
-            if ninja -C ../build "$target" >"$log" 2>&1; then
-              : > "$out"
-            else
-              python3 build_files/ci/collect_undefined_symbols.py "$log" \
-                --ninja-target "$target" --output "$out" || { tail -n 100 "$log"; exit 1; }
-            fi
-            refs=$(grep -c 'undefined reference to' "$log" || true)
-            pairs=$(wc -l < "$out")
-            files=$(cut -f1 "$out" | sort -u | wc -l)
-            echo "$target: $refs references, $pairs object/symbol pairs, $files objects" | tee -a "$summary"
-          done
-          files=$(cut -f1 "$audit_dir/blender.tsv" "$audit_dir/blender_test.tsv" | sort -u | wc -l)
-          echo "Objects across both targets: $files" | tee -a "$summary"
-          cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+        run: bash build_files/ci/audit_strict_links.sh ../build "$RUNNER_TEMP/strict-link"
 
       - name: Upload audit artifacts
         if: always()

@@ -28,7 +28,6 @@
 #include "DNA_mesh_types.h"
 #include "DNA_node_types.h"
 #include "DNA_object_types.h"
-#include "DNA_rigidbody_types.h"
 #include "DNA_scene_types.h"
 #include "DNA_screen_types.h"
 #include "DNA_sequence_types.h"
@@ -81,9 +80,7 @@
 #include "BKE_node_runtime.hh"
 #include "BKE_paint.hh"
 #include "BKE_paint_types.hh"
-#include "BKE_pointcache.h"
 #include "BKE_preview_image.hh"
-#include "BKE_rigidbody.h"
 #include "BKE_scene.hh"
 #include "BKE_scene_runtime.hh"
 #include "BKE_screen.hh"
@@ -464,16 +461,6 @@ static void scene_free_data(ID *id)
   BLI_assert(scene->layer_properties == nullptr);
 
   MEM_delete(scene->runtime);
-}
-
-static void scene_foreach_rigidbodyworldSceneLooper(RigidBodyWorld * /*rbw*/,
-                                                    ID **id_pointer,
-                                                    void *user_data,
-                                                    const LibraryForeachIDCallbackFlag cb_flag)
-{
-  LibraryForeachIDData *data = static_cast<LibraryForeachIDData *>(user_data);
-  BKE_LIB_FOREACHID_PROCESS_FUNCTION_CALL(
-      data, BKE_lib_query_foreachid_process(data, id_pointer, cb_flag));
 }
 
 /**
@@ -966,13 +953,6 @@ static void scene_foreach_id(ID *id, LibraryForeachIDData *data)
         data, scene_foreach_toolsettings(data, toolsett, false, nullptr, toolsett));
   }
 
-  if (scene->rigidbody_world) {
-    BKE_LIB_FOREACHID_PROCESS_FUNCTION_CALL(
-        data,
-        BKE_rigidbody_world_id_loop(
-            scene->rigidbody_world, scene_foreach_rigidbodyworldSceneLooper, data));
-  }
-
   if (flag & IDWALK_DO_DEPRECATED_POINTERS) {
     for (Base &base_legacy : scene->base.items_mutable()) {
       BKE_LIB_FOREACHID_PROCESS_IDSUPER(data, base_legacy.object, IDWALK_CB_NOP);
@@ -1191,17 +1171,6 @@ static void scene_blend_write(BlendWriter *writer, ID *id, const void *id_addres
   BKE_image_format_blend_write(writer, &sce->r.im_format);
   BKE_image_format_blend_write(writer, &sce->r.bake.im_format);
 
-  /* writing RigidBodyWorld data to the blend file */
-  if (sce->rigidbody_world) {
-    /* Set deprecated pointers to prevent crashes of older Blenders */
-    sce->rigidbody_world->pointcache = sce->rigidbody_world->shared->pointcache;
-    sce->rigidbody_world->ptcaches = sce->rigidbody_world->shared->ptcaches;
-    writer->write_struct(sce->rigidbody_world);
-
-    writer->write_struct(sce->rigidbody_world->shared);
-    writer->write_struct(sce->rigidbody_world->effector_weights);
-  }
-
   BKE_previewimg_blend_write(writer, sce->preview);
   BKE_curvemapping_curves_blend_write(writer, &sce->r.mblur_shutter_curve);
 
@@ -1373,43 +1342,7 @@ static void scene_blend_read_data(BlendDataReader *reader, ID *id)
   BKE_image_format_blend_read_data(reader, &sce->r.im_format);
   BKE_image_format_blend_read_data(reader, &sce->r.bake.im_format);
 
-  BLO_read_struct(reader, RigidBodyWorld, &sce->rigidbody_world);
-  RigidBodyWorld *rbw = sce->rigidbody_world;
-  if (rbw) {
-    BLO_read_struct(reader, RigidBodyWorld_Shared, &rbw->shared);
-
-    if (rbw->shared == nullptr) {
-      /* Link deprecated caches if they exist, so we can use them for versioning.
-       * We should only do this when rbw->shared == nullptr, because those pointers
-       * are always set (for compatibility with older Blenders). We mustn't link
-       * the same pointcache twice. */
-      BKE_ptcache_blend_read_data(reader, &rbw->ptcaches, &rbw->pointcache, false);
-
-      /* make sure simulation starts from the beginning after loading file */
-      if (rbw->pointcache) {
-        rbw->ltime = float(rbw->pointcache->startframe);
-      }
-    }
-    else {
-      /* link caches */
-      BKE_ptcache_blend_read_data(reader, &rbw->shared->ptcaches, &rbw->shared->pointcache, false);
-
-      /* make sure simulation starts from the beginning after loading file */
-      if (rbw->shared->pointcache) {
-        rbw->ltime = float(rbw->shared->pointcache->startframe);
-      }
-    }
-
-    BKE_rigidbody_world_init_runtime(rbw);
-    rbw->objects = nullptr;
-    rbw->numbodies = 0;
-
-    /* set effector weights */
-    BLO_read_struct(reader, EffectorWeights, &rbw->effector_weights);
-    if (!rbw->effector_weights) {
-      rbw->effector_weights = BKE_effector_add_weights(nullptr);
-    }
-  }
+  sce->rigidbody_world = nullptr;
 
   BLO_read_struct(reader, PreviewImage, &sce->preview);
   BKE_previewimg_blend_read(reader, sce->preview);
@@ -1480,19 +1413,6 @@ static void scene_undo_preserve(BlendLibReader *reader, ID *id_new, ID *id_old)
   }
 }
 
-static void scene_lib_override_apply_post(ID *id_dst, ID * /*id_src*/)
-{
-  Scene *scene = id_cast<Scene *>(id_dst);
-
-  if (scene->rigidbody_world != nullptr) {
-    PTCacheID pid;
-    BKE_ptcache_id_from_rigidbody(&pid, nullptr, scene->rigidbody_world);
-    for (PointCache &point_cache : *pid.ptcaches) {
-      point_cache.flag |= PTCACHE_FLAG_INFO_DIRTY;
-    }
-  }
-}
-
 IDTypeInfo IDType_ID_SCE = {
     .id_code = Scene::id_type,
     .id_filter = FILTER_ID_SCE,
@@ -1527,7 +1447,7 @@ IDTypeInfo IDType_ID_SCE = {
 
     .blend_read_undo_preserve = scene_undo_preserve,
 
-    .lib_override_apply_post = scene_lib_override_apply_post,
+    .lib_override_apply_post = nullptr,
 };
 
 /** \} */
@@ -1886,27 +1806,6 @@ Scene *BKE_scene_duplicate(Main *bmain,
                              duplicate_flags,
                              LIB_ID_DUPLICATE_IS_SUBPROCESS);
 
-    /* Rigid body world collections may not be instantiated as scene's collections, ensure they
-     * also get properly duplicated. */
-    if (sce_copy->rigidbody_world != nullptr) {
-      if (sce_copy->rigidbody_world->group != nullptr) {
-        BKE_collection_duplicate(bmain,
-                                 nullptr,
-                                 nullptr,
-                                 sce_copy->rigidbody_world->group,
-                                 duplicate_flags,
-                                 LIB_ID_DUPLICATE_IS_SUBPROCESS);
-      }
-      if (sce_copy->rigidbody_world->constraints != nullptr) {
-        BKE_collection_duplicate(bmain,
-                                 nullptr,
-                                 nullptr,
-                                 sce_copy->rigidbody_world->constraints,
-                                 duplicate_flags,
-                                 LIB_ID_DUPLICATE_IS_SUBPROCESS);
-      }
-    }
-
     /* Duplicate receiver and blocker collections from the light linking settings.
      * If light linking used a collection from a scene collection, the light linking will end up
      * using the same duplicated collection as the scene collection.
@@ -1977,9 +1876,6 @@ Scene *BKE_scene_duplicate(Main *bmain,
 
 void BKE_scene_groups_relink(Scene *sce)
 {
-  if (sce->rigidbody_world) {
-    BKE_rigidbody_world_groups_relink(sce->rigidbody_world);
-  }
 }
 
 bool BKE_scene_can_be_removed(const Main *bmain, const Scene *scene)
@@ -2377,18 +2273,6 @@ float BKE_scene_frame_snap_by_seconds(const Scene *scene,
   const double delta_prev = frame - second_prev;
   const double delta_next = second_next - frame;
   return float((delta_prev < delta_next) ? second_prev : second_next);
-}
-
-void BKE_scene_remove_rigidbody_object(Main *bmain, Scene *scene, Object *ob, const bool free_us)
-{
-  /* remove rigid body constraint from world before removing object */
-  if (ob->rigidbody_constraint) {
-    BKE_rigidbody_remove_constraint(bmain, scene, ob, free_us);
-  }
-  /* remove rigid body object from world before removing object */
-  if (ob->rigidbody_object) {
-    BKE_rigidbody_remove_object(bmain, scene, ob, free_us);
-  }
 }
 
 bool BKE_scene_validate_setscene(Main *bmain, Scene *sce)
@@ -2972,12 +2856,6 @@ void BKE_scene_disable_color_management(Scene *scene)
   if (view) {
     STRNCPY_UTF8(view_settings->view_transform, view);
   }
-}
-
-bool BKE_scene_check_rigidbody_active(const Scene *scene)
-{
-  return scene && scene->rigidbody_world && scene->rigidbody_world->group &&
-         !(scene->rigidbody_world->flag & RBW_FLAG_MUTED);
 }
 
 int BKE_render_num_threads(const RenderData *rd)

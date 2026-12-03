@@ -62,8 +62,6 @@
 #    include "BPY_extern_run.hh"
 #  endif
 
-#  include "RE_engine.h"
-#  include "RE_pipeline.h"
 
 #  include "WM_api.hh"
 
@@ -641,22 +639,10 @@ static void print_help(bArgs *ba, bool all)
   PRINT("Usage: blender [args ...] [file] [args ...]\n");
   PRINT("\n");
 
-  PRINT("Render Options:\n");
+  PRINT("General Options:\n");
   BLI_args_print_arg_doc(ba, "--background");
-  BLI_args_print_arg_doc(ba, "--render-anim");
   BLI_args_print_arg_doc(ba, "--scene");
-  BLI_args_print_arg_doc(ba, "--render-frame");
-  BLI_args_print_arg_doc(ba, "--frame-start");
-  BLI_args_print_arg_doc(ba, "--frame-end");
-  BLI_args_print_arg_doc(ba, "--frame-jump");
-  BLI_args_print_arg_doc(ba, "--render-output");
-  BLI_args_print_arg_doc(ba, "--engine");
   BLI_args_print_arg_doc(ba, "--threads");
-
-  PRINT("\n");
-  PRINT("Format Options:\n");
-  BLI_args_print_arg_doc(ba, "--render-format");
-  BLI_args_print_arg_doc(ba, "--use-extension");
 
   PRINT("\n");
   PRINT("Window Options:\n");
@@ -816,18 +802,7 @@ static void print_help(bArgs *ba, bool all)
   PRINT("\t...will exit since '-ba' is an unknown argument.\n");
   PRINT("\n");
 
-  PRINT("Argument Order:\n");
-  PRINT("\tArguments are executed in the order they are given. eg:\n");
-  PRINT("\t# blender --background test.blend --render-frame 1 --render-output \"/tmp\"\n");
-  PRINT(
-      "\t...will not render to '/tmp' because '--render-frame 1' renders before the output path "
-      "is set.\n");
-  PRINT("\t# blender --background --render-output /tmp test.blend --render-frame 1\n");
-  PRINT(
-      "\t...will not render to '/tmp' because loading the blend-file overwrites the render output "
-      "that was set.\n");
-  PRINT("\t# blender --background test.blend --render-output /tmp --render-frame 1\n");
-  PRINT("\t...works as expected.\n");
+  PRINT("Arguments are executed in the order they are given.\n");
   PRINT("\n");
 
   PRINT("Environment Variables:\n");
@@ -2100,129 +2075,6 @@ static int arg_handle_qos_set(int argc, const char **argv, void * /*data*/)
   return 0;
 }
 
-static const char arg_handle_output_set_doc[] =
-    "<path>\n"
-    "\tSet the render path and file name.\n"
-    "\tUse '//' at the start of the path to render relative to the blend-file.\n"
-    "\n"
-    "\tYou can use path templating features such as '{blend_name}' in the path.\n"
-    "\tSee Blender's documentation on path templates for more details.\n"
-    "\n"
-    "\tThe '#' characters are replaced by the frame number, and used to define zero padding.\n"
-    "\n"
-    "\t* 'animation_##_test.png' becomes 'animation_01_test.png'\n"
-    "\t* 'test-######.png' becomes 'test-000001.png'\n"
-    "\n"
-    "\tWhen the filename does not contain '#', the suffix '####' is added to the filename.\n"
-    "\n"
-    "\tThe frame number will be added at the end of the filename, eg:\n"
-    "\t# blender -b animation.blend -o //render_ -F PNG -x 1 -a\n"
-    "\t'//render_' becomes '//render_####', writing frames as '//render_0001.png'";
-static int arg_handle_output_set(int argc, const char **argv, void *data)
-{
-  bContext *C = static_cast<bContext *>(data);
-  if (argc > 1) {
-    Scene *scene = CTX_data_scene(C);
-    if (scene) {
-      STRNCPY(scene->r.pic, argv[1]);
-      DEG_id_tag_update(&scene->id, ID_RECALC_SYNC_TO_EVAL);
-    }
-    else {
-      fprintf(stderr, "\nError: no blend loaded. cannot use '-o / --render-output'.\n");
-    }
-    return 1;
-  }
-  fprintf(stderr, "\nError: you must specify a path after '-o  / --render-output'.\n");
-  return 0;
-}
-
-static const char arg_handle_engine_set_doc[] =
-    "<engine>\n"
-    "\tSpecify the render engine.\n"
-    "\tUse '-E help' to list available engines.";
-static int arg_handle_engine_set(int argc, const char **argv, void *data)
-{
-  bContext *C = static_cast<bContext *>(data);
-  if (argc >= 2) {
-    const char *engine_name = argv[1];
-
-    if (STREQ(engine_name, "help")) {
-      printf("Blender Engine Listing:\n");
-      for (RenderEngineType &type : R_engines) {
-        printf("\t%s\n", type.idname);
-      }
-      WM_exit_ex(C, false, false);
-      exit(0);
-    }
-    else {
-      Scene *scene = CTX_data_scene(C);
-      if (scene) {
-        /* Backwards compatibility. */
-        if (STREQ(engine_name, "BLENDER_EEVEE_NEXT")) {
-          engine_name = "BLENDER_EEVEE";
-        }
-
-        if (BLI_findstring(&R_engines, engine_name, offsetof(RenderEngineType, idname))) {
-          STRNCPY_UTF8(scene->r.engine, engine_name);
-          DEG_id_tag_update(&scene->id, ID_RECALC_SYNC_TO_EVAL);
-        }
-        else {
-          fprintf(stderr, "\nError: engine not found '%s'\n", engine_name);
-          WM_exit_ex(C, false, false);
-          exit(1);
-        }
-      }
-      else {
-        fprintf(stderr,
-                "\nError: no blend loaded. "
-                "order the arguments so '-E / --engine' is after a blend is loaded.\n");
-      }
-    }
-
-    return 1;
-  }
-  fprintf(stderr, "\nEngine not specified, give 'help' for a list of available engines.\n");
-  return 0;
-}
-
-static const char arg_handle_image_type_set_doc[] =
-    "<format>\n"
-    "\tSet the render format.\n"
-    "\tValid options are:\n"
-    "\t'TGA' 'RAWTGA' 'JPEG' 'IRIS' 'PNG' 'BMP' 'HDR' 'TIFF'.\n"
-    "\n"
-    "\tFormats that can be compiled into Blender, not available on all systems:\n"
-    "\t'OPEN_EXR' 'OPEN_EXR_MULTILAYER' 'FFMPEG' 'CINEON' 'DPX' 'JP2' 'WEBP'.";
-static int arg_handle_image_type_set(int argc, const char **argv, void *data)
-{
-  bContext *C = static_cast<bContext *>(data);
-  if (argc > 1) {
-    const char *imtype = argv[1];
-    Scene *scene = CTX_data_scene(C);
-    if (scene) {
-      const char imtype_new = BKE_imtype_from_arg(imtype);
-
-      if (imtype_new == R_IMF_IMTYPE_INVALID) {
-        fprintf(stderr,
-                "\nError: Format from '-F / --render-format' not known or not compiled in this "
-                "release.\n");
-      }
-      else {
-        BKE_image_format_set(&scene->r.im_format, &scene->id, imtype_new);
-        DEG_id_tag_update(&scene->id, ID_RECALC_SYNC_TO_EVAL);
-      }
-    }
-    else {
-      fprintf(stderr,
-              "\nError: no blend loaded. "
-              "order the arguments so '-F  / --render-format' is after the blend is loaded.\n");
-    }
-    return 1;
-  }
-  fprintf(stderr, "\nError: you must specify a format after '-F  / --render-format'.\n");
-  return 0;
-}
-
 static const char arg_handle_threads_set_doc[] =
     "<threads>\n"
     "\tUse amount of <threads> for rendering and other operations\n"
@@ -2276,163 +2128,9 @@ static int arg_handle_verbosity_set(int argc, const char **argv, void * /*data*/
   return 0;
 }
 
-static const char arg_handle_extension_set_doc[] =
-    "<bool>\n"
-    "\tSet option to add the file extension to the end of the file.";
-static int arg_handle_extension_set(int argc, const char **argv, void *data)
-{
-  bContext *C = static_cast<bContext *>(data);
-  if (argc > 1) {
-    Scene *scene = CTX_data_scene(C);
-    if (scene) {
-      if (argv[1][0] == '0') {
-        scene->r.scemode &= ~R_EXTENSION;
-        DEG_id_tag_update(&scene->id, ID_RECALC_SYNC_TO_EVAL);
-      }
-      else if (argv[1][0] == '1') {
-        scene->r.scemode |= R_EXTENSION;
-        DEG_id_tag_update(&scene->id, ID_RECALC_SYNC_TO_EVAL);
-      }
-      else {
-        fprintf(stderr,
-                "\nError: Use '-x 1 / -x 0' To set the extension option or '--use-extension'\n");
-      }
-    }
-    else {
-      fprintf(stderr,
-              "\nError: no blend loaded. "
-              "order the arguments so '-o ' is after '-x '.\n");
-    }
-    return 1;
-  }
-  fprintf(stderr, "\nError: you must specify a path after '- '.\n");
-  return 0;
-}
-
-static void add_log_render_filter()
-{
-  const char *render_filter = "render.*";
-  CLG_type_filter_include(render_filter, strlen(render_filter));
-}
-
-static const char arg_handle_render_frame_doc[] =
-    "<frame>\n"
-    "\tRender frame <frame> and save it.\n"
-    "\n"
-    "\t* +<frame> start frame relative, -<frame> end frame relative.\n"
-    "\t* A comma separated list of frames can also be used (no spaces).\n"
-    "\t* A range of frames can be expressed using '..' separator between the first and last "
-    "frames (inclusive).\n";
-static int arg_handle_render_frame(int argc, const char **argv, void *data)
-{
-  const char *arg_id = "-f / --render-frame";
-  bContext *C = static_cast<bContext *>(data);
-  Scene *scene = CTX_data_scene(C);
-  if (scene) {
-    add_log_render_filter();
-
-    Main *bmain = CTX_data_main(C);
-
-    if (argc > 1) {
-      const char *err_msg = nullptr;
-      Render *re;
-      ReportList reports;
-
-      int (*frame_range_arr)[2], frames_range_len;
-      if ((frame_range_arr = parse_int_range_relative_clamp_n(argv[1],
-                                                              scene->r.sfra,
-                                                              scene->r.efra,
-                                                              MINAFRAME,
-                                                              MAXFRAME,
-                                                              &frames_range_len,
-                                                              &err_msg)) == nullptr)
-      {
-        fprintf(stderr, "\nError: %s '%s %s'.\n", err_msg, arg_id, argv[1]);
-        return 1;
-      }
-
-      BKE_reports_init(&reports, RPT_STORE);
-
-      if (!RE_disable_save_output_allowed(true, *scene, &reports)) {
-        BKE_reports_free(&reports);
-        MEM_delete(frame_range_arr);
-        return 1;
-      }
-
-      if (!RE_is_rendering_allowed(*bmain, scene, nullptr, nullptr, &reports)) {
-        BKE_reports_free(&reports);
-        MEM_delete(frame_range_arr);
-        return 1;
-      }
-
-      re = RE_NewSceneRender(scene);
-      RE_SetReports(re, &reports);
-
-      for (int i = 0; i < frames_range_len; i++) {
-        /* We could pass in frame ranges,
-         * but prefer having exact behavior as passing in multiple frames. */
-        if ((frame_range_arr[i][0] <= frame_range_arr[i][1]) == 0) {
-          fprintf(stderr, "\nWarning: negative range ignored '%s %s'.\n", arg_id, argv[1]);
-        }
-
-        for (int frame = frame_range_arr[i][0]; frame <= frame_range_arr[i][1]; frame++) {
-          RE_RenderAnim(re, bmain, scene, nullptr, nullptr, frame, frame, scene->r.frame_step);
-        }
-      }
-      RE_SetReports(re, nullptr);
-      BKE_reports_free(&reports);
-      MEM_delete(frame_range_arr);
-      return 1;
-    }
-    fprintf(stderr, "\nError: frame number must follow '%s'.\n", arg_id);
-    return 0;
-  }
-  fprintf(stderr, "\nError: no blend loaded. cannot use '%s'.\n", arg_id);
-  return 0;
-}
-
-static const char arg_handle_render_animation_doc[] =
-    "\n\t"
-    "Render frames from start to end (inclusive).";
-static int arg_handle_render_animation(int /*argc*/, const char ** /*argv*/, void *data)
-{
-  bContext *C = static_cast<bContext *>(data);
-  Scene *scene = CTX_data_scene(C);
-  if (scene) {
-    add_log_render_filter();
-
-    Main *bmain = CTX_data_main(C);
-
-    ReportList reports;
-    BKE_reports_init(&reports, RPT_STORE);
-
-    if (!RE_disable_save_output_allowed(true, *scene, &reports)) {
-      BKE_reports_free(&reports);
-      return 0;
-    }
-
-    if (!RE_is_rendering_allowed(*bmain, scene, nullptr, nullptr, &reports)) {
-      BKE_reports_free(&reports);
-      return 0;
-    }
-
-    Render *re = RE_NewSceneRender(scene);
-    RE_SetReports(re, &reports);
-
-    RE_RenderAnim(
-        re, bmain, scene, nullptr, nullptr, scene->r.sfra, scene->r.efra, scene->r.frame_step);
-    RE_SetReports(re, nullptr);
-    BKE_reports_free(&reports);
-  }
-  else {
-    fprintf(stderr, "\nError: no blend loaded. cannot use '-a'.\n");
-  }
-  return 0;
-}
-
 static const char arg_handle_scene_set_doc[] =
     "<name>\n"
-    "\tSet the active scene <name> for rendering.";
+    "\tSet the active scene <name>.";
 static int arg_handle_scene_set(int argc, const char **argv, void *data)
 {
   if (argc > 1) {
@@ -2454,100 +2152,6 @@ static int arg_handle_scene_set(int argc, const char **argv, void *data)
     return 1;
   }
   fprintf(stderr, "\nError: Scene name must follow '-S / --scene'.\n");
-  return 0;
-}
-
-static const char arg_handle_frame_start_set_doc[] =
-    "<frame>\n"
-    "\tSet start to frame <frame>, supports +/- for relative frames too.";
-static int arg_handle_frame_start_set(int argc, const char **argv, void *data)
-{
-  const char *arg_id = "-s / --frame-start";
-  bContext *C = static_cast<bContext *>(data);
-  Scene *scene = CTX_data_scene(C);
-  if (scene) {
-    if (argc > 1) {
-      const char *err_msg = nullptr;
-      if (!parse_int_relative_clamp(argv[1],
-                                    nullptr,
-                                    scene->r.sfra,
-                                    scene->r.sfra - 1,
-                                    MINAFRAME,
-                                    MAXFRAME,
-                                    &scene->r.sfra,
-                                    &err_msg))
-      {
-        fprintf(stderr, "\nError: %s '%s %s'.\n", err_msg, arg_id, argv[1]);
-      }
-      else {
-        DEG_id_tag_update(&scene->id, ID_RECALC_SYNC_TO_EVAL);
-      }
-      return 1;
-    }
-    fprintf(stderr, "\nError: frame number must follow '%s'.\n", arg_id);
-    return 0;
-  }
-  fprintf(stderr, "\nError: no blend loaded. cannot use '%s'.\n", arg_id);
-  return 0;
-}
-
-static const char arg_handle_frame_end_set_doc[] =
-    "<frame>\n"
-    "\tSet end to frame <frame>, supports +/- for relative frames too.";
-static int arg_handle_frame_end_set(int argc, const char **argv, void *data)
-{
-  const char *arg_id = "-e / --frame-end";
-  bContext *C = static_cast<bContext *>(data);
-  Scene *scene = CTX_data_scene(C);
-  if (scene) {
-    if (argc > 1) {
-      const char *err_msg = nullptr;
-      if (!parse_int_relative_clamp(argv[1],
-                                    nullptr,
-                                    scene->r.efra,
-                                    scene->r.efra - 1,
-                                    MINAFRAME,
-                                    MAXFRAME,
-                                    &scene->r.efra,
-                                    &err_msg))
-      {
-        fprintf(stderr, "\nError: %s '%s %s'.\n", err_msg, arg_id, argv[1]);
-      }
-      else {
-        DEG_id_tag_update(&scene->id, ID_RECALC_SYNC_TO_EVAL);
-      }
-      return 1;
-    }
-    fprintf(stderr, "\nError: frame number must follow '%s'.\n", arg_id);
-    return 0;
-  }
-  fprintf(stderr, "\nError: no blend loaded. cannot use '%s'.\n", arg_id);
-  return 0;
-}
-
-static const char arg_handle_frame_skip_set_doc[] =
-    "<frames>\n"
-    "\tSet number of frames to step forward after each rendered frame.";
-static int arg_handle_frame_skip_set(int argc, const char **argv, void *data)
-{
-  const char *arg_id = "-j / --frame-jump";
-  bContext *C = static_cast<bContext *>(data);
-  Scene *scene = CTX_data_scene(C);
-  if (scene) {
-    if (argc > 1) {
-      const char *err_msg = nullptr;
-      if (!parse_int_clamp(argv[1], nullptr, 1, MAXFRAME, &scene->r.frame_step, &err_msg)) {
-        fprintf(stderr, "\nError: %s '%s %s'.\n", err_msg, arg_id, argv[1]);
-      }
-      else {
-        DEG_id_tag_update(&scene->id, ID_RECALC_SYNC_TO_EVAL);
-      }
-      return 1;
-    }
-    fprintf(stderr, "\nError: number of frames to step must follow '%s'.\n", arg_id);
-    return 0;
-  }
-  fprintf(stderr, "\nError: no blend loaded. cannot use '%s'.\n", arg_id);
   return 0;
 }
 
@@ -3169,12 +2773,7 @@ void main_args_setup(bContext *C, bArgs *ba, bool all)
   /* NOTE: Use #WM_exit for these callbacks, not `exit()`
    * so temporary files are properly cleaned up. */
   BLI_args_pass_set(ba, ARG_PASS_FINAL);
-  BLI_args_add(ba, "-f", "--render-frame", CB(arg_handle_render_frame), C);
-  BLI_args_add(ba, "-a", "--render-anim", CB(arg_handle_render_animation), C);
   BLI_args_add(ba, "-S", "--scene", CB(arg_handle_scene_set), C);
-  BLI_args_add(ba, "-s", "--frame-start", CB(arg_handle_frame_start_set), C);
-  BLI_args_add(ba, "-e", "--frame-end", CB(arg_handle_frame_end_set), C);
-  BLI_args_add(ba, "-j", "--frame-jump", CB(arg_handle_frame_skip_set), C);
   BLI_args_add(ba, "-P", "--python", CB(arg_handle_python_file_run), C);
   BLI_args_add(ba, nullptr, "--python-text", CB(arg_handle_python_text_run), C);
   BLI_args_add(ba, nullptr, "--python-expr", CB(arg_handle_python_expr_run), C);
@@ -3182,11 +2781,7 @@ void main_args_setup(bContext *C, bArgs *ba, bool all)
   BLI_args_add(ba, nullptr, "--python-exit-code", CB(arg_handle_python_exit_code_set), nullptr);
   BLI_args_add(ba, nullptr, "--addons", CB(arg_handle_addons_set), C);
 
-  BLI_args_add(ba, "-o", "--render-output", CB(arg_handle_output_set), C);
-  BLI_args_add(ba, "-E", "--engine", CB(arg_handle_engine_set), C);
 
-  BLI_args_add(ba, "-F", "--render-format", CB(arg_handle_image_type_set), C);
-  BLI_args_add(ba, "-x", "--use-extension", CB(arg_handle_extension_set), C);
 
   BLI_args_add(ba, nullptr, "--open-last", CB(arg_handle_load_last_file), C);
 

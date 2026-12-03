@@ -50,7 +50,6 @@ set(SRC
   bpy_path.cc
   bpy_props.cc
   bpy_rna.cc
-  bpy_rna_anim.cc
   bpy_rna_array.cc
   bpy_rna_callback.cc
   bpy_rna_context.cc
@@ -97,7 +96,6 @@ set(SRC
   bpy_path.hh
   bpy_props.hh
   bpy_rna.hh
-  bpy_rna_anim.hh
   bpy_rna_callback.hh
   bpy_rna_context.hh
   bpy_rna_data.hh

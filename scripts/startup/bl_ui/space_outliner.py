@@ -28,12 +28,9 @@ class OUTLINER_HT_header(Header):
         space = context.space_data
         display_mode = space.display_mode
         scene = context.scene
-        ks = context.scene.keying_sets.active
 
         layout.prop(space, "display_mode", icon_only=True)
 
-        if display_mode == 'DATA_API':
-            OUTLINER_MT_editor_menus.draw_collapsible(context, layout)
         if display_mode == 'LIBRARY_OVERRIDES':
             layout.prop(space, "lib_override_view_mode", text="")
 
@@ -71,29 +68,11 @@ class OUTLINER_HT_header(Header):
 
 
 
-class OUTLINER_MT_editor_menus(Menu):
-    bl_idname = "OUTLINER_MT_editor_menus"
-    bl_label = ""
-
-    def draw(self, context):
-        layout = self.layout
-        space = context.space_data
-
-        if space.display_mode == 'DATA_API':
-            layout.menu("OUTLINER_MT_edit_datablocks")
-
-
 class OUTLINER_MT_context_menu(Menu):
     bl_label = "Outliner"
 
     @staticmethod
     def draw_common_operators(space, layout):
-        # Mark/clear asset options does not belongs in certain outliner views.
-        if space.display_mode not in {'SEQUENCE', 'LIBRARY_OVERRIDES'}:
-            layout.menu_contents("OUTLINER_MT_asset")
-
-            layout.separator()
-
         if space.display_mode in {'LIBRARY_OVERRIDES'}:
             layout.operator(
                 "outliner.liboverride_property_remove",
@@ -169,21 +148,6 @@ class OUTLINER_MT_id_data(Menu):
             layout.operator("outliner.id_linked_relocate", text="Relocate")
 
 
-class OUTLINER_MT_edit_datablocks(Menu):
-    bl_label = "Edit"
-
-    def draw(self, _context):
-        layout = self.layout
-
-        layout.operator("outliner.keyingset_add_selected")
-        layout.operator("outliner.keyingset_remove_selected")
-
-        layout.separator()
-
-        layout.operator("outliner.drivers_add_selected")
-        layout.operator("outliner.drivers_delete_selected")
-
-
 class OUTLINER_MT_collection_view_layer(Menu):
     bl_label = "View Layer"
 
@@ -220,11 +184,6 @@ class OUTLINER_MT_collection_visibility(Menu):
 
         layout.operator("outliner.collection_enable", text="Enable in Viewports", icon='RESTRICT_VIEW_OFF')
         layout.operator("outliner.collection_disable", text="Disable in Viewports")
-
-        layout.separator()
-
-        layout.operator("outliner.collection_enable_render", text="Enable in Render", icon='RESTRICT_RENDER_OFF')
-        layout.operator("outliner.collection_disable_render", text="Disable in Render")
 
 
 class OUTLINER_MT_collection(Menu):
@@ -337,18 +296,6 @@ class OUTLINER_MT_object(Menu):
         OUTLINER_MT_context_menu.draw_common_operators(space, layout)
 
 
-class OUTLINER_MT_asset(Menu):
-    bl_label = "Assets"
-
-    @classmethod
-    def poll(cls, context):
-        return has_selected_ids_in_context(context)
-
-    def draw(self, _context):
-        layout = self.layout
-
-
-
 class OUTLINER_MT_liboverride(Menu):
     bl_label = "Library Override"
 
@@ -399,9 +346,6 @@ class OUTLINER_PT_filter(Panel):
             row.prop(space, "show_restrict_column_select", text="")
             row.prop(space, "show_restrict_column_hide", text="")
             row.prop(space, "show_restrict_column_viewport", text="")
-            row.prop(space, "show_restrict_column_render", text="")
-            row.prop(space, "show_restrict_column_holdout", text="")
-            row.prop(space, "show_restrict_column_indirect_only", text="")
             layout.separator()
 
         if display_mode != 'DATA_API':
@@ -503,40 +447,9 @@ class OUTLINER_PT_options_filter(Panel):
             row = sub.row()
             row.label(icon='MESH_DATA')
             row.prop(space, "use_filter_object_mesh", text="Meshes")
-        if bpy.data.armatures:
-            row = sub.row()
-            row.label(icon='ARMATURE_DATA')
-            row.prop(space, "use_filter_object_armature", text="Armatures")
-        if bpy.data.lights:
-            row = sub.row()
-            row.label(icon='LIGHT_DATA')
-            row.prop(space, "use_filter_object_light", text="Lights")
-        if bpy.data.cameras:
-            row = sub.row()
-            row.label(icon='CAMERA_DATA')
-            row.prop(space, "use_filter_object_camera", text="Cameras")
-        if bpy.data.grease_pencils:
-            row = sub.row()
-            row.label(icon='STROKE')
-            row.prop(space, "use_filter_object_grease_pencil", text="Grease Pencil")
         row = sub.row()
         row.label(icon='EMPTY_DATA')
         row.prop(space, "use_filter_object_empty", text="Empties")
-
-        if (
-                bpy.data.curves or
-                bpy.data.metaballs or
-                (hasattr(bpy.data, "hair_curves") and bpy.data.hair_curves) or
-                (hasattr(bpy.data, "pointclouds") and bpy.data.pointclouds) or
-                bpy.data.volumes or
-                bpy.data.lightprobes or
-                bpy.data.lattices or
-                bpy.data.fonts or
-                bpy.data.speakers
-        ):
-            row = sub.row()
-            row.label(icon='BLANK1')
-            row.prop(space, "use_filter_object_others", text="Others")
 
         row = sub.row()
         row.label(icon='BLANK1')
@@ -577,14 +490,6 @@ class OUTLINER_PT_options_object_data(Panel):
         row.separator()
         row.prop(space, "use_filter_object_shape_keys", text="Shape Keys")
         row = panel_column.row(align=True)
-        row.label(icon='ANIM_DATA')
-        row.separator()
-        row.prop(space, "use_filter_object_animation", text="Animation Data")
-        row = panel_column.row(align=True)
-        row.label(icon='CONSTRAINT')
-        row.separator()
-        row.prop(space, "use_filter_object_constraints", text="Constraints")
-        row = panel_column.row(align=True)
         row.label(icon='MODIFIER_ON')
         row.separator()
         row.prop(space, "use_filter_object_modifiers", text="Modifiers")
@@ -608,15 +513,12 @@ class OUTLINER_PT_options_object_data(Panel):
 
 classes = (
     OUTLINER_HT_header,
-    OUTLINER_MT_editor_menus,
-    OUTLINER_MT_edit_datablocks,
     OUTLINER_MT_collection,
     OUTLINER_MT_collection_new,
     OUTLINER_MT_collection_visibility,
     OUTLINER_MT_collection_view_layer,
     OUTLINER_MT_id_data,
     OUTLINER_MT_object,
-    OUTLINER_MT_asset,
     OUTLINER_MT_liboverride,
     OUTLINER_MT_context_menu,
     OUTLINER_MT_context_menu_view,

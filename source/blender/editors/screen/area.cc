@@ -2212,22 +2212,6 @@ static void ed_default_handlers(wmWindowManager *wm,
         wm->runtime->defaultconf, "View2D", SPACE_EMPTY, RGN_TYPE_WINDOW);
     WM_event_add_keymap_handler(handlers, keymap);
   }
-  if (flag & ED_KEYMAP_ANIMATION) {
-    wmKeyMap *keymap;
-
-    /* time-markers */
-    keymap = WM_keymap_ensure(wm->runtime->defaultconf, "Markers", SPACE_EMPTY, RGN_TYPE_WINDOW);
-    WM_event_add_keymap_handler_poll(handlers, keymap, WM_event_handler_region_marker_poll);
-
-    /* time-scrub */
-    keymap = WM_keymap_ensure(
-        wm->runtime->defaultconf, "Time Scrub", SPACE_EMPTY, RGN_TYPE_WINDOW);
-    WM_event_add_keymap_handler_poll(handlers, keymap, ED_time_scrub_event_in_region_poll);
-
-    /* frame changing and timeline operators (for time spaces) */
-    keymap = WM_keymap_ensure(wm->runtime->defaultconf, "Animation", SPACE_EMPTY, RGN_TYPE_WINDOW);
-    WM_event_add_keymap_handler(handlers, keymap);
-  }
   if (flag & ED_KEYMAP_TOOL) {
     if (flag & ED_KEYMAP_GIZMO) {
       WM_event_add_keymap_handler_dynamic(
@@ -2237,12 +2221,6 @@ static void ed_default_handlers(wmWindowManager *wm,
       WM_event_add_keymap_handler_dynamic(
           &region->runtime->handlers, WM_event_get_keymap_from_toolsystem, area);
     }
-  }
-  if (flag & ED_KEYMAP_FRAMES) {
-    /* frame changing/jumping (for all spaces) */
-    wmKeyMap *keymap = WM_keymap_ensure(
-        wm->runtime->defaultconf, "Frames", SPACE_EMPTY, RGN_TYPE_WINDOW);
-    WM_event_add_keymap_handler(handlers, keymap);
   }
   if (flag & ED_KEYMAP_HEADER) {
     /* standard keymap for headers regions */

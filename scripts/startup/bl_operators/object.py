@@ -109,42 +109,6 @@ class SelectPattern(Operator):
         return (not obj) or (obj.mode == 'OBJECT') or (obj.type == 'ARMATURE')
 
 
-class SelectCamera(Operator):
-    """Select the active camera"""
-    bl_idname = "object.select_camera"
-    bl_label = "Select Camera"
-    bl_options = {'REGISTER', 'UNDO'}
-
-    extend: BoolProperty(
-        name="Extend",
-        description="Extend the selection",
-        default=False,
-    )
-
-    def execute(self, context):
-        scene = context.scene
-        view_layer = context.view_layer
-        view = context.space_data
-        if view and view.type == 'VIEW_3D' and view.use_local_camera:
-            camera = view.camera
-        else:
-            camera = scene.camera
-
-        if camera is None:
-            self.report({'WARNING'}, "No camera found")
-        elif camera.name not in scene.objects:
-            self.report({'WARNING'}, "Active camera is not in this scene")
-        else:
-            if not self.extend:
-                bpy.ops.object.select_all(action='DESELECT')
-            view_layer.objects.active = camera
-            # camera.hide = False  # XXX TODO where is this now?
-            camera.select_set(True)
-            return {'FINISHED'}
-
-        return {'CANCELLED'}
-
-
 class SelectHierarchy(Operator):
     """Select object relative to the active object's position """ \
         """in the hierarchy"""
@@ -708,44 +672,6 @@ class MakeDupliFace(Operator):
         return {'FINISHED'}
 
 
-class IsolateTypeRender(Operator):
-    """Hide unselected render objects of same type as active """ \
-        """by setting the hide render flag"""
-    bl_idname = "object.isolate_type_render"
-    bl_label = "Restrict Render Unselected"
-    bl_options = {'REGISTER', 'UNDO'}
-
-    @classmethod
-    def poll(cls, context):
-        ob = context.object
-        return (ob is not None)
-
-    def execute(self, context):
-        act_type = context.object.type
-
-        for obj in context.visible_objects:
-
-            if obj.select_get():
-                obj.hide_render = False
-            else:
-                if obj.type == act_type:
-                    obj.hide_render = True
-
-        return {'FINISHED'}
-
-
-class ClearAllRestrictRender(Operator):
-    """Reveal all render objects by setting the hide render flag"""
-    bl_idname = "object.hide_render_clear_all"
-    bl_label = "Clear All Restrict Render"
-    bl_options = {'REGISTER', 'UNDO'}
-
-    def execute(self, context):
-        for obj in context.scene.objects:
-            obj.hide_render = False
-        return {'FINISHED'}
-
-
 class TransformsToDeltas(Operator):
     """Convert normal object transforms to delta transforms, """ \
         """any existing delta transforms will be included as well"""
@@ -824,107 +750,6 @@ class TransformsToDeltas(Operator):
 
         if self.reset_values:
             obj.scale[:] = (1, 1, 1)
-
-
-class TransformsToDeltasAnim(Operator):
-    """Convert object animation for normal transforms to delta transforms"""
-    bl_idname = "object.anim_transforms_to_deltas"
-    bl_label = "Animated Transforms to Deltas"
-    bl_options = {'REGISTER', 'UNDO'}
-
-    @classmethod
-    def poll(cls, context):
-        return context.scene.is_editable
-
-    def execute(self, context):
-        from bpy_extras import anim_utils
-
-        # map from standard transform paths to "new" transform paths
-        STANDARD_TO_DELTA_PATHS = {
-            "location": "delta_location",
-            "rotation_euler": "delta_rotation_euler",
-            "rotation_quaternion": "delta_rotation_quaternion",
-            # "rotation_axis_angle" : "delta_rotation_axis_angle",
-            "scale": "delta_scale",
-        }
-        DELTA_PATHS = STANDARD_TO_DELTA_PATHS.values()
-
-        objects = context.selected_editable_objects
-        if not objects:
-            self.report({'WARNING'}, "No selected editable objects to operate on")
-            return {'CANCELLED'}
-
-        # try to apply on each selected object
-        for obj in objects:
-            adt = obj.animation_data
-            if (adt is None) or (adt.action is None):
-                self.report(
-                    {'WARNING'},
-                    rpt_("No animation data to convert on object: {!r}").format(obj.name),
-                )
-                continue
-
-            # first pass over F-Curves: ensure that we don't have conflicting
-            # transforms already (e.g. if this was applied already) #29110.
-            existingFCurves = {}
-            channelbag = anim_utils.action_get_channelbag_for_slot(adt.action, adt.action_slot)
-            if not channelbag:
-                continue
-            for fcu in channelbag.fcurves:
-                # get "delta" path - i.e. the final paths which may clash
-                path = fcu.data_path
-                if path in STANDARD_TO_DELTA_PATHS:
-                    # to be converted - conflicts may exist...
-                    dpath = STANDARD_TO_DELTA_PATHS[path]
-                elif path in DELTA_PATHS:
-                    # already delta - check for conflicts...
-                    dpath = path
-                else:
-                    # non-transform - ignore
-                    continue
-
-                # a delta path like this for the same index shouldn't
-                # exist already, otherwise we've got a conflict
-                if dpath in existingFCurves:
-                    # ensure that this index hasn't occurred before
-                    if fcu.array_index in existingFCurves[dpath]:
-                        # conflict
-                        self.report(
-                            {'ERROR'},
-                            rpt_(
-                                "Object {!r} already has {!r} F-Curve(s). "
-                                "Remove these before trying again"
-                            ).format(obj.name, dpath))
-                        return {'CANCELLED'}
-                    else:
-                        # no conflict here
-                        existingFCurves[dpath] += [fcu.array_index]
-                else:
-                    # no conflict yet
-                    existingFCurves[dpath] = [fcu.array_index]
-
-            # Move the 'standard' to the 'delta' data paths.
-            for fcu in channelbag.fcurves:
-                standard_path = fcu.data_path
-                array_index = fcu.array_index
-                try:
-                    delta_path = STANDARD_TO_DELTA_PATHS[standard_path]
-                except KeyError:
-                    # Not a standard transform path.
-                    continue
-
-                # Just change the F-Curve's data path. The array index should remain the same.
-                fcu.data_path = delta_path
-
-                # Reset the now-no-longer-animated property to its default value.
-                default_array = obj.bl_rna.properties[standard_path].default_array
-                property_array = getattr(obj, standard_path)
-                property_array[array_index] = default_array[array_index]
-
-        # hack: force animsys flush by changing frame, so that deltas get run
-        context.scene.frame_set(context.scene.frame_current)
-
-        return {'FINISHED'}
 
 
 class DupliOffsetFromCursor(Operator):
@@ -1018,19 +843,15 @@ class OBJECT_OT_assign_property_defaults(Operator):
 
 
 classes = (
-    ClearAllRestrictRender,
     DupliOffsetFromCursor,
     DupliOffsetToCursor,
     DupliOffsetFromObject,
-    IsolateTypeRender,
     JoinUVs,
     MakeDupliFace,
-    SelectCamera,
     SelectHierarchy,
     SelectPattern,
     ShapeTransfer,
     SubdivisionSet,
     TransformsToDeltas,
-    TransformsToDeltasAnim,
     OBJECT_OT_assign_property_defaults,
 )

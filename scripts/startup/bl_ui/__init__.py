@@ -61,8 +61,6 @@ def register():
             except Exception:
                 pass
 
-    space_filebrowser.register_props()
-
     from bpy.props import (
         EnumProperty,
         StringProperty,

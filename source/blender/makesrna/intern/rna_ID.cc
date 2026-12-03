@@ -495,26 +495,17 @@ short RNA_type_to_ID_code(const StructRNA *type)
   if (base_type == RNA_Mesh) {
     return ID_ME;
   }
-  if (base_type == RNA_Mask) {
-    return ID_MSK;
-  }
   if (base_type == RNA_NodeTree) {
     return ID_NT;
   }
   if (base_type == RNA_Object) {
     return ID_OB;
   }
-  if (base_type == RNA_ParticleSettings) {
-    return ID_PA;
-  }
   if (base_type == RNA_Palette) {
     return ID_PAL;
   }
   if (base_type == RNA_PaintCurve) {
     return ID_PC;
-  }
-  if (base_type == RNA_PointCloud) {
-    return ID_PT;
   }
   if (base_type == RNA_LightProbe) {
     return ID_LP;
@@ -536,9 +527,6 @@ short RNA_type_to_ID_code(const StructRNA *type)
   }
   if (base_type == RNA_VectorFont) {
     return ID_VF;
-  }
-  if (base_type == RNA_Volume) {
-    return ID_VO;
   }
   if (base_type == RNA_WorkSpace) {
     return ID_WS;
@@ -599,19 +587,19 @@ StructRNA *ID_code_to_RNA_type(short idcode)
     case ID_ME:
       return RNA_Mesh;
     case ID_MSK:
-      return RNA_Mask;
+      return RNA_ID;
     case ID_NT:
       return RNA_NodeTree;
     case ID_OB:
       return RNA_Object;
     case ID_PA:
-      return RNA_ParticleSettings;
+      return RNA_ID;
     case ID_PAL:
       return RNA_Palette;
     case ID_PC:
       return RNA_PaintCurve;
     case ID_PT:
-      return RNA_PointCloud;
+      return RNA_ID;
     case ID_LP:
       return RNA_LightProbe;
     case ID_SCE:
@@ -629,7 +617,7 @@ StructRNA *ID_code_to_RNA_type(short idcode)
     case ID_VF:
       return RNA_VectorFont;
     case ID_VO:
-      return RNA_Volume;
+      return RNA_ID;
     case ID_WM:
       return RNA_WindowManager;
     case ID_WO:

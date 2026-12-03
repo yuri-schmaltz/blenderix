@@ -690,26 +690,6 @@ void view3d_dropboxes()
   drop->on_exit = view3d_drop_snap_exit;
 
   drop = WM_dropbox_add(lb,
-                        "OBJECT_OT_transform_to_mouse",
-                        view3d_ob_drop_poll_external_asset,
-                        view3d_ob_drop_copy_external_asset,
-                        WM_drag_free_imported_drag_ID,
-                        nullptr);
-
-  drop->draw_droptip = WM_drag_draw_item_name_fn;
-  drop->on_enter = view3d_ob_drop_on_enter;
-  drop->on_exit = view3d_drop_snap_exit;
-
-  drop = WM_dropbox_add(lb,
-                        "OBJECT_OT_collection_external_asset_drop",
-                        view3d_collection_drop_poll_external_asset,
-                        view3d_collection_drop_copy_external_asset,
-                        WM_drag_free_imported_drag_ID,
-                        nullptr);
-  drop->draw_droptip = WM_drag_draw_item_name_fn;
-  drop->on_enter = view3d_collection_drop_on_enter;
-  drop->on_exit = view3d_drop_snap_exit;
-  drop = WM_dropbox_add(lb,
                         "OBJECT_OT_collection_instance_add",
                         view3d_collection_drop_poll_local_id,
                         view3d_collection_drop_copy_local_id,
@@ -726,18 +706,6 @@ void view3d_dropboxes()
                  WM_drag_free_imported_drag_ID,
                  view3d_mat_drop_tooltip);
   WM_dropbox_add(lb,
-                 "OBJECT_OT_drop_geometry_nodes",
-                 view3d_geometry_nodes_drop_poll,
-                 view3d_geometry_nodes_drop_copy,
-                 WM_drag_free_imported_drag_ID,
-                 view3d_geometry_nodes_drop_tooltip);
-  WM_dropbox_add(lb,
-                 "VIEW3D_OT_camera_background_image_add",
-                 view3d_ima_bg_drop_poll,
-                 view3d_id_path_drop_copy,
-                 WM_drag_free_imported_drag_ID,
-                 nullptr);
-  WM_dropbox_add(lb,
                  "OBJECT_OT_empty_image_add",
                  view3d_ima_empty_drop_poll,
                  view3d_id_path_drop_copy,
@@ -749,12 +717,6 @@ void view3d_dropboxes()
                  view3d_id_drop_copy_with_type,
                  WM_drag_free_imported_drag_ID,
                  view3d_object_data_drop_tooltip);
-  WM_dropbox_add(lb,
-                 "VIEW3D_OT_drop_world",
-                 view3d_world_drop_poll,
-                 view3d_id_drop_copy,
-                 WM_drag_free_imported_drag_ID,
-                 nullptr);
 }
 
 }  // namespace blender

@@ -1840,12 +1840,6 @@ static bool scene_collections_object_remove(
   bool removed = false;
   const int id_create_flag = (scene->id.tag & ID_TAG_NO_MAIN) ? LIB_ID_CREATE_NO_MAIN : 0;
 
-  /* If given object is removed from all collections in given scene, then it can also be safely
-   * removed from rigidbody world for given scene. */
-  if (collection_skip == nullptr) {
-    BKE_scene_remove_rigidbody_object(bmain, scene, ob, free_us);
-  }
-
   FOREACH_SCENE_COLLECTION_BEGIN (scene, collection) {
     if (!BKE_collection_is_content_editable(collection)) {
       continue;

@@ -26,14 +26,12 @@ set(DEFSRC
   rna_ID.cc
   rna_action.cc
   rna_animation.cc
-  rna_animviz.cc
   rna_annotations.cc
   rna_armature.cc
   rna_asset.cc
   rna_attribute.cc
   rna_blender_project.cc
   rna_blendfile_import.cc
-  rna_boid.cc
   rna_brush.cc
   rna_cachefile.cc
   rna_camera.cc
@@ -55,7 +53,6 @@ set(DEFSRC
   rna_lightprobe.cc
   rna_linestyle.cc
   rna_main.cc
-  rna_mask.cc
   rna_material.cc
   rna_mesh.cc
   rna_meta.cc
@@ -72,11 +69,7 @@ set(DEFSRC
   rna_object_force.cc
   rna_packedfile.cc
   rna_palette.cc
-  rna_particle.cc
-  rna_pointcloud.cc
   rna_pose.cc
-  rna_render.cc
-  rna_rigidbody.cc
   rna_rna.cc
   rna_scene.cc
   rna_screen.cc
@@ -90,7 +83,6 @@ set(DEFSRC
   rna_ui.cc
   rna_userdef.cc
   rna_vfont.cc
-  rna_volume.cc
   rna_wm.cc
   rna_wm_gizmo.cc
   rna_wm_undo.cc

@@ -7,15 +7,16 @@ See 'release/text/readme.html' for the end user read-me.
 BlenderiX (fork "mesh-only")
 ============================
 
-Este repositório é um **fork enxuto do Blender** (versão interna 5.4.0 alpha) com um único foco:
-**modelagem e manipulação de malhas 3D**. Recursos fora desse escopo (física,
-compositor, sequenciador, movie clip, animação, render etc.) foram removidos,
-preservando estruturas DNA/RNA necessárias para compatibilidade de leitura.
+Este repositório é um **fork enxuto do Blender** (versão interna 5.4.0 alpha) com foco em
+**modelagem e manipulação de malhas 3D**. A remoção dos recursos fora desse escopo
+está em andamento. O [inventário](docs/mesh-only/etapa-1.md) distingue os caminhos
+removidos dos consumidores internos ainda presentes.
 
-O BlenderiX abriu, salvou e reabriu amostras `.blend` do Blender 3.6.0 e 4.5.0
-com malha, modificador Bevel, biblioteca vinculada e cena com câmera e animação.
-Nessas amostras, a malha foi preservada e os dados de câmera e animação foram
-descartados. Outras versões e tipos de arquivo permanecem sem validação.
+O BlenderiX abre, salva e reabre [amostras `.blend`](docs/mesh-only/etapa-4.md)
+do Blender 3.6.0 e 4.5.0. Os testes verificam malha, atributos, shape keys,
+modificador Bevel, parenting e biblioteca vinculada, além do descarte de câmera,
+ação, corpo rígido e IDs de material. Outras versões e tipos de arquivo ainda não
+têm cobertura equivalente.
 
 Estrutura do repositório
 ------------------------
@@ -37,10 +38,19 @@ Escopo atual do aplicativo
 
 - Editores disponíveis: **3D View**, Outliner, Properties (Scene, Object,
   Modifiers, Data), File Browser, Info, Preferences, Status Bar e Top Bar.
-- Tudo o que é fora de modelagem de malhas foi removido do código, incluindo
-  UI, contexto e API RNA do sequenciador, mantendo as estruturas DNA/RNA
-  necessárias à leitura de `.blend`. As migrações legadas gerais foram removidas.
-- Presets Python restantes: apenas o tema da interface e o keymap.
+- O CI Linux compila o aplicativo e o executor de testes, executa CTest,
+  instalação, aceitação gráfica e as amostras legadas. O mesmo job publica
+  relatórios da [linkedição estrita](docs/mesh-only/etapa-5.md) para ambos os alvos.
+- A linkedição normal ainda tolera símbolos indefinidos. Essa tolerância será
+  removida quando os dois alvos chegarem a zero em um build limpo. Não há
+  validação equivalente para outras plataformas.
+- Permanecem componentes compartilhados necessários à edição e visualização
+  de malhas: imagem, gerenciamento de cores, ícones, studio lights, Python,
+  File Browser, DNA e migrações de leitura, além de alvos CMake `INTERFACE`
+  que fornecem includes a consumidores ainda presentes.
+- Os presets de keymap Blender, Industry Compatible e Blender 2.7x continuam
+  disponíveis; o último atende a preferências legadas. Os temas da interface
+  também permanecem.
 
 Blender
 =======

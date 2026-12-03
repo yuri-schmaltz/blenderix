@@ -374,13 +374,6 @@ static void object_foreach_id(ID *id, LibraryForeachIDData *data)
     }
   }
 
-  if (object->rigidbody_constraint) {
-    BKE_LIB_FOREACHID_PROCESS_IDSUPER(
-        data, object->rigidbody_constraint->ob1, IDWALK_CB_NEVER_SELF);
-    BKE_LIB_FOREACHID_PROCESS_IDSUPER(
-        data, object->rigidbody_constraint->ob2, IDWALK_CB_NEVER_SELF);
-  }
-
   BKE_LIB_FOREACHID_PROCESS_FUNCTION_CALL(
       data, BKE_modifiers_foreach_ID_link(object, library_foreach_modifiersForeachIDLink, data));
 
@@ -739,13 +732,6 @@ static void object_blend_write(BlendWriter *writer, ID *id, const void *id_addre
     writer->write_struct(ob->soft->effector_weights);
   }
 
-  if (ob->rigidbody_object) {
-    /* TODO: if any extra data is added to handle duplis, will need separate function then */
-    writer->write_struct(ob->rigidbody_object);
-  }
-  if (ob->rigidbody_constraint) {
-    writer->write_struct(ob->rigidbody_constraint);
-  }
 
   if (ob->type == OB_EMPTY && ob->empty_drawtype == OB_EMPTY_IMAGE) {
     writer->write_struct(ob->iuser);
@@ -3366,17 +3352,6 @@ static void object_where_is_calc_ex(Depsgraph *depsgraph,
   }
 }
 
-void BKE_object_where_is_calc_time(Depsgraph *depsgraph, Scene *scene, Object *ob, float ctime)
-{
-  /* Execute drivers and animation. */
-  const bool flush_to_original = DEG_is_active(depsgraph);
-  const AnimationEvalContext anim_eval_context = BKE_animsys_eval_context_construct(depsgraph,
-                                                                                    ctime);
-  BKE_animsys_evaluate_animdata(
-      &ob->id, ob->adt, &anim_eval_context, ADT_RECALC_ALL, flush_to_original);
-  object_where_is_calc_ex(depsgraph, scene, ob, ctime, nullptr, nullptr);
-}
-
 void BKE_object_where_is_calc_mat4(const Object *ob, float r_obmat[4][4])
 {
   if (ob->parent) {
@@ -5288,28 +5263,6 @@ Vector<float3> BKE_object_positions_for_kdtree(Object *ob, Vector<int> &r_orig_i
 /** \name Object Modifier Utilities
  * \{ */
 
-/**
- * Set "ignore cache" flag for all caches on this object.
- */
-static void object_cacheIgnoreClear(Object *ob, const bool state)
-{
-  ListBaseT<PTCacheID> pidlist;
-  BKE_ptcache_ids_from_object(&pidlist, ob, nullptr, 0);
-
-  for (PTCacheID &pid : pidlist) {
-    if (pid.cache) {
-      if (state) {
-        pid.cache->flag |= PTCACHE_IGNORE_CLEAR;
-      }
-      else {
-        pid.cache->flag &= ~PTCACHE_IGNORE_CLEAR;
-      }
-    }
-  }
-
-  pidlist.free_no_destruct();
-}
-
 struct ObjectModifierUpdateContext {
   ModifierType modifier_type;
 
@@ -5319,7 +5272,6 @@ struct ObjectModifierUpdateContext {
 
 /**
  * Utility used to implement
- * - #BKE_object_modifier_update_subframe
  * - #BKE_object_modifier_update_subframe_only_callback
  *
  * The actual updating may be done by a callback: `ctx.update_or_tag_fn`,
@@ -5406,58 +5358,6 @@ void BKE_object_modifier_update_subframe_only_callback(
       update_or_tag_fn,
   };
   object_modifier_recurse_for_update_subframe(ctx, ob, update_mesh, parent_recursion_limit);
-}
-
-void BKE_object_modifier_update_subframe(Depsgraph *depsgraph,
-                                         Scene *scene,
-                                         Object *ob,
-                                         const bool update_mesh,
-                                         const int parent_recursion_limit,
-                                         const float frame,
-                                         const /*ModifierType*/ int modifier_type)
-{
-  const bool flush_to_original = DEG_is_active(depsgraph);
-
-  auto update_or_tag_fn = [depsgraph, scene, frame, flush_to_original](Object *ob,
-                                                                       const bool update_mesh) {
-    /* NOTE: changes here may require updates to #DEG_add_collision_relations
-     * so the depsgraph is handling updates correctly. */
-
-    /* was originally ID_RECALC_ALL - TODO: which flags are really needed??? */
-    /* TODO(sergey): What about animation? */
-    const AnimationEvalContext anim_eval_context = BKE_animsys_eval_context_construct(depsgraph,
-                                                                                      frame);
-
-    ob->id.recalc |= ID_RECALC_ALL;
-    if (update_mesh) {
-      BKE_animsys_evaluate_animdata(
-          &ob->id, ob->adt, &anim_eval_context, ADT_RECALC_ANIM, flush_to_original);
-      /* Ignore cache clear during sub-frame updates to not mess up cache validity. */
-      object_cacheIgnoreClear(ob, true);
-      BKE_object_handle_update(depsgraph, scene, ob);
-      object_cacheIgnoreClear(ob, false);
-    }
-    else {
-      BKE_object_where_is_calc_time(depsgraph, scene, ob, frame);
-    }
-
-    /* for curve following objects, parented curve has to be updated too */
-    if (ob->type == OB_CURVES_LEGACY) {
-      Curve *cu = id_cast<Curve *>(ob->data);
-      BKE_animsys_evaluate_animdata(
-          &cu->id, cu->adt, &anim_eval_context, ADT_RECALC_ANIM, flush_to_original);
-    }
-    /* and armatures... */
-    if (ob->type == OB_ARMATURE) {
-      bArmature *arm = id_cast<bArmature *>(ob->data);
-      BKE_animsys_evaluate_animdata(
-          &arm->id, arm->adt, &anim_eval_context, ADT_RECALC_ANIM, flush_to_original);
-      BKE_pose_where_is(depsgraph, scene, ob);
-    }
-  };
-
-  BKE_object_modifier_update_subframe_only_callback(
-      ob, update_mesh, parent_recursion_limit, modifier_type, update_or_tag_fn);
 }
 
 void BKE_object_update_select_id(Main *bmain)

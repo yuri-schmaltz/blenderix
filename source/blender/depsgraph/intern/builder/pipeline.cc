@@ -137,7 +137,6 @@ void AbstractBuilderPipeline::build_step_relations()
   relation_builder->begin_build();
   build_relations(*relation_builder);
   relation_builder->build_copy_on_write_relations();
-  relation_builder->build_driver_relations();
   relation_builder->build_scene_audio_cache_invalidation_relations();
 
   if (need_sanity_checks()) {

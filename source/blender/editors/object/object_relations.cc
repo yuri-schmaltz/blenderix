@@ -1284,31 +1284,14 @@ void OBJECT_OT_make_links_data(wmOperatorType *ot)
   static const EnumPropertyItem make_links_items[] = {
       {MAKE_LINKS_OBDATA, "OBDATA", 0, "Link Object Data", "Replace assigned Object Data"},
       {MAKE_LINKS_MATERIALS, "MATERIAL", 0, "Link Materials", "Replace assigned Materials"},
-      {MAKE_LINKS_ANIMDATA,
-       "ANIMATION",
-       0,
-       "Link Animation Data",
-       "Replace assigned Animation Data"},
       {MAKE_LINKS_GROUP, "GROUPS", 0, "Link Collections", "Replace assigned Collections"},
       {MAKE_LINKS_DUPLICOLLECTION,
        "DUPLICOLLECTION",
        0,
        "Link Instance Collection",
        "Replace assigned Collection Instance"},
-      {MAKE_LINKS_FONTS, "FONTS", 0, "Link Fonts to Text", "Replace Text object Fonts"},
       RNA_ENUM_ITEM_SEPR,
       {MAKE_LINKS_MODIFIERS, "MODIFIERS", 0, "Copy Modifiers", "Replace Modifiers"},
-      {MAKE_LINKS_CONSTRAINTS, "CONSTRAINTS", 0, "Copy Constraints", "Replace Constraints"},
-      {MAKE_LINKS_LIGHT_LINKING,
-       "LIGHT_LINKING",
-       0,
-       "Copy Light Linking",
-       "Replace assigned Light Linking collection"},
-      {MAKE_LINKS_SHADOW_LINKING,
-       "SHADOW_LINKING",
-       0,
-       "Copy Shadow Linking",
-       "Replace assigned Shadow Linking collection"},
       {0, nullptr, 0, nullptr, nullptr},
   };
 
@@ -2469,14 +2452,6 @@ static wmOperatorStatus make_single_user_exec(bContext *C, wmOperator *op)
     single_mat_users(bmain, scene, view_layer, v3d, flag);
   }
 
-  if (RNA_boolean_get(op->ptr, "animation")) {
-    single_object_action_users(bmain, scene, view_layer, v3d, flag);
-  }
-
-  if (RNA_boolean_get(op->ptr, "obdata_animation")) {
-    single_objectdata_action_users(bmain, scene, view_layer, v3d, flag);
-  }
-
   BKE_main_id_newptr_and_tag_clear(bmain);
 
   WM_event_add_notifier(C, NC_WINDOW, nullptr);
@@ -2525,16 +2500,6 @@ void OBJECT_OT_make_single_user(wmOperatorType *ot)
   RNA_def_boolean(ot->srna, "obdata", false, "Object Data", "Make single user object data");
   RNA_def_boolean(
       ot->srna, "material", false, "Materials", "Make materials local to each data-block");
-  RNA_def_boolean(ot->srna,
-                  "animation",
-                  false,
-                  "Object Animation",
-                  "Make object animation data local to each object");
-  RNA_def_boolean(ot->srna,
-                  "obdata_animation",
-                  false,
-                  "Object Data Animation",
-                  "Make object data (mesh, curve etc.) animation data local to each object");
 }
 
 /** \} */

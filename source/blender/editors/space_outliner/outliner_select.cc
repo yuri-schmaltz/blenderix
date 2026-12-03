@@ -1262,14 +1262,6 @@ static void outliner_set_properties_tab(bContext *C, TreeElement *te, TreeStoreE
         context = BCONTEXT_VIEW_LAYER;
         break;
       }
-      case TSE_LINKED_PSYS: {
-        Object *ob = id_cast<Object *>(tselem->id);
-        ParticleSystem *psys = psys_get_current(ob);
-
-        ptr = RNA_pointer_create_discrete(&ob->id, RNA_ParticleSystem, psys);
-        context = BCONTEXT_PARTICLE;
-        break;
-      }
       case TSE_GP_LAYER:
       case TSE_GREASE_PENCIL_NODE:
         ptr = RNA_id_pointer_create(tselem->id);

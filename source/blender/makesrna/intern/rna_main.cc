@@ -232,7 +232,6 @@ RNA_MAIN_LISTBASE_FUNCS_DEF(libraries)
 RNA_MAIN_LISTBASE_FUNCS_DEF(lightprobes)
 RNA_MAIN_LISTBASE_FUNCS_DEF(lights)
 RNA_MAIN_LISTBASE_FUNCS_DEF(linestyles)
-RNA_MAIN_LISTBASE_FUNCS_DEF(masks)
 RNA_MAIN_LISTBASE_FUNCS_DEF(materials)
 RNA_MAIN_LISTBASE_FUNCS_DEF(meshes)
 RNA_MAIN_LISTBASE_FUNCS_DEF(metaballs)
@@ -240,15 +239,12 @@ RNA_MAIN_LISTBASE_FUNCS_DEF(nodetrees)
 RNA_MAIN_LISTBASE_FUNCS_DEF(objects)
 RNA_MAIN_LISTBASE_FUNCS_DEF(paintcurves)
 RNA_MAIN_LISTBASE_FUNCS_DEF(palettes)
-RNA_MAIN_LISTBASE_FUNCS_DEF(particles)
-RNA_MAIN_LISTBASE_FUNCS_DEF(pointclouds)
 RNA_MAIN_LISTBASE_FUNCS_DEF(scenes)
 RNA_MAIN_LISTBASE_FUNCS_DEF(screens)
 RNA_MAIN_LISTBASE_FUNCS_DEF(shapekeys)
 RNA_MAIN_LISTBASE_FUNCS_DEF(sounds)
 RNA_MAIN_LISTBASE_FUNCS_DEF(speakers)
 RNA_MAIN_LISTBASE_FUNCS_DEF(textures)
-RNA_MAIN_LISTBASE_FUNCS_DEF(volumes)
 RNA_MAIN_LISTBASE_FUNCS_DEF(wm)
 RNA_MAIN_LISTBASE_FUNCS_DEF(workspaces)
 RNA_MAIN_LISTBASE_FUNCS_DEF(worlds)
@@ -555,12 +551,6 @@ void RNA_def_main(BlenderRNA *brna)
        "Actions",
        "Action data-blocks",
        RNA_def_main_actions},
-      {"particles",
-       "ParticleSettings",
-       "rna_Main_particles_begin",
-       "Particles",
-       "Particle data-blocks",
-       RNA_def_main_particles},
       {"palettes",
        "Palette",
        "rna_Main_palettes_begin",
@@ -579,7 +569,6 @@ void RNA_def_main(BlenderRNA *brna)
        "Grease Pencil",
        "Grease Pencil data-blocks",
        RNA_def_main_grease_pencil},
-      {"masks", "Mask", "rna_Main_masks_begin", "Masks", "Masks data-blocks", RNA_def_main_masks},
       {"linestyles",
        "FreestyleLineStyle",
        "rna_Main_linestyles_begin",
@@ -620,18 +609,6 @@ void RNA_def_main(BlenderRNA *brna)
        "Hair Curves",
        "Hair curve data-blocks",
        RNA_def_main_hair_curves},
-      {"pointclouds",
-       "PointCloud",
-       "rna_Main_pointclouds_begin",
-       "Point Clouds",
-       "Point cloud data-blocks",
-       RNA_def_main_pointclouds},
-      {"volumes",
-       "Volume",
-       "rna_Main_volumes_begin",
-       "Volumes",
-       "Volume data-blocks",
-       RNA_def_main_volumes},
       {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr},
   };
 

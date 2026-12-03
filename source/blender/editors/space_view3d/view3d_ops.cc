@@ -212,7 +212,6 @@ void view3d_operatortypes()
   WM_operatortype_append(VIEW3D_OT_rotate);
   WM_operatortype_append(VIEW3D_OT_move);
   WM_operatortype_append(VIEW3D_OT_zoom);
-  WM_operatortype_append(VIEW3D_OT_zoom_camera_1_to_1);
   WM_operatortype_append(VIEW3D_OT_view_roll_set);
   WM_operatortype_append(VIEW3D_OT_view_flip);
   WM_operatortype_append(VIEW3D_OT_dolly);
@@ -224,35 +223,25 @@ void view3d_operatortypes()
 #endif /* WITH_INPUT_NDOF */
   WM_operatortype_append(VIEW3D_OT_view_all);
   WM_operatortype_append(VIEW3D_OT_view_axis);
-  WM_operatortype_append(VIEW3D_OT_view_camera);
   WM_operatortype_append(VIEW3D_OT_view_orbit);
   WM_operatortype_append(VIEW3D_OT_view_roll);
   WM_operatortype_append(VIEW3D_OT_view_pan);
   WM_operatortype_append(VIEW3D_OT_view_persportho);
-  WM_operatortype_append(VIEW3D_OT_camera_background_image_add);
-  WM_operatortype_append(VIEW3D_OT_camera_background_image_remove);
-  WM_operatortype_append(VIEW3D_OT_drop_world);
   WM_operatortype_append(VIEW3D_OT_view_selected);
   WM_operatortype_append(VIEW3D_OT_view_lock_clear);
   WM_operatortype_append(VIEW3D_OT_view_lock_to_active);
   WM_operatortype_append(VIEW3D_OT_view_center_cursor);
   WM_operatortype_append(VIEW3D_OT_view_center_pick);
-  WM_operatortype_append(VIEW3D_OT_view_center_camera);
   WM_operatortype_append(VIEW3D_OT_view_center_lock);
   WM_operatortype_append(VIEW3D_OT_select);
   WM_operatortype_append(VIEW3D_OT_select_box);
   WM_operatortype_append(VIEW3D_OT_clip_border);
   WM_operatortype_append(VIEW3D_OT_select_circle);
   WM_operatortype_append(VIEW3D_OT_smoothview);
-  WM_operatortype_append(VIEW3D_OT_render_border);
-  WM_operatortype_append(VIEW3D_OT_clear_render_border);
   WM_operatortype_append(VIEW3D_OT_zoom_border);
   WM_operatortype_append(VIEW3D_OT_cursor3d);
   WM_operatortype_append(VIEW3D_OT_select_lasso);
   WM_operatortype_append(VIEW3D_OT_select_menu);
-  WM_operatortype_append(VIEW3D_OT_camera_to_view);
-  WM_operatortype_append(VIEW3D_OT_camera_to_view_selected);
-  WM_operatortype_append(VIEW3D_OT_object_as_camera);
   WM_operatortype_append(VIEW3D_OT_localview);
   WM_operatortype_append(VIEW3D_OT_localview_remove_from);
   WM_operatortype_append(VIEW3D_OT_fly);
@@ -280,10 +269,6 @@ void view3d_operatortypes()
   WM_operatortype_append(VIEW3D_OT_ruler_add);
   WM_operatortype_append(VIEW3D_OT_ruler_remove);
 
-#ifdef WITH_XR_OPENXR
-  WM_operatortype_append(VIEW3D_OT_vr_location_scouting_capture_review);
-#endif
-
   ed::transform::transform_operatortypes();
 }
 
@@ -301,7 +286,6 @@ void view3d_keymap(wmKeyConfig *keyconf)
   viewzoom_modal_keymap(keyconf);
   viewdolly_modal_keymap(keyconf);
   viewplace_modal_keymap(keyconf);
-  vr_location_scouting_capture_review_modal_keymap(keyconf);
 }
 
 /** \} */

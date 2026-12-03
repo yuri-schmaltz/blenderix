@@ -1277,8 +1277,6 @@ void ED_operatortypes_userpref()
   WM_operatortype_append(PREFERENCES_OT_autoexec_path_add);
   WM_operatortype_append(PREFERENCES_OT_autoexec_path_remove);
 
-  WM_operatortype_append(PREFERENCES_OT_asset_library_add);
-  WM_operatortype_append(PREFERENCES_OT_asset_library_remove);
 
   WM_operatortype_append(PREFERENCES_OT_extension_repo_add);
   WM_operatortype_append(PREFERENCES_OT_extension_repo_remove);

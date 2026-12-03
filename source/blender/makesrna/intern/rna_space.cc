@@ -245,11 +245,6 @@ const EnumPropertyItem rna_enum_space_file_browse_mode_items[] = {
      ICON_FILEBROWSER,
      "File Browser",
      "Built-in file manager for opening, saving, and linking data"},
-    {FILE_BROWSE_MODE_ASSETS,
-     "ASSETS",
-     ICON_ASSET_MANAGER,
-     "Asset Browser",
-     "Manage assets in the current file and access linked asset libraries"},
     {0, nullptr, 0, nullptr, nullptr},
 };
 
@@ -2164,15 +2159,6 @@ static void rna_SpaceImageEditor_image_set(PointerRNA *ptr,
       ptr->owner_id->owner_bmain_for_write(), sima, static_cast<Image *>(value.data), false);
 }
 
-static void rna_SpaceImageEditor_mask_set(PointerRNA *ptr,
-                                          PointerRNA value,
-                                          ReportList * /*reports*/)
-{
-  SpaceImage *sima = static_cast<SpaceImage *>(ptr->data);
-
-  ED_space_image_set_mask(nullptr, sima, static_cast<Mask *>(value.data));
-}
-
 static const EnumPropertyItem *rna_SpaceImageEditor_display_channels_itemf(bContext * /*C*/,
                                                                            PointerRNA *ptr,
                                                                            PropertyRNA * /*prop*/,
@@ -3059,14 +3045,6 @@ static void rna_SpaceClipEditor_clip_set(PointerRNA *ptr,
 {
   SpaceClip *sc = static_cast<SpaceClip *>(ptr->data);
   sc->clip = static_cast<MovieClip *>(value.data);
-}
-
-static void rna_SpaceClipEditor_mask_set(PointerRNA *ptr,
-                                         PointerRNA value,
-                                         ReportList * /*reports*/)
-{
-  SpaceClip *sc = static_cast<SpaceClip *>(ptr->data);
-  sc->mask_info.mask = static_cast<Mask *>(value.data);
 }
 
 static void rna_SpaceClipEditor_clip_mode_update(Main * /*bmain*/,
@@ -4145,64 +4123,6 @@ static void rna_def_space(BlenderRNA *brna)
   RNA_def_property_update(prop, NC_SPACE | ND_SPACE_TIME, "rna_Space_view2d_sync_update");
 
   rna_def_space_generic_show_region_toggles(srna, (1 << RGN_TYPE_HEADER));
-}
-
-/* for all spaces that use a mask */
-static void rna_def_space_mask_info(StructRNA *srna, int noteflag, const char *mask_set_func)
-{
-  PropertyRNA *prop;
-
-  static const EnumPropertyItem overlay_mode_items[] = {
-      {MASK_OVERLAY_ALPHACHANNEL,
-       "ALPHACHANNEL",
-       ICON_NONE,
-       "Alpha Channel",
-       "Show alpha channel of the mask"},
-      {MASK_OVERLAY_COMBINED,
-       "COMBINED",
-       ICON_NONE,
-       "Combined",
-       "Combine space background image with the mask"},
-      {0, nullptr, 0, nullptr, nullptr},
-  };
-
-  prop = RNA_def_property(srna, "mask", PROP_POINTER, PROP_NONE);
-  RNA_def_property_pointer_sdna(prop, nullptr, "mask_info.mask");
-  RNA_def_property_flag(prop, PROP_EDITABLE);
-  RNA_def_property_clear_flag(prop, PROP_ID_REFCOUNT);
-  RNA_def_property_ui_text(prop, "Mask", "Mask displayed and edited in this space");
-  RNA_def_property_pointer_funcs(prop, nullptr, mask_set_func, nullptr, nullptr);
-  RNA_def_property_update(prop, noteflag, nullptr);
-
-  /* mask drawing */
-  prop = RNA_def_property(srna, "mask_display_type", PROP_ENUM, PROP_NONE);
-  RNA_def_property_enum_sdna(prop, nullptr, "mask_info.draw_type");
-  RNA_def_property_enum_items(prop, dt_uv_items);
-  RNA_def_property_ui_text(prop, "Edge Display Type", "Display type for mask splines");
-  RNA_def_property_update(prop, noteflag, nullptr);
-
-  prop = RNA_def_property(srna, "show_mask_spline", PROP_BOOLEAN, PROP_NONE);
-  RNA_def_property_boolean_sdna(prop, nullptr, "mask_info.draw_flag", MASK_DRAWFLAG_SPLINE);
-  RNA_def_property_ui_text(prop, "Show Mask Spline", "");
-  RNA_def_property_update(prop, noteflag, nullptr);
-
-  prop = RNA_def_property(srna, "show_mask_overlay", PROP_BOOLEAN, PROP_NONE);
-  RNA_def_property_boolean_sdna(prop, nullptr, "mask_info.draw_flag", MASK_DRAWFLAG_OVERLAY);
-  RNA_def_property_ui_text(prop, "Show Mask Overlay", "");
-  RNA_def_property_update(prop, noteflag, nullptr);
-
-  prop = RNA_def_property(srna, "mask_overlay_mode", PROP_ENUM, PROP_NONE);
-  RNA_def_property_enum_sdna(prop, nullptr, "mask_info.overlay_mode");
-  RNA_def_property_enum_items(prop, overlay_mode_items);
-  RNA_def_property_ui_text(prop, "Overlay Mode", "Overlay mode of rasterized mask");
-  RNA_def_property_update(prop, noteflag, nullptr);
-
-  prop = RNA_def_property(srna, "blend_factor", PROP_FLOAT, PROP_FACTOR);
-  RNA_def_property_float_sdna(prop, nullptr, "mask_info.blend_factor");
-  RNA_def_property_range(prop, 0.0f, 1.0f);
-  RNA_def_property_ui_range(prop, 0, 1., 0.1, 1);
-  RNA_def_property_ui_text(prop, "Blending Factor", "Overlay blending factor of rasterized mask");
-  RNA_def_property_update(prop, noteflag, nullptr);
 }
 
 static void rna_def_space_image_uv(BlenderRNA *brna)
@@ -6581,7 +6501,6 @@ static void rna_def_space_image(BlenderRNA *brna)
   rna_def_space_image_overlay(brna);
 
   /* mask */
-  rna_def_space_mask_info(srna, NC_SPACE | ND_SPACE_IMAGE, "rna_SpaceImageEditor_mask_set");
 }
 
 static void rna_def_space_sequencer_preview_overlay(BlenderRNA *brna)
@@ -7258,11 +7177,6 @@ static void rna_def_space_dopesheet(BlenderRNA *brna)
   prop = RNA_def_property(srna, "cache_dynamicpaint", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_boolean_sdna(prop, nullptr, "cache_display", TIME_CACHE_DYNAMICPAINT);
   RNA_def_property_ui_text(prop, "Dynamic Paint", "Show the active object's Dynamic Paint cache");
-  RNA_def_property_update(prop, NC_SPACE | ND_SPACE_TIME, nullptr);
-
-  prop = RNA_def_property(srna, "cache_rigidbody", PROP_BOOLEAN, PROP_NONE);
-  RNA_def_property_boolean_sdna(prop, nullptr, "cache_display", TIME_CACHE_RIGIDBODY);
-  RNA_def_property_ui_text(prop, "Rigid Body", "Show the active object's Rigid Body cache");
   RNA_def_property_update(prop, NC_SPACE | ND_SPACE_TIME, nullptr);
 
   prop = RNA_def_property(srna, "overlays", PROP_POINTER, PROP_NONE);
@@ -8628,7 +8542,6 @@ static void rna_def_space_clip(BlenderRNA *brna)
 
   /* movieclip */
   /* mask */
-  rna_def_space_mask_info(srna, NC_SPACE | ND_SPACE_CLIP, "rna_SpaceClipEditor_mask_set");
 
   /* mode */
   prop = RNA_def_property(srna, "mode", PROP_ENUM, PROP_NONE);

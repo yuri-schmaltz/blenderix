@@ -60,7 +60,6 @@
 #include "BKE_main.hh"
 #include "BKE_main_namemap.hh"
 #include "BKE_node.hh"
-#include "BKE_rigidbody.h"
 
 #include "DEG_depsgraph.hh"
 #include "DEG_depsgraph_build.hh"
@@ -2605,20 +2604,12 @@ void BKE_library_make_local(Main *bmain,
       BKE_lib_id_clear_library_data(bmain, id, make_local_flags);
       BKE_lib_id_expand_local(bmain, id, 0);
       id->tag &= ~ID_TAG_DOIT;
-
-      if (id->id_type() == ID_OB) {
-        BKE_rigidbody_ensure_local_object(bmain, id_cast<Object *>(id));
-      }
     }
     else {
       /* In this specific case, we do want to make ID local even if it has no local usage yet... */
       BKE_lib_id_make_local(bmain, id, make_local_flags | LIB_ID_MAKELOCAL_FULL_LIBRARY);
 
       if (id->newid) {
-        if (id->newid->id_type() == ID_OB) {
-          BKE_rigidbody_ensure_local_object(bmain, id_cast<Object *>(id->newid));
-        }
-
         /* Reuse already allocated LinkNode (transferring it from todo_ids to copied_ids). */
         BLI_linklist_prepend_nlink(&copied_ids, id, it);
       }
