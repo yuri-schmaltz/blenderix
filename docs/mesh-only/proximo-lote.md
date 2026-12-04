@@ -21,7 +21,7 @@ Esses grupos se sobrepõem. A contagem não é soma de remoções possíveis: v�
 3. **Matriz `.blend`:** regras e fixtures existentes permanecem válidos; a execução depende da instalação completa do runtime.
 4. **Auditoria estrita:** ainda falha nos dois alvos por símbolos compartilhados.
 5. **Tolerância do linker:** mantida corretamente; removê-la agora quebraria o build normal.
-6. **Multiplataforma:** Linux é a única plataforma validada; Windows/macOS continuam sem gates equivalentes.
+6. **Plataforma:** o fork é Linux-only; Windows/macOS são rejeitados na configuração CMake.
 
 ## Próxima ação técnica
 

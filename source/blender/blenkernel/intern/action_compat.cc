@@ -1292,6 +1292,7 @@ animrig::Channelbag *animrig::channelbag_for_action_slot(animrig::Action &, int)
 void bke::BKE_action_find_fcurves_with_bones(bAction *, animrig::slot_handle_t, bke::FoundFCurveCallback) {}
 void BKE_sound_destroy_scene(Scene *) {}
 namespace ed::space_node {
+void tree_update(const bContext *) __attribute__((weak));
 void tree_update(const bContext *) {}
 }
 bNodeSocket &nodes::SocketDeclaration::update_or_build(bNodeTree &, bNode &, bNodeSocket &socket) const

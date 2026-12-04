@@ -11,6 +11,8 @@ python3 -m unittest discover -s build_files/ci -p 'test_*.py' -v
 
 O workflow Linux exige, na mesma execução, os alvos `blender` e `blender_test`, CTest, instalação, smoke test de malha, matriz de arquivos legados e aceitação gráfica com reabertura. Os dois alvos foram validados com linkedição estrita e TSVs vazios; `--unresolved-symbols=ignore-all` foi removido da configuração.
 
+O CTest (18/18), o smoke test instalado, a matriz legada e a aceitação gráfica passam. A aceitação gráfica foi validada sob `xvfb` com Mesa `llvmpipe`, incluindo edição, exportação/importação e reabertura do `.blend`.
+
 ## Inventário residual
 
 Uma varredura dos fontes ainda encontra referências que não podem ser removidas como simples resíduos porque atravessam consumidores compartilhados:

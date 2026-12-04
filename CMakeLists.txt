@@ -71,6 +71,10 @@ endif()
 
 project(Blender)
 
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  message(FATAL_ERROR "This mesh-only fork supports Linux only; Windows and macOS are not supported.")
+endif()
+
 enable_testing()
 
 # -----------------------------------------------------------------------------

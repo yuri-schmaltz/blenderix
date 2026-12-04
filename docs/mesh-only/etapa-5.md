@@ -17,7 +17,7 @@ Uma prova local de `--gc-sections` sem recompilar com seções individuais não 
 
 ## Gates do CI Linux
 
-O workflow `.github/workflows/build.yml` exige link normal explícito de `blender` e `blender_test`, CTest, teste da instalação, aceitação gráfica com reabertura e 15 casos legados em Blender 3.6.0 e 4.5.0. Os relatórios de link estrito são publicados como artefato diagnóstico. Windows e macOS ainda não têm uma validação equivalente; não há declaração de suporte paritário.
+O workflow `.github/workflows/build.yml` exige link estrito de `blender` e `blender_test`, CTest, teste da instalação, aceitação gráfica com reabertura e 15 casos legados em Blender 3.6.0 e 4.5.0. Windows e macOS são rejeitados pelo CMake e não fazem parte do suporte declarado.
 
 ## Resíduos revisados
 

@@ -2344,6 +2344,15 @@ static void material_default_gsplat_init(Material **ma_p)
 
 Material *BKE_material_default_empty()
 {
+  if (default_material_empty == nullptr) {
+    static Material fallback_material{};
+    fallback_material.r = 0.8f;
+    fallback_material.g = 0.8f;
+    fallback_material.b = 0.8f;
+    fallback_material.a = 1.0f;
+    fallback_material.roughness = 0.4f;
+    return &fallback_material;
+  }
   return default_material_empty;
 }
 

@@ -41,11 +41,9 @@ Escopo atual do aplicativo
 - O CI Linux compila o aplicativo e o executor de testes, executa CTest,
   instalação, aceitação gráfica e as amostras legadas. O mesmo job publica
   relatórios da [linkedição estrita](docs/mesh-only/etapa-5.md) para ambos os alvos.
-- A linkedição normal ainda tolera símbolos indefinidos. Essa tolerância será
-  removida quando os dois alvos chegarem a zero em um build limpo. Não há
-  validação equivalente para outras plataformas.
-- O suporte oficialmente validado neste fork é Linux. Windows e macOS só poderão
-  ser declarados equivalentes após workflows próprios com os mesmos gates.
+- A linkedição normal é estrita e não aceita símbolos indefinidos.
+- O fork é explicitamente Linux-only; configurações Windows e macOS são rejeitadas
+  pelo CMake.
 - Permanecem componentes compartilhados necessários à edição e visualização
   de malhas: imagem, gerenciamento de cores, ícones, studio lights, Python,
   File Browser, DNA e migrações de leitura, além de alvos CMake `INTERFACE`
