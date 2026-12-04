@@ -55,9 +55,8 @@ TEST_F(OBJExportTest, filter_objects_curves_as_mesh)
   if (!load_file_and_depsgraph(all_objects_file)) {
     return;
   }
-  auto [objmeshes, objcurves]{filter_supported_objects(depsgraph, params)};
+  auto objmeshes = filter_supported_objects(depsgraph, params);
   EXPECT_EQ(objmeshes.size(), 21);
-  EXPECT_EQ(objcurves.size(), 0);
 }
 
 TEST_F(OBJExportTest, filter_objects_curves_as_nurbs)
@@ -67,9 +66,8 @@ TEST_F(OBJExportTest, filter_objects_curves_as_nurbs)
     return;
   }
   params.export_curves_as_nurbs = true;
-  auto [objmeshes, objcurves]{filter_supported_objects(depsgraph, params)};
+  auto objmeshes = filter_supported_objects(depsgraph, params);
   EXPECT_EQ(objmeshes.size(), 18);
-  EXPECT_EQ(objcurves.size(), 3);
 }
 
 TEST_F(OBJExportTest, filter_objects_selected)
@@ -80,9 +78,8 @@ TEST_F(OBJExportTest, filter_objects_selected)
   }
   params.export_selected_objects = true;
   params.export_curves_as_nurbs = true;
-  auto [objmeshes, objcurves]{filter_supported_objects(depsgraph, params)};
+  auto objmeshes = filter_supported_objects(depsgraph, params);
   EXPECT_EQ(objmeshes.size(), 1);
-  EXPECT_EQ(objcurves.size(), 0);
 }
 
 TEST(obj_exporter_utils, append_negative_frame_to_filename)

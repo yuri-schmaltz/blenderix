@@ -29,7 +29,6 @@
 
 #include "obj_export_mesh.hh"
 #include "obj_export_mtl.hh"
-#include "obj_export_nurbs.hh"
 
 #include "obj_export_file_writer.hh"
 
@@ -482,73 +481,6 @@ static float4x4 compute_world_axes_transform(const OBJExportParams &export_param
   mul_v3_fl(world_axes_transform[3], export_params.global_scale);
 
   return world_axes_transform;
-}
-
-void OBJWriter::write_nurbs_curve(FormatHandler &fh, const IOBJCurve &obj_nurbs_data) const
-{
-  const int total_splines = obj_nurbs_data.total_splines();
-  for (int spline_idx = 0; spline_idx < total_splines; spline_idx++) {
-    /* Double check no surface is passed in as they are no supported (this is filtered when parsed)
-     */
-    BLI_assert(obj_nurbs_data.num_control_points_v(spline_idx) == 1);
-
-    const float4x4 world_axes_transform = compute_world_axes_transform(
-        export_params_, obj_nurbs_data.object_transform());
-
-    const char *nurbs_name = obj_nurbs_data.get_curve_name();
-    const int degree_u = obj_nurbs_data.get_nurbs_degree_u(spline_idx);
-    fh.write_obj_group(nurbs_name);
-    fh.write_obj_cstype();
-    fh.write_obj_nurbs_degree(degree_u);
-
-    const int num_points_u = obj_nurbs_data.num_control_points_u(spline_idx);
-
-    Vector<float> knot_buffer;
-    Span<float> knots_u = obj_nurbs_data.get_knots_u(spline_idx, knot_buffer);
-    IndexRange point_range(0, num_points_u);
-    knots_u = valid_nurb_control_point_range(degree_u + 1, knots_u, point_range);
-
-    /* Write coords */
-    Vector<float3> dynamic_point_buffer;
-    Span<float3> vertex_coords = obj_nurbs_data.vertex_coordinates(spline_idx,
-                                                                   dynamic_point_buffer);
-
-    /* Write only unique points. */
-    IndexRange point_loop_range = point_range.size() > vertex_coords.size() ?
-                                      point_range.drop_back(point_range.size() -
-                                                            vertex_coords.size()) :
-                                      point_range;
-    for (const int64_t index : point_loop_range) {
-      /* Modulo will loop back to the 0:th point, not the start of the point range! */
-      float3 co = vertex_coords[index % vertex_coords.size()];
-      mul_m4_v3(world_axes_transform.ptr(), &co.x);
-      fh.write_obj_vertex(co[0], co[1], co[2]);
-    }
-
-    fh.write_obj_curve_begin();
-    fh.write_obj_nurbs_parm(knots_u[degree_u]);
-    fh.write_obj_nurbs_parm(knots_u.last(degree_u));
-
-    /* Loop over the [0, N) range, not its actual interval [x, N + x).
-     * For cyclic curves, up to [0, order) will be repeated.
-     */
-    for (int64_t index : point_range.index_range()) {
-      /* Write one based (1 ==> coords[0]) relative/negative indices.
-       * TODO: Write positive indices...
-       */
-      index = -(point_loop_range.size() - (index % point_loop_range.size()));
-      fh.write_obj_face_v(index);
-    }
-    fh.write_obj_curve_end();
-
-    /* Write knot vector. */
-    fh.write_obj_nurbs_parm_begin();
-    for (const float &u : knots_u) {
-      fh.write_obj_nurbs_parm(u);
-    }
-    fh.write_obj_nurbs_parm_end();
-    fh.write_obj_nurbs_group_end();
-  }
 }
 
 /* -------------------------------------------------------------------- */

@@ -248,37 +248,6 @@ bool vgroup_parray_alloc(ID *id,
         }
         return false;
       }
-      case ID_GP: {
-        if (!current_frame) {
-          return false;
-        }
-        GreasePencil *grease_pencil = reinterpret_cast<GreasePencil *>(id);
-        bke::greasepencil::Layer *layer = grease_pencil->get_active_layer();
-        if (!layer) {
-          return false;
-        }
-        bke::greasepencil::Drawing *drawing = grease_pencil->get_editable_drawing_at(
-            *layer, *current_frame);
-        if (!drawing) {
-          return false;
-        }
-        bke::CurvesGeometry &curves = drawing->strokes_for_write();
-        MutableSpan<MDeformVert> dverts = curves.deform_verts_for_write();
-
-        if (!dverts.is_empty()) {
-          const int points_num = curves.points_num();
-          *dvert_tot = points_num;
-          *dvert_arr = MEM_new_array_uninitialized<MDeformVert *>(points_num, __func__);
-
-          for (int i = 0; i < points_num; i++) {
-            (*dvert_arr)[i] = &dverts[i];
-          }
-
-          return true;
-        }
-        return false;
-      }
-
       default:
         break;
     }
@@ -1038,6 +1007,7 @@ void vgroup_select_by_name(Object *ob, const char *name)
 /** \name Operator Function Implementations
  * \{ */
 
+#if 0
 static void vgroup_grease_pencil_select_verts(const Scene &scene,
                                               const ToolSettings &tool_settings,
                                               const bDeformGroup *def_group,
@@ -1106,6 +1076,7 @@ static void vgroup_grease_pencil_select_verts(const Scene &scene,
 
   DEG_id_tag_update(&grease_pencil->id, ID_RECALC_GEOMETRY);
 }
+#endif
 
 /* only in editmode */
 static void vgroup_select_verts(const ToolSettings &tool_settings,
@@ -1169,35 +1140,6 @@ static void vgroup_select_verts(const ToolSettings &tool_settings,
         paintvert_flush_flags(ob);
       }
     }
-  }
-  else if (ob->type == OB_LATTICE) {
-    Lattice *lt = vgroup_edit_lattice(ob);
-
-    if (lt->dvert) {
-      MDeformVert *dv;
-      BPoint *bp, *actbp = BKE_lattice_active_point_get(lt);
-      int a, tot;
-
-      dv = lt->dvert;
-
-      tot = lt->pntsu * lt->pntsv * lt->pntsw;
-      for (a = 0, bp = lt->def; a < tot; a++, bp++, dv++) {
-        if (BKE_defvert_find_index(dv, def_nr)) {
-          if (select) {
-            bp->f1 |= SELECT;
-          }
-          else {
-            bp->f1 &= ~SELECT;
-            if (actbp && bp == actbp) {
-              lt->actbp = LT_ACTBP_NONE;
-            }
-          }
-        }
-      }
-    }
-  }
-  else if (ob->type == OB_GREASE_PENCIL) {
-    vgroup_grease_pencil_select_verts(scene, tool_settings, def_group, select, *ob);
   }
 }
 
@@ -2434,19 +2376,6 @@ static void vgroup_assign_verts(Object *ob, Scene &scene, const int def_nr, cons
         if (dw) {
           dw->weight = weight;
         }
-      }
-    }
-  }
-  else if (ob->type == OB_GREASE_PENCIL) {
-    GreasePencil *grease_pencil = id_cast<GreasePencil *>(ob->data);
-    const bDeformGroup *defgroup = static_cast<const bDeformGroup *>(
-        BLI_findlink(BKE_object_defgroup_list(ob), def_nr));
-
-    {
-      using namespace ed::greasepencil;
-      Vector<MutableDrawingInfo> drawings = retrieve_editable_drawings(scene, *grease_pencil);
-      for (MutableDrawingInfo info : drawings) {
-        UNUSED_VARS(info, defgroup, weight);
       }
     }
   }

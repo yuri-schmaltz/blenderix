@@ -438,12 +438,6 @@ short RNA_type_to_ID_code(const StructRNA *type)
   if (base_type == nullptr) [[unlikely]] {
     return 0;
   }
-  if (base_type == RNA_Action) {
-    return ID_AC;
-  }
-  if (base_type == RNA_Armature) {
-    return ID_AR;
-  }
   if (base_type == RNA_Brush) {
     return ID_BR;
   }
@@ -458,9 +452,6 @@ short RNA_type_to_ID_code(const StructRNA *type)
   }
   if (base_type == RNA_Annotation) {
     return ID_GD_LEGACY;
-  }
-  if (base_type == RNA_GreasePencil) {
-    return ID_GP;
   }
   if (base_type == RNA_Collection) {
     return ID_GR;
@@ -547,9 +538,9 @@ StructRNA *ID_code_to_RNA_type(short idcode)
    * so adding new ID's causes a warning. */
   switch (ID_Type(idcode)) {
     case ID_AC:
-      return RNA_Action;
+      return RNA_ID;
     case ID_AR:
-      return RNA_Armature;
+      return RNA_ID;
     case ID_BR:
       return RNA_Brush;
     case ID_CA:
@@ -561,7 +552,7 @@ StructRNA *ID_code_to_RNA_type(short idcode)
     case ID_GD_LEGACY:
       return RNA_Annotation;
     case ID_GP:
-      return RNA_GreasePencil;
+      return RNA_ID;
     case ID_GR:
       return RNA_Collection;
     case ID_CV:

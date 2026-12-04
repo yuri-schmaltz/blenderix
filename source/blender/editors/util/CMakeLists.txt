@@ -21,7 +21,6 @@ set(SRC
   ed_util.cc
   ed_util_imbuf.cc
   ed_util_ops.cc
-  ed_viewer_path.cc
   gizmo_utils.cc
   numinput.cc
   select_utils.cc

@@ -139,7 +139,7 @@ def check_fixture(case, path):
         assert camera is None or camera.type != "CAMERA"
         assert not any(obj.type == "CAMERA" for obj in bpy.data.objects)
         assert cube.animation_data is None or cube.animation_data.action is None
-        assert len(bpy.data.actions) == 0
+        assert not hasattr(bpy.data, "actions") or len(bpy.data.actions) == 0
         assert not hasattr(bpy.types, "RenderEngine")
         assert bpy.context.scene.render.resolution_x > 0
     if case == "references":

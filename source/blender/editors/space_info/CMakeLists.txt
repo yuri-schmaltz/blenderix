@@ -16,8 +16,8 @@ set(INC_SYS
 set(SRC
   info_draw.cc
   info_ops.cc
+  info_stats_compat.cc
   info_report.cc
-  info_stats.cc
   space_info.cc
   textview.cc
 

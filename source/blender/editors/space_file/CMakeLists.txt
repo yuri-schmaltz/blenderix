@@ -16,7 +16,8 @@ set(INC_SYS
 
 set(SRC
   file_banner.cc
-  file_banner_remote_assets.cc
+  file_asset_compat.cc
+  file_banner_remote_stub.cc
   file_context.cc
   file_draw.cc
   file_indexer.cc
@@ -25,12 +26,11 @@ set(SRC
   file_utils.cc
   filelist/filelist.cc
   filelist/filelist_filter.cc
+  filelist/filelist_filter_compat.cc
   filelist/filelist_readjob.cc
-  filelist/filelist_readjob_asset_library_all.cc
+  filelist/filelist_remote_compat.cc
   filelist/filelist_readjob_asset_library_current_file.cc
-  filelist/filelist_readjob_asset_library_essentials.cc
   filelist/filelist_readjob_asset_library_on_disk.cc
-  filelist/filelist_readjob_asset_library_remote.cc
   filelist/filelist_readjob_common.cc
   filelist/filelist_readjob_directories.cc
   filelist/filelist_readjob_library.cc

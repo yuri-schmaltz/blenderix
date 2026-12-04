@@ -50,7 +50,6 @@ class OBJDepsgraph : NonMovable, NonCopyable {
 void exporter_main(bContext *C, const OBJExportParams &export_params);
 
 class OBJMesh;
-class IOBJCurve;
 
 /**
  * Export a single frame of a `.obj` file, according to the given `export_parameters`.
@@ -69,7 +68,6 @@ void export_frame(Depsgraph *depsgraph,
 
 void export_objects(const OBJExportParams &export_params,
                     Span<std::unique_ptr<OBJMesh>> meshes,
-                    Span<std::unique_ptr<IOBJCurve>> curves,
                     const char *filepath);
 
 /**
@@ -83,7 +81,7 @@ void export_objects(const OBJExportParams &export_params,
  * `OBJMesh` vector. All other exportable types are always converted to mesh and returned in the
  * `OBJMesh` vector.
  */
-std::pair<Vector<std::unique_ptr<OBJMesh>>, Vector<std::unique_ptr<IOBJCurve>>>
+Vector<std::unique_ptr<OBJMesh>>
 filter_supported_objects(Depsgraph *depsgraph, const OBJExportParams &export_params);
 
 /**

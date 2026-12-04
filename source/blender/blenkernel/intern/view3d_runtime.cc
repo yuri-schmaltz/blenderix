@@ -10,8 +10,6 @@
 
 #include "BKE_view3d_runtime.hh"
 
-#include "NOD_eval_log.hh"
-
 namespace blender::bke {
 
 RegionView3DRuntime::RegionView3DRuntime() = default;

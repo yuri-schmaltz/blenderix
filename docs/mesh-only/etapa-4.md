@@ -19,3 +19,7 @@ As versões verificadas são Blender 3.6.0 e 4.5.0. Cada caso em `build_files/ci
 Os tipos DNA e as migrações que permitem ler a malha permanecem na árvore. Material, câmera, animação e corpo rígido têm regras explícitas de descarte acima; não se tenta reconstruir esses tipos a partir dos dados legados.
 
 O teste local passou nos 15 casos com o binário do lote de partículas em Ubuntu 26.04. Os arquivos novos foram gerados pelos binários oficiais Blender 3.6.0 e 4.5.0. Cada novo lote que alterar leitura ou escrita deve ampliar esta matriz antes de retirar o código de compatibilidade correspondente. Famílias ainda não removidas por completo, como mídia, precisam de casos próprios quando suas regras forem definidas.
+
+## Revalidação das etapas 2–4
+
+A matriz permanece a referência para os próximos cortes. O build limpo foi recompilado antes da auditoria; a execução direta a partir da árvore de build não fornece `scripts/modules` e bibliotecas de runtime instaladas, portanto não é um resultado válido para substituir a rodada anterior dos 15 casos. A instalação completa deve ser executada pelo job de CI ou por uma árvore com `ninja install` concluído antes de promover novos descartes a código suportado.

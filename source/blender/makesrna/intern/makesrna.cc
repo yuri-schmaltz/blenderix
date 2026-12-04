@@ -4090,13 +4090,14 @@ static RNAProcessItem PROCESS_ITEMS[] = {
      */
     {"rna_rna.cc", nullptr, RNA_def_rna},
     {"rna_ID.cc", nullptr, RNA_def_ID},
-    {"rna_texture.cc", "rna_texture_api.cc", RNA_def_texture},
-    {"rna_userdef.cc", nullptr, RNA_def_userdef},
-
     {"rna_action.cc", "rna_action_api.cc", RNA_def_action},
     {"rna_animation.cc", "rna_animation_api.cc", RNA_def_animation},
     {"rna_armature.cc", "rna_armature_api.cc", RNA_def_armature},
+    {"rna_texture.cc", "rna_texture_api.cc", RNA_def_texture},
+    {"rna_userdef.cc", nullptr, RNA_def_userdef},
+
     {"rna_attribute.cc", nullptr, RNA_def_attribute},
+    {"rna_fcurve.cc", "rna_fcurve_api.cc", RNA_def_fcurve},
     {"rna_asset.cc", nullptr, RNA_def_asset},
     {"rna_blender_project.cc", nullptr, RNA_def_blender_project},
     {"rna_brush.cc", nullptr, RNA_def_brush},
@@ -4107,7 +4108,6 @@ static RNAProcessItem PROCESS_ITEMS[] = {
     {"rna_constraint.cc", nullptr, RNA_def_constraint},
     {"rna_context.cc", nullptr, RNA_def_context},
     {"rna_curve.cc", "rna_curve_api.cc", RNA_def_curve},
-    {"rna_fcurve.cc", "rna_fcurve_api.cc", RNA_def_fcurve},
     {"rna_annotations.cc", nullptr, RNA_def_annotations},
     {"rna_grease_pencil.cc", "rna_grease_pencil_api.cc", RNA_def_grease_pencil},
     {"rna_curves.cc", "rna_curves_api.cc", RNA_def_curves},

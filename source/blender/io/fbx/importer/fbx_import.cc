@@ -197,52 +197,6 @@ void FbxImportContext::import_cameras()
 
 void FbxImportContext::import_lights()
 {
-  for (const ufbx_light *flight : this->fbx.lights) {
-    if (flight->instances.count == 0) {
-      continue; /* Ignore if not used by any objects. */
-    }
-    const ufbx_node *node = flight->instances[0];
-
-    Light *lamp = BKE_light_add(this->bmain, get_fbx_name(flight->name, "Light"));
-    if (this->params.use_custom_props) {
-      read_custom_properties(flight->props, lamp->id, this->params.props_enum_as_string);
-    }
-    switch (flight->type) {
-      case UFBX_LIGHT_POINT:
-        lamp->type = LA_LOCAL;
-        break;
-      case UFBX_LIGHT_DIRECTIONAL:
-        lamp->type = LA_SUN;
-        break;
-      case UFBX_LIGHT_SPOT:
-        lamp->type = LA_SPOT;
-        lamp->spotsize = DEG2RAD(flight->outer_angle);
-        lamp->spotblend = 1.0f - flight->inner_angle / flight->outer_angle;
-        break;
-      default:
-        break;
-    }
-
-    lamp->r = flight->color.x;
-    lamp->g = flight->color.y;
-    lamp->b = flight->color.z;
-    lamp->energy = flight->intensity;
-    lamp->exposure = ufbx_find_real(&flight->props, "Exposure", 0.0);
-    lamp->mode = flight->cast_shadows ? (lamp->mode | LA_SHADOW) : (lamp->mode & ~LA_SHADOW);
-
-    Object *obj = BKE_object_add_only_object(this->bmain, OB_LAMP, get_fbx_name(node->name));
-    obj->data = id_cast<ID *>(lamp);
-    if (!node->visible) {
-      obj->visibility_flag |= OB_HIDE_VIEWPORT;
-    }
-
-    if (this->params.use_custom_props) {
-      read_custom_properties(node->props, obj->id, this->params.props_enum_as_string);
-    }
-    node_matrix_to_obj(node, obj, this->mapping);
-    this->mapping.el_to_object.add(&node->element, obj);
-    this->mapping.imported_objects.add(obj);
-  }
 }
 
 void FbxImportContext::import_armatures() {}

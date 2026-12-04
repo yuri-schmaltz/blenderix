@@ -25,6 +25,8 @@ set(INC_SYS
 
 set(SRC
   intern/addon.cc
+  intern/action_compat.cc
+  intern/asset_representation_compat.cc
   intern/annotations.cc
   intern/annotations_geom.cc
   intern/anonymous_attribute_id.cc
@@ -83,7 +85,6 @@ set(SRC
   intern/file_handler.cc
   intern/fmodifier.cc
   intern/freestyle.cc
-  intern/geometry_compare.cc
   intern/geometry_component_curves.cc
   intern/geometry_component_edit_data.cc
   intern/geometry_component_grease_pencil.cc
@@ -91,8 +92,8 @@ set(SRC
   intern/geometry_component_mesh.cc
   intern/geometry_component_pointcloud.cc
   intern/geometry_component_volume.cc
-  intern/geometry_fields.cc
   intern/geometry_set.cc
+  intern/geometry_fields.cc
   intern/geometry_set_instances.cc
   intern/gtest_setup.cc
   intern/icons.cc
@@ -103,8 +104,8 @@ set(SRC
   intern/idprop_serialize.cc
   intern/idprop_utils.cc
   intern/idtype.cc
-  intern/image.cc
   intern/image_format.cc
+  intern/image.cc
   intern/image_gen.cc
   intern/image_gpu.cc
   intern/image_save.cc
@@ -183,6 +184,7 @@ set(SRC
   intern/outliner_treehash.cc
   intern/packedFile.cc
   intern/paint_metadata.cc
+  intern/material.cc
   intern/path_templates.cc
   intern/pbvh.cc
   intern/pbvh_bmesh.cc

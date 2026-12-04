@@ -20,6 +20,7 @@ set(SRC
   outliner_dragdrop.cc
   outliner_draw.cc
   outliner_edit.cc
+  outliner_compat.cc
   outliner_ops.cc
   outliner_query.cc
   outliner_select.cc

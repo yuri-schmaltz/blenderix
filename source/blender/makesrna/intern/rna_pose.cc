@@ -974,26 +974,6 @@ static void rna_def_pose_channel(BlenderRNA *brna)
       "The kind of rotation to apply, values from other rotation modes are not used");
   RNA_def_property_update(prop, NC_OBJECT | ND_POSE, "rna_Pose_update");
 
-  FunctionRNA *func = RNA_def_function(
-      srna, "convert_rotation_mode", "rna_PoseChannel_convert_rotation_mode");
-  RNA_def_function_ui_description(func,
-                                  "Changes the rotation mode and converts all actions used by "
-                                  "that bone to match that new mode");
-  RNA_def_function_flag(func, FUNC_USE_CONTEXT | FUNC_USE_SELF_ID);
-  PropertyRNA *parm = RNA_def_enum(func,
-                                   "rotation_mode",
-                                   rna_enum_object_rotation_mode_items,
-                                   ROT_MODE_XYZ,
-                                   "Rotation Mode",
-                                   "The rotation mode to change to");
-  RNA_def_parameter_flags(parm, PropertyFlag(0), PARM_REQUIRED);
-
-  parm = RNA_def_boolean(func,
-                         "bake",
-                         false,
-                         "Bake",
-                         "Insert a key on every frame to ensure interpolation is preserved");
-
   /* Curved bones settings - Applied on top of rest-pose values. */
   rna_def_bone_curved_common(srna, true, false);
 

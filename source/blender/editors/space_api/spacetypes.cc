@@ -92,7 +92,6 @@ void ED_spacetypes_init()
   ui::ED_operatortypes_view2d();
   ui::operatortypes_ui();
 
-  ED_screen_user_menu_register();
 
   ui::uilisttypes_ui();
 

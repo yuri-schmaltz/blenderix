@@ -21,16 +21,10 @@ set(SRC
   buttons/interface_label.cc
   buttons/interface_label_markdown.cc
   buttons/interface_textbox.cc
-  eyedroppers/eyedropper_bone.cc
-  eyedroppers/eyedropper_color.cc
   eyedroppers/eyedropper_colorband.cc
-  eyedroppers/eyedropper_datablock.cc
-  eyedroppers/eyedropper_depth.cc
-  eyedroppers/eyedropper_driver.cc
   eyedroppers/interface_eyedropper.cc
   interface.cc
   interface_align.cc
-  interface_anim.cc
   interface_button_group.cc
   interface_button_sections.cc
   interface_context_menu.cc
@@ -77,7 +71,6 @@ set(SRC
   templates/interface_template_list.cc
   templates/interface_template_matrix.cc
   templates/interface_template_modifiers.cc
-  templates/interface_template_node_inputs.cc
   templates/interface_template_node_tree_interface.cc
   templates/interface_template_operator_property.cc
   templates/interface_template_project_splash.cc
@@ -92,6 +85,7 @@ set(SRC
   interface_undo.cc
   interface_utils.cc
   interface_widgets.cc
+  interface_mesh_compat.cc
   resources.cc
   view2d/view2d.cc
   view2d/view2d_draw.cc

@@ -124,6 +124,7 @@ endif()
 # Setup the EXE sources and `buildinfo`.
 set(SRC
   creator.cc
+  tree_update_link_compat.cc
   mesh_only_runtime_stubs.cc
   creator_args.cc
   creator_signals.cc
@@ -323,7 +324,6 @@ else()
     # sequencer strips, grease pencil, action slots, ...), but a number of
     # upstream editor translation units still reference them. Allow the linker
     # to leave those symbols unresolved instead of failing the whole build.
-    target_link_options(blender PRIVATE "-Wl,--unresolved-symbols=ignore-all")
   endif()
   if(WITH_CPU_CHECK)
     # blender_cpu_check *NEEDS* to be linked first, there can be no exceptions

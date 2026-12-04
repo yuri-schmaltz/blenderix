@@ -8047,20 +8047,6 @@ static void rna_def_modifier_nodes(BlenderRNA *brna)
   RNA_def_property_flag(prop, PROP_NO_DEG_UPDATE);
   RNA_def_property_update(prop, NC_OBJECT | ND_MODIFIER, nullptr);
 
-  prop = RNA_def_property(srna, "node_warnings", PROP_COLLECTION, PROP_NONE);
-  RNA_def_property_collection_funcs(prop,
-                                    "rna_NodesModifier_node_warnings_iterator_begin",
-                                    "rna_NodesModifier_node_warnings_iterator_next",
-                                    nullptr,
-                                    "rna_NodesModifier_node_warnings_iterator_get",
-                                    "rna_NodesModifier_node_warnings_length",
-                                    nullptr,
-                                    nullptr,
-                                    nullptr);
-  RNA_def_property_struct_type(prop, "NodesModifierWarning");
-  RNA_def_property_override_flag(prop, PROPOVERRIDE_NO_COMPARISON);
-  RNA_def_property_override_clear_flag(prop, PROPOVERRIDE_OVERRIDABLE_LIBRARY);
-
   func = RNA_def_function(srna, "is_input_visible", "rna_NodesModifier_is_input_visible");
   RNA_def_function_flag(func, FUNC_SELF_AS_RNA | FUNC_USE_REPORTS);
   RNA_def_function_ui_description(

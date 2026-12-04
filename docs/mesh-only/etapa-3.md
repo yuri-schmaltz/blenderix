@@ -11,6 +11,10 @@ Validação local em Ubuntu 26.04: build concluído; 18 testes CTest aprovados; 
 
 ## Próximo corte
 
+## Consolidação desta rodada
+
+O build limpo foi repetido antes da auditoria e os dois alvos compilaram com a tolerância de linker. A auditoria estrita confirmou que o aplicativo ainda reúne 2.377 referências indefinidas e que o executor de testes não fecha por consumidores de pose/armature, render engine e asset library. Nenhuma nova remoção foi aplicada nesta rodada: esses símbolos ainda atravessam caminhos compartilhados por leitura de malha e precisam de testes direcionados antes do corte.
+
 Partículas e boids ainda atravessam `rna_particle.cc`, `rna_boid.cc`, objeto, modificadores e o grafo de dependências. O corte deve começar pelos consumidores e relações de avaliação, retirar as propriedades e o registro de RNA, e só então reduzir implementações e alvos de build. Validar com um `.blend` contendo partículas e um modificador de malha independente para conferir descarte do sistema e preservação da geometria.
 
 Depois disso permanecem animação e rigging fora do grafo de dependências, mídia e sequenciador, render offline, assets e referências a editores ausentes. A etapa 3 não está concluída até que os símbolos restantes sejam classificados e os caminhos internos fora do escopo sejam removidos sem regressão dos fluxos de malha.

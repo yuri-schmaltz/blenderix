@@ -5956,12 +5956,6 @@ static void rna_def_userdef_edit(BlenderRNA *brna)
       "Use animation channel group colors; generally this is used to show bone group colors");
   RNA_def_property_update(prop, 0, "rna_userdef_anim_update");
 
-  prop = RNA_def_property(srna, "fcurve_new_auto_smoothing", PROP_ENUM, PROP_NONE);
-  RNA_def_property_enum_items(prop, rna_enum_fcurve_auto_smoothing_items);
-  RNA_def_property_enum_sdna(prop, nullptr, "auto_smoothing_new");
-  RNA_def_property_ui_text(prop,
-                           "New Curve Smoothing Mode",
-                           "Auto Handle Smoothing mode used for newly added F-Curves");
 
   prop = RNA_def_property(srna, "keyframe_new_interpolation_type", PROP_ENUM, PROP_NONE);
   RNA_def_property_enum_items(prop, rna_enum_beztriple_interpolation_mode_items);

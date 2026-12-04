@@ -768,14 +768,9 @@ const EnumPropertyItem *RNA_node_socket_menu_itemf(bContext * /*C*/,
 }
 
 std::optional<std::string> rna_NodeSocketString_filepath_filter(const bContext * /*C*/,
-                                                                PointerRNA *ptr,
+                                                                PointerRNA * /*ptr*/,
                                                                 PropertyRNA * /*prop*/)
 {
-  bNodeSocket *socket = static_cast<bNodeSocket *>(ptr->data);
-  BLI_assert(socket->type == SOCK_STRING);
-  if (const auto *decl = dynamic_cast<const nodes::decl::String *>(socket->runtime->declaration)) {
-    return decl->path_filter;
-  }
   return std::nullopt;
 }
 
@@ -1659,7 +1654,6 @@ static void rna_def_node_socket_string(BlenderRNA *brna,
 
   if (subtype == PROP_FILEPATH) {
     RNA_def_property_flag(prop, PROP_PATH_SUPPORTS_BLEND_RELATIVE);
-    RNA_def_property_string_filepath_filter_func(prop, "rna_NodeSocketString_filepath_filter");
   }
 
   RNA_def_struct_sdna_from(srna, "bNodeSocket", nullptr);

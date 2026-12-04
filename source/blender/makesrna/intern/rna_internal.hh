@@ -156,9 +156,12 @@ extern BlenderRNA RNA_blender_rna_get();
 #endif
 
 void RNA_def_ID(BlenderRNA *brna);
+void RNA_def_armature(BlenderRNA *brna);
 void RNA_def_action(BlenderRNA *brna);
 void RNA_def_animation(BlenderRNA *brna);
-void RNA_def_armature(BlenderRNA *brna);
+void RNA_def_fcurve(BlenderRNA *brna);
+void RNA_def_nla(BlenderRNA *brna);
+void rna_def_animdata_common(StructRNA *srna);
 void RNA_def_attribute(BlenderRNA *brna);
 void RNA_def_asset(BlenderRNA *brna);
 void RNA_def_blender_project(BlenderRNA *brna);
@@ -171,7 +174,6 @@ void RNA_def_constraint(BlenderRNA *brna);
 void RNA_def_context(BlenderRNA *brna);
 void RNA_def_curve(BlenderRNA *brna);
 void RNA_def_depsgraph(BlenderRNA *brna);
-void RNA_def_fcurve(BlenderRNA *brna);
 void RNA_def_annotations(BlenderRNA *brna);
 void RNA_def_grease_pencil(BlenderRNA *brna);
 void RNA_def_curves(BlenderRNA *brna);
@@ -186,7 +188,6 @@ void RNA_def_material(BlenderRNA *brna);
 void RNA_def_mesh(BlenderRNA *brna);
 void RNA_def_meta(BlenderRNA *brna);
 void RNA_def_modifier(BlenderRNA *brna);
-void RNA_def_nla(BlenderRNA *brna);
 void RNA_def_nodetree(BlenderRNA *brna);
 void RNA_def_nodes_function(BlenderRNA *brna);
 void RNA_def_nodes_geometry(BlenderRNA *brna);
@@ -260,8 +261,6 @@ bool rna_AttributeGroup_lookup_string(PointerRNA *ptr, const char *key, PointerR
 
 void rna_AttributeGroup_color_iterator_begin(CollectionPropertyIterator *iter, PointerRNA *ptr);
 int rna_AttributeGroup_color_length(PointerRNA *ptr);
-
-void rna_def_animdata_common(StructRNA *srna);
 
 bool rna_AnimaData_override_apply(Main *bmain, RNAPropertyOverrideApplyContext &rnaapply_ctx);
 

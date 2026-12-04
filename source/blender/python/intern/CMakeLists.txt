@@ -34,9 +34,7 @@ set(SRC
   bpy_cli_command.cc
   bpy_driver.cc
   bpy_driver_bytecode.cc
-  bpy_geometry_set.cc
   bpy_gizmo_wrap.cc
-  bpy_inline_shader_nodes.cc
   bpy_interface.cc
   bpy_interface_atexit.cc
   bpy_interface_run.cc

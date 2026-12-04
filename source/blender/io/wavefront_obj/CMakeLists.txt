@@ -20,7 +20,6 @@ set(SRC
   exporter/obj_export_file_writer.cc
   exporter/obj_export_mesh.cc
   exporter/obj_export_mtl.cc
-  exporter/obj_export_nurbs.cc
   exporter/obj_exporter.cc
   importer/importer_mesh_utils.cc
   importer/obj_import_file_reader.cc
@@ -33,7 +32,6 @@ set(SRC
   exporter/obj_export_io.hh
   exporter/obj_export_mesh.hh
   exporter/obj_export_mtl.hh
-  exporter/obj_export_nurbs.hh
   exporter/obj_exporter.hh
   importer/importer_mesh_utils.hh
   importer/obj_import_file_reader.hh

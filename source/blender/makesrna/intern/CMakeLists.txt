@@ -23,11 +23,11 @@ endif()
 
 # Files `rna_access.cc`, `rna_define.cc`, `makesrna.cc` intentionally excluded.
 set(DEFSRC
-  rna_ID.cc
   rna_action.cc
   rna_animation.cc
-  rna_annotations.cc
   rna_armature.cc
+  rna_ID.cc
+  rna_annotations.cc
   rna_asset.cc
   rna_attribute.cc
   rna_blender_project.cc
@@ -109,16 +109,16 @@ set(APISRC
   rna_camera_api.cc
   rna_curve_api.cc
   rna_curves_api.cc
-  rna_fcurve_api.cc
   rna_grease_pencil_api.cc
   rna_image_api.cc
+  rna_fcurve_api.cc
   rna_lattice_api.cc
   rna_main_api.cc
+  rna_pose_api.cc
   rna_material_api.cc
   rna_mesh_api.cc
   rna_meta_api.cc
   rna_object_api.cc
-  rna_pose_api.cc
   rna_scene_api.cc
   rna_sound_api.cc
   rna_space_api.cc

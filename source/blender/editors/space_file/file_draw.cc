@@ -381,15 +381,6 @@ static void file_draw_tooltip_custom_func(bContext & /*C*/,
   }
 }
 
-static void file_draw_asset_tooltip_custom_func(bContext & /*C*/,
-                                                ui::TooltipData &tip,
-                                                ui::Button * /*but*/,
-                                                void *argN)
-{
-  const auto *asset = static_cast<asset_system::AssetRepresentation *>(argN);
-  ed::asset::asset_tooltip(*asset, tip);
-}
-
 static void draw_tile_background(const rcti *draw_rect, bool is_selected, bool is_highlighted)
 {
   uiWidgetColors wcol = ui::theme::theme_get()->tui.wcol_list_item;
@@ -481,13 +472,8 @@ static void file_but_tooltip_func_set(const SpaceFile *sfile,
                                       const FileDirEntry *file,
                                       ui::Button *but)
 {
-  if (file->asset) {
-    button_func_tooltip_custom_set(but, file_draw_asset_tooltip_custom_func, file->asset, nullptr);
-  }
-  else {
-    button_func_tooltip_custom_set(
-        but, file_draw_tooltip_custom_func, file_tooltip_data_create(sfile, file));
-  }
+  button_func_tooltip_custom_set(
+      but, file_draw_tooltip_custom_func, file_tooltip_data_create(sfile, file));
 }
 
 static ui::Button *file_add_icon_but(const SpaceFile *sfile,
@@ -2001,8 +1987,7 @@ static void file_draw_asset_library_remote_loading_failed_hint(const bContext *C
   const int pad_y = sfile->layout->tile_border_y * 2;
   const int available_width = BLI_rctf_size_x(&v2d->tot) - (2 * pad_x);
   const int line_height = sfile->layout->text_line_height;
-  StringRefNull message =
-      RemoteLibraryLoadingStatus::failure_message(library->remote_url).value_or("Unknown reason");
+  StringRefNull message = "Asset library unavailable";
 
   const int message_width = ui::fontstyle_string_width(&ui::style_get()->widget, message.c_str());
   const int box_width = std::min({available_width, UI_UNIT_X * 28, message_width + (2 * pad_x)});
@@ -2167,13 +2152,6 @@ static bool show_asset_library_message(const bContext *C,
     if (!is_online_allowed && !was_choice_made) {
       setup_view();
       file_draw_asset_library_internet_access_required_hint(C, sfile, region);
-      return true;
-    }
-    if (RemoteLibraryLoadingStatus::status(library->remote_url) ==
-        RemoteLibraryLoadingStatus::Failure)
-    {
-      setup_view();
-      file_draw_asset_library_remote_loading_failed_hint(C, sfile, region, library);
       return true;
     }
   }

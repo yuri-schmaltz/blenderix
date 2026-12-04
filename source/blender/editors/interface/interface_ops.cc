@@ -1622,6 +1622,7 @@ static void UI_OT_copy_to_selected_button(wmOperatorType *ot)
 /* -------------------------------------------------------------------- */
 /** \name Copy Driver To Selected Operator
  * \{ */
+#if 0
 
 /* Name-spaced for unit testing. Conceptually these functions should be static
  * and not be used outside this source file.  But they need to be externally
@@ -1893,6 +1894,7 @@ static void UI_OT_copy_driver_to_selected_button(wmOperatorType *ot)
 /* -------------------------------------------------------------------- */
 /** \name Jump to Target Operator
  * \{ */
+#endif
 
 /** Jump to the object or bone referenced by the pointer, or check if it is possible. */
 static bool jump_to_target_ptr(bContext *C, PointerRNA ptr, const bool poll)
@@ -3135,12 +3137,8 @@ void operatortypes_ui()
   override_idtemplate_menu();
 
   /* external */
-  WM_operatortype_append(UI_OT_eyedropper_color);
   WM_operatortype_append(UI_OT_eyedropper_colorramp);
   WM_operatortype_append(UI_OT_eyedropper_colorramp_point);
-  WM_operatortype_append(UI_OT_eyedropper_id);
-  WM_operatortype_append(UI_OT_eyedropper_depth);
-  WM_operatortype_append(UI_OT_eyedropper_bone);
   WM_operatortype_append(UI_OT_region_start_filter);
   WM_operatortype_append(UI_OT_region_clear_filter);
 

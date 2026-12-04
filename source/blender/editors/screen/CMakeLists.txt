@@ -19,13 +19,12 @@ set(SRC
   area.cc
   area_query.cc
   area_utils.cc
-  glutil.cc
   screen_context.cc
+  glutil.cc
   screen_draw.cc
   screen_edit.cc
   screen_geometry.cc
   screen_ops.cc
-  screen_user_menu.cc
   workspace_edit.cc
   workspace_layout_edit.cc
   workspace_listen.cc

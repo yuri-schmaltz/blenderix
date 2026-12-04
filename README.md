@@ -44,6 +44,8 @@ Escopo atual do aplicativo
 - A linkedição normal ainda tolera símbolos indefinidos. Essa tolerância será
   removida quando os dois alvos chegarem a zero em um build limpo. Não há
   validação equivalente para outras plataformas.
+- O suporte oficialmente validado neste fork é Linux. Windows e macOS só poderão
+  ser declarados equivalentes após workflows próprios com os mesmos gates.
 - Permanecem componentes compartilhados necessários à edição e visualização
   de malhas: imagem, gerenciamento de cores, ícones, studio lights, Python,
   File Browser, DNA e migrações de leitura, além de alvos CMake `INTERFACE`
