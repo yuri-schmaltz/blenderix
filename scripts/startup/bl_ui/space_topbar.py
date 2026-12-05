@@ -84,7 +84,7 @@ class TOPBAR_MT_editor_menus(Menu):
         if bpy.data.project:
             layout.menu("TOPBAR_MT_project")
 
-        layout.menu("TOPBAR_MT_preferences")
+        layout.operator("screen.userpref_show", text="Preferences...", icon='PREFERENCES')
         layout.menu("TOPBAR_MT_help")
 
 
@@ -398,15 +398,6 @@ class TOPBAR_MT_edit(Menu):
         layout.operator("wm.batch_rename", text="Batch Rename...")
 
 
-class TOPBAR_MT_preferences(Menu):
-    bl_label = "Preferences"
-
-    def draw(self, context):
-        layout = self.layout
-
-        layout.operator("screen.userpref_show", text="Preferences...", icon='PREFERENCES')
-
-
 class TOPBAR_MT_project(Menu):
     bl_label = "Project"
     bl_translation_context = i18n_contexts.editor_preferences
@@ -615,7 +606,6 @@ classes = (
     TOPBAR_MT_file_cleanup,
     TOPBAR_MT_edit,
     TOPBAR_MT_project,
-    TOPBAR_MT_preferences,
     TOPBAR_MT_help,
     TOPBAR_PT_tool_fallback,
     TOPBAR_PT_tool_settings_extra,

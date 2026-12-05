@@ -17,9 +17,9 @@ O README agora aponta para o inventário, a matriz `.blend` e os gates do CI. As
 O trabalho só pode ser declarado encerrado quando:
 
 1. `bin/blender` e `bin/tests/blender_test` tiverem zero referências indefinidas em build limpo;
-2. o link permissivo for removido de `source/creator/CMakeLists.txt` e `build_files/cmake/testing.cmake`;
+2. o link estrito permanecer ativo em `source/creator/CMakeLists.txt` e `build_files/cmake/testing.cmake`;
 3. CTest, instalação, aceitação gráfica e matriz legada passarem;
 4. a plataforma Linux tiver validação equivalente em build, instalação e runtime;
 5. não restarem scripts, presets, includes, dependências CMake ou assets sem consumidor documentado.
 
-No estado atual, as etapas 7–10 estão documentadas e auditadas, mas não encerradas: a linkedição estrita e a cobertura multiplataforma continuam pendentes.
+No estado atual, as etapas 7–10 estão documentadas e auditadas: a linkedição estrita e todos os gates Linux foram concluídos. Windows e macOS estão explicitamente fora do suporte.

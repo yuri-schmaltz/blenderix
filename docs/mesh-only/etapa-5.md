@@ -13,7 +13,7 @@ Os lotes seguintes retiraram o serializador de bake sem consumidores, a constru�
 
 Uma prova local de `--gc-sections` sem recompilar com seções individuais não alterou as contagens históricas. Os consumidores compatibilizados foram reduzidos a zero referências no build estrito atual.
 
-`build_files/ci/audit_strict_links.sh` reconfigura uma árvore Ninja já construída com `WITH_STRICT_BLENDER_LINK=ON`, tenta ligar ambos os alvos e publica logs, TSVs e resumo. O coletor rejeita falhas que não sejam apenas referências indefinidas. O CI Linux normal executa a auditoria após compilar, testar e instalar; o workflow manual de auditoria usa o mesmo script. Quando ambos os TSVs estiverem vazios em um build limpo, remover as opções permissivas de `source/creator/CMakeLists.txt` e `build_files/cmake/testing.cmake`, tornar o link estrito padrão e repetir toda a matriz de validação.
+`build_files/ci/audit_strict_links.sh` reconfigura uma árvore Ninja já construída com `WITH_STRICT_BLENDER_LINK=ON`, tenta ligar ambos os alvos e publica logs, TSVs e resumo. O coletor rejeita falhas que não sejam apenas referências indefinidas. O CI Linux normal executa a auditoria após compilar, testar e instalar; o workflow manual de auditoria usa o mesmo script. Os TSVs estão vazios em build limpo e o link estrito é padrão.
 
 ## Gates do CI Linux
 

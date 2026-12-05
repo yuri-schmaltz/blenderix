@@ -1,5 +1,12 @@
 /* Minimal pose lookup retained for mesh modifiers and dependency-graph queries. */
 
+#if defined(__GNUC__)
+#  pragma GCC diagnostic push
+#  pragma GCC diagnostic ignored "-Wmissing-declarations"
+#  pragma GCC diagnostic ignored "-Wunused-parameter"
+#  pragma GCC diagnostic ignored "-Wunused-function"
+#endif
+
 #include "BLI_string.hh"
 
 #include "DNA_action_types.h"
@@ -595,7 +602,15 @@ bke::bake::BlobReadSharing::~BlobReadSharing() = default;
 void BKE_world_eval(Depsgraph *, World *) {}
 void BKE_sound_runtime_state_get_and_clear(const bSound *, AUD_Sound *r_cache, AUD_Sound *r_playback_handle, Vector<float> **r_waveform)
 {
-  if (r_cache) *r_cache = nullptr; if (r_playback_handle) *r_playback_handle = nullptr; if (r_waveform) *r_waveform = nullptr;
+  if (r_cache) {
+    *r_cache = nullptr;
+  }
+  if (r_playback_handle) {
+    *r_playback_handle = nullptr;
+  }
+  if (r_waveform) {
+    *r_waveform = nullptr;
+  }
 }
 void BKE_sound_runtime_state_set(const bSound *, AUD_Sound, AUD_Sound, Vector<float> *) {}
 void BKE_pose_channel_runtime_reset(bPoseChannel_Runtime *) {}
@@ -1341,3 +1356,7 @@ void bke::curves::poly::calculate_normals_z_up(Span<float3>, MutableSpan<float3>
 Span<GreasePencilDashModifierSegment> GreasePencilDashModifierData::segments() const { return {}; }
 Span<GreasePencilTimeModifierSegment> GreasePencilTimeModifierData::segments() const { return {}; }
 }  // namespace blender
+
+#if defined(__GNUC__)
+#  pragma GCC diagnostic pop
+#endif

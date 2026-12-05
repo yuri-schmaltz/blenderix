@@ -19,8 +19,8 @@ Esses grupos se sobrepõem. A contagem não é soma de remoções possíveis: v�
 1. **Separação de consumidores:** concluída em nível de inventário; o TSV é a fonte para o próximo corte.
 2. **Lote seguro:** nenhum novo corte aplicado sem prova de que não alcança malha ou compatibilidade `.blend`.
 3. **Matriz `.blend`:** regras e fixtures existentes permanecem válidos; a execução depende da instalação completa do runtime.
-4. **Auditoria estrita:** ainda falha nos dois alvos por símbolos compartilhados.
-5. **Tolerância do linker:** mantida corretamente; removê-la agora quebraria o build normal.
+4. **Auditoria estrita:** os dois alvos fecham sem símbolos indefinidos.
+5. **Linker:** a tolerância foi removida; o link estrito é padrão.
 6. **Plataforma:** o fork é Linux-only; Windows/macOS são rejeitados na configuração CMake.
 
 ## Próxima ação técnica

@@ -42,6 +42,8 @@ Escopo atual do aplicativo
   instalação, aceitação gráfica e as amostras legadas. O mesmo job publica
   relatórios da [linkedição estrita](docs/mesh-only/etapa-5.md) para ambos os alvos.
 - A linkedição normal é estrita e não aceita símbolos indefinidos.
+- O backend gráfico Vulkan é compilado e preferido em runtime; OpenGL permanece
+  como fallback quando Vulkan não inicializa.
 - O fork é explicitamente Linux-only; configurações Windows e macOS são rejeitadas
   pelo CMake.
 - Permanecem componentes compartilhados necessários à edição e visualização
